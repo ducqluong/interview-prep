@@ -1,0 +1,23 @@
+# Generated study artifacts
+build/
+
+# Private notes and local copyrighted books
+background/
+resources/books/
+
+# Local AI / design working directories
+.claude/
+.impeccable/
+
+# macOS Finder files and editor state
+.DS_Store
+.vscode/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Compiled binaries
+*.o
+*.dSYM/
