@@ -290,7 +290,8 @@ const ODR_MODES = {
     symName: "_Z3addii",
     status: "bad",
     headline: "LINK ERROR: duplicate symbol '_Z3addii'",
-    detail: "Both main.o and calc.o export strong global symbol T _Z3addii. Linker aborts under ODR.",
+    detailHtml:
+      "Both <code>main.o</code> and <code>calc.o</code> export strong global symbol <code>T _Z3addii</code>. Linker aborts under ODR.",
     tagFill: "var(--rubric-soft)",
     tagStroke: "var(--rubric)",
     tagInk: "var(--rubric)",
@@ -301,7 +302,8 @@ const ODR_MODES = {
     symName: "_Z3addii",
     status: "ok",
     headline: "LINKS CLEANLY: coalesced to 1 copy at 0x401040",
-    detail: "Marking add() inline emits weak/deduplicatable W symbols; the linker collapses identical copies down to one.",
+    detailHtml:
+      "Marking <code>add()</code> <code>inline</code> emits weak/deduplicatable <code>W</code> symbols; the linker collapses identical copies down to one.",
     tagFill: "var(--ok-soft)",
     tagStroke: "var(--ok)",
     tagInk: "var(--ok)",
@@ -312,7 +314,8 @@ const ODR_MODES = {
     symName: "helper() [local]",
     status: "ok",
     headline: "LINKS CLEANLY: two private helpers coexist",
-    detail: "Lowercase `t` (internal linkage) stays invisible outside its own .o file—neither file can collide with the other.",
+    detailHtml:
+      "Lowercase <code>t</code> (internal linkage) stays invisible outside its own <code>.o</code> file—neither file can collide with the other.",
     tagFill: "var(--bone-recessed)",
     tagStroke: "var(--slate)",
     tagInk: "var(--slate)",
@@ -328,7 +331,7 @@ registerWidget("cpp-01-odr", (root) => {
     const isBad = m.status === "bad";
 
     const svg = `
-      <svg viewBox="0 0 680 184" role="img" aria-label="ODR symbol table comparison">
+      <svg viewBox="0 0 680 104" role="img" aria-label="ODR symbol table comparison">
         <!-- main.o -->
         <rect x="14" y="16" width="210" height="72" fill="var(--bone-elevated)" stroke="var(--ink)" stroke-width="1"/>
         <text x="26" y="36" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--ink)">main.o</text>
@@ -354,11 +357,6 @@ registerWidget("cpp-01-odr", (root) => {
                <rect x="316" y="40" width="48" height="32" fill="${isBad ? "var(--rubric)" : "var(--ok)"}" stroke="${isBad ? "var(--rubric)" : "var(--ok)"}"/>
                <text x="340" y="60" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--bone)">${isBad ? "CLASH" : "MERGE"}</text>`
         }
-
-        <!-- Outcome banner -->
-        <rect x="14" y="112" width="652" height="56" fill="${isBad ? "var(--rubric-soft)" : "var(--ok-soft)"}" stroke="${isBad ? "var(--rubric)" : "var(--ok)"}" stroke-width="1.2"/>
-        <text x="28" y="135" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="${isBad ? "var(--rubric)" : "var(--ok)"}">${esc(m.headline)}</text>
-        <text x="28" y="155" font-family="var(--font-serif)" font-size="13.5" fill="var(--ink)">${esc(m.detail)}</text>
       </svg>
     `;
 
@@ -382,6 +380,10 @@ registerWidget("cpp-01-odr", (root) => {
         </div>
         <div class="lab-body">
           <div class="svg-stage">${svg}</div>
+          <div class="plate-note ${isBad ? "is-bad" : "is-ok"}">
+            <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:600;color:${isBad ? "var(--rubric)" : "var(--ok)"};margin-bottom:3px">${esc(m.headline)}</div>
+            <div>${m.detailHtml}</div>
+          </div>
         </div>
         <div class="predict-bar">
           <div class="predict-row">

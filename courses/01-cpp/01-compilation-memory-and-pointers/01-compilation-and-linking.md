@@ -195,11 +195,11 @@ int add(int a, int b) { return a + b; } // BUG: non-inline definition in a heade
 
 Watch what happens through all three stages when both `main.cpp` and `calc.cpp` write `#include "math.h"`:
 
-| Stage | `main.cpp` lane | `calc.cpp` lane | Result |
+| Stage | `main.cpp` | `calc.cpp` | Result |
 | --- | --- | --- | --- |
 | Preprocess | `#pragma once` allows pasting `add`'s body into `main.cpp` | Preprocessor resets; `#pragma once` allows pasting `add`'s body into `calc.cpp` | Both translation units contain the full body |
 | Compile | Emits `main.o` with `T _Z3addii` | Emits `calc.o` with `T _Z3addii` | **Both compile cleanly!** |
-| Link | Sees `T _Z3addii` in `main.o` **and** `T _Z3addii` in `calc.o` | — | **Fails: `duplicate symbol` / `multiple definition`** |
+| Link | Supplies `T _Z3addii` (`main.o`) | Supplies `T _Z3addii` (`calc.o`) | **Fails: `duplicate symbol` / `multiple definition`** |
 
 ### Two Distinct Fixes: `inline` vs. Internal Linkage
 
