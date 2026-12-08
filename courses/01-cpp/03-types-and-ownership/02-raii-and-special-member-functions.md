@@ -39,10 +39,10 @@ void save_record(std::mutex& mu) {
 
 ```mermaid
 flowchart LR
-    A["1. construct conn"] --> B["2. construct lk (locks mu)"]
-    B -. "update_database() throws" .-> C["3. ~lk() unlocks mu"]
-    C --> D["4. ~conn() closes socket"]
-    D --> E["5. catch block runs"]
+    A["(1) construct conn"] --> B["(2) construct lk (locks mu)"]
+    B -. "update_database() throws" .-> C["(3) ~lk() unlocks mu"]
+    C --> D["(4) ~conn() closes socket"]
+    D --> E["(5) catch block runs"]
 ```
 
 Cleanup is now impossible to forget on any path. The same mechanism manages heap memory (`std::vector`, `std::string`, `std::unique_ptr`), mutexes (`std::lock_guard`, `std::unique_lock`), files (`std::ifstream`), and sockets.

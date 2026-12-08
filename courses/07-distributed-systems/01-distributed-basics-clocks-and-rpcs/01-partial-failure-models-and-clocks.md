@@ -11,10 +11,10 @@ A checkout service calls the payment service to charge $50, with a 2-second time
 ```mermaid
 flowchart LR
     C["Checkout sends charge($50)"] --> S["Payment server"]
-    C -. "1. request lost in the network" .-> X1["Never arrived"]
-    S -. "2. server crashed before running it" .-> X2["Never ran"]
-    S -. "3. server charged, crashed before replying" .-> X3["Ran, no reply"]
-    S -. "4. server charged; reply lost or delayed by a GC pause" .-> X4["Ran, reply late"]
+    C -. "(1) request lost in the network" .-> X1["Never arrived"]
+    S -. "(2) server crashed before running it" .-> X2["Never ran"]
+    S -. "(3) server charged, crashed before replying" .-> X3["Ran, no reply"]
+    S -. "(4) server charged; reply lost or delayed by a GC pause" .-> X4["Ran, reply late"]
 ```
 
 | Case | Was the card charged? | What checkout sees |

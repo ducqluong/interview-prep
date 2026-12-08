@@ -64,10 +64,10 @@ Video adds **adaptive bitrate streaming** (HLS/DASH): workers transcode each vid
 
 ```mermaid
 flowchart LR
-    C["Client"] -->|"1. request upload"| API["API: auth, quota, metadata PENDING"]
-    API -->|"2. presigned multipart URLs"| C
-    C -->|"3. parts, direct"| S3[("Object storage")]
-    S3 -->|"4. upload complete"| Q["Queue"]
+    C["Client"] -->|"(1) request upload"| API["API: auth, quota, metadata PENDING"]
+    API -->|"(2) presigned multipart URLs"| C
+    C -->|"(3) parts, direct"| S3[("Object storage")]
+    S3 -->|"(4) upload complete"| Q["Queue"]
     Q --> W["Workers: verify, transcode, thumbnails"]
     W --> META[("Metadata DB: READY + variants")]
     W --> S3

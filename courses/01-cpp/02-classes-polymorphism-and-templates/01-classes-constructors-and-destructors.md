@@ -152,8 +152,8 @@ private:
 
 ```mermaid
 flowchart LR
-    B["1. Base constructor"] --> M1["2. a_ constructor"] --> M2["3. b_ constructor"] --> BD["4. Derived body"]
-    BD -. "scope ends" .-> D1["1. ~Derived body"] --> D2["2. ~b_ destructor"] --> D3["3. ~a_ destructor"] --> D4["4. ~Base destructor"]
+    B["(1) Base constructor"] --> M1["(2) a_ constructor"] --> M2["(3) b_ constructor"] --> BD["(4) Derived body"]
+    BD -. "scope ends" .-> D1["(1) ~Derived body"] --> D2["(2) ~b_ destructor"] --> D3["(3) ~a_ destructor"] --> D4["(4) ~Base destructor"]
 ```
 
 **Destruction is always the exact reverse of construction:**

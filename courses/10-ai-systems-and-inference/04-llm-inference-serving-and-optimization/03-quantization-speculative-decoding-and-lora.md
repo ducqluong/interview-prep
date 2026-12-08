@@ -55,8 +55,8 @@ In low-batch decode, streaming `140 GB` of weights from HBM takes `~10.4 ms` whe
 
 ```mermaid
 flowchart LR
-    D["1. Fast draft model (e.g. 1B or EAGLE head)<br/>generates K = 4 draft tokens: t1, t2, t3, t4"] --> T["2. 70B target model scores ALL K+1 positions<br/>in ONE parallel forward pass (~10.4 ms)"]
-    T --> R["3. Rejection sampling accepts matching prefix<br/>(e.g. t1, t2, t3) + emits 1 bonus token"]
+    D["(1) Fast draft model (e.g. 1B or EAGLE head)<br/>generates K = 4 draft tokens: t1, t2, t3, t4"] --> T["(2) 70B target model scores ALL K+1 positions<br/>in ONE parallel forward pass (~10.4 ms)"]
+    T --> R["(3) Rejection sampling accepts matching prefix<br/>(e.g. t1, t2, t3) + emits 1 bonus token"]
 ```
 
 ### Worked numerical trace proving zero distribution drift

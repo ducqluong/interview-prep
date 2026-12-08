@@ -23,7 +23,7 @@ A decoder-only Transformer stacks $L$ identical layers over a hidden representat
 ```mermaid
 flowchart LR
     X["Input X: (B, S, d)"] --> NORM1["RMSNorm"] --> ATTN["Attention: QKV proj → Softmax(QK^T/√d_k)V → Out proj"]
-    ATTN --> ADD1["+ Residual"] --> NORM2["RMSNorm"] --> MLP["MLP (SwiGLU) or MoE Router + Top-k Experts"] --> ADD2["+ Residual → (B, S, d)"]
+    ATTN --> ADD1["Add Residual"] --> NORM2["RMSNorm"] --> MLP["MLP (SwiGLU) or MoE Router + Top-k Experts"] --> ADD2["Add Residual → (B, S, d)"]
 ```
 
 ### Attention projections: MHA vs. MQA vs. GQA

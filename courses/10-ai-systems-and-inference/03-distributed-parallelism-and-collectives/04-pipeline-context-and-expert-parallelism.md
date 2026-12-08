@@ -68,7 +68,7 @@ Because all $E$ experts cannot fit on one GPU, **Expert Parallelism (EP)** place
 
 ```mermaid
 flowchart LR
-    T["Local tokens on each GPU<br/>+ Router picks top-k experts"] --> A1["AllToAll Dispatch<br/>route tokens to expert owner GPUs"]
+    T["Local tokens on each GPU<br/>Router picks top-k experts"] --> A1["AllToAll Dispatch<br/>route tokens to expert owner GPUs"]
     A1 --> E["Local Expert MLPs<br/>(only assigned tokens)"]
     E --> A2["AllToAll Combine<br/>return outputs to origin GPUs"]
     A2 --> S["Weighted sum of top-k outputs"]
