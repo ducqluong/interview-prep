@@ -30,6 +30,24 @@
     "script": "t06_01_relational_storage.js"
   },
   {
+    "file": "courses/06-databases-and-storage/01-relational-basics-btrees-and-buffer-pools/03-sql-patterns-and-explain-analyze.md",
+    "section_heading": "3. Window Functions and CTEs",
+    "widget_id": "db-01-03-window",
+    "script": "t06_01_sql_explain.js"
+  },
+  {
+    "file": "courses/06-databases-and-storage/01-relational-basics-btrees-and-buffer-pools/03-sql-patterns-and-explain-analyze.md",
+    "section_heading": "4. Reading `EXPLAIN (ANALYZE, BUFFERS)`",
+    "widget_id": "db-01-03-explain",
+    "script": "t06_01_sql_explain.js"
+  },
+  {
+    "file": "courses/06-databases-and-storage/01-relational-basics-btrees-and-buffer-pools/03-sql-patterns-and-explain-analyze.md",
+    "section_heading": "5. Five Index Killers and Query-Plan Traps",
+    "widget_id": "db-01-03-traps",
+    "script": "t06_01_sql_explain.js"
+  },
+  {
     "file": "courses/06-databases-and-storage/02-transactions-isolation-locking-and-mvcc/01-acid-anomalies-and-isolation-levels.md",
     "section_heading": "5. Fixing the Lost Update Without Serializable",
     "widget_id": "db-02-01-lostupdate",
