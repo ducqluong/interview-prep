@@ -1,0 +1,110 @@
+[
+  {
+    "file": "courses/06-databases-and-storage/01-relational-basics-btrees-and-buffer-pools/01-tables-indexes-and-joins.md",
+    "section_heading": "5. Composite Indexes and the Leftmost Prefix",
+    "widget_id": "db-01-01-leftmost",
+    "script": "t06_01_relational_storage.js"
+  },
+  {
+    "file": "courses/06-databases-and-storage/01-relational-basics-btrees-and-buffer-pools/01-tables-indexes-and-joins.md",
+    "section_heading": "6. Join Strategies",
+    "widget_id": "db-01-01-joins",
+    "script": "t06_01_relational_storage.js"
+  },
+  {
+    "file": "courses/06-databases-and-storage/01-relational-basics-btrees-and-buffer-pools/02-slotted-pages-buffer-pools-and-btrees.md",
+    "section_heading": "2. Pages and the Slotted Layout",
+    "widget_id": "db-01-02-slotted",
+    "script": "t06_01_relational_storage.js"
+  },
+  {
+    "file": "courses/06-databases-and-storage/01-relational-basics-btrees-and-buffer-pools/02-slotted-pages-buffer-pools-and-btrees.md",
+    "section_heading": "Sequential Flooding",
+    "widget_id": "db-01-02-bufpool",
+    "script": "t06_01_relational_storage.js"
+  },
+  {
+    "file": "courses/06-databases-and-storage/01-relational-basics-btrees-and-buffer-pools/02-slotted-pages-buffer-pools-and-btrees.md",
+    "section_heading": "A Leaf Split, Traced",
+    "widget_id": "db-01-02-split",
+    "script": "t06_01_relational_storage.js"
+  },
+  {
+    "file": "courses/06-databases-and-storage/02-transactions-isolation-locking-and-mvcc/01-acid-anomalies-and-isolation-levels.md",
+    "section_heading": "5. Fixing the Lost Update Without Serializable",
+    "widget_id": "db-02-01-lostupdate",
+    "script": "t06_02_transactions.js"
+  },
+  {
+    "file": "courses/06-databases-and-storage/02-transactions-isolation-locking-and-mvcc/01-acid-anomalies-and-isolation-levels.md",
+    "section_heading": "6. Which Level Stops Which Anomaly",
+    "widget_id": "db-02-01-anomaly",
+    "script": "t06_02_transactions.js"
+  },
+  {
+    "file": "courses/06-databases-and-storage/02-transactions-isolation-locking-and-mvcc/02-locking-occ-and-mvcc.md",
+    "section_heading": "Deadlocks Are Normal",
+    "widget_id": "db-02-02-deadlock",
+    "script": "t06_02_transactions.js"
+  },
+  {
+    "file": "courses/06-databases-and-storage/02-transactions-isolation-locking-and-mvcc/02-locking-occ-and-mvcc.md",
+    "section_heading": "5. Garbage Collection and the Long Transaction",
+    "widget_id": "db-02-02-mvcc",
+    "script": "t06_02_transactions.js"
+  },
+  {
+    "file": "courses/06-databases-and-storage/03-lsm-trees-wal-and-crash-recovery/01-lsm-trees-compaction-and-amplification.md",
+    "section_heading": "4. Tracing Writes, a Delete, and a Lookup",
+    "widget_id": "db-03-01-lsmtrace",
+    "script": "t06_03_lsm_wal.js"
+  },
+  {
+    "file": "courses/06-databases-and-storage/03-lsm-trees-wal-and-crash-recovery/01-lsm-trees-compaction-and-amplification.md",
+    "section_heading": "5. Compaction",
+    "widget_id": "db-03-01-compaction",
+    "script": "t06_03_lsm_wal.js"
+  },
+  {
+    "file": "courses/06-databases-and-storage/03-lsm-trees-wal-and-crash-recovery/02-wal-and-crash-recovery.md",
+    "section_heading": "3. Steal and No-Force",
+    "widget_id": "db-03-02-stealforce",
+    "script": "t06_03_lsm_wal.js"
+  },
+  {
+    "file": "courses/06-databases-and-storage/03-lsm-trees-wal-and-crash-recovery/02-wal-and-crash-recovery.md",
+    "section_heading": "4. ARIES Recovery, Traced",
+    "widget_id": "db-03-02-aries",
+    "script": "t06_03_lsm_wal.js"
+  },
+  {
+    "file": "courses/06-databases-and-storage/04-object-storage-columnar-formats-and-caching/01-storage-types-and-columnar-formats.md",
+    "section_heading": "Reading Only What Matters",
+    "widget_id": "db-04-01-parquet",
+    "script": "t06_04_storage_caching.js"
+  },
+  {
+    "file": "courses/06-databases-and-storage/04-object-storage-columnar-formats-and-caching/01-storage-types-and-columnar-formats.md",
+    "section_heading": "Inverted Indexes",
+    "widget_id": "db-04-01-inverted",
+    "script": "t06_04_storage_caching.js"
+  },
+  {
+    "file": "courses/06-databases-and-storage/04-object-storage-columnar-formats-and-caching/02-caching-patterns-and-stampedes.md",
+    "section_heading": "4. Stampedes and Their Fixes",
+    "widget_id": "db-04-02-stampede",
+    "script": "t06_04_storage_caching.js"
+  },
+  {
+    "file": "courses/06-databases-and-storage/04-object-storage-columnar-formats-and-caching/02-caching-patterns-and-stampedes.md",
+    "section_heading": "4. Stampedes and Their Fixes",
+    "widget_id": "db-04-02-xfetch",
+    "script": "t06_04_storage_caching.js"
+  },
+  {
+    "file": "courses/06-databases-and-storage/04-object-storage-columnar-formats-and-caching/02-caching-patterns-and-stampedes.md",
+    "section_heading": "6. Stale Sets",
+    "widget_id": "db-04-02-races",
+    "script": "t06_04_storage_caching.js"
+  }
+]
