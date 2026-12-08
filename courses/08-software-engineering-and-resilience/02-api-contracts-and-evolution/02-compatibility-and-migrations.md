@@ -148,7 +148,7 @@ New code can read data and requests produced by older code.
 Old code can read data written by newer code by ignoring unknown fields.
 </details>
 
-<!-- id: des-api-proto-rename -->
+<!-- id: des-api-proto-rename p1 -->
 <details>
 <summary>Why is renaming a Protobuf field in source code wire-compatible?</summary>
 
@@ -162,49 +162,49 @@ Protobuf encodes numeric field tags on the wire, never source-code field names.
 Wire bytes use tag numbers, so old data or binaries misdecode the reused tag.
 </details>
 
-<!-- id: des-mig-protobuf-compat -->
+<!-- id: des-mig-protobuf-compat p1 -->
 <details>
 <summary>Changing a Protobuf field from <code>int64</code> to <code>string</code>: safe?</summary>
 
 No: the wire type changes, so old readers misparse or reject it.
 </details>
 
-<!-- id: des-mig-expand-contract -->
+<!-- id: des-mig-expand-contract p1 -->
 <details>
 <summary>What are the four steps of an expand-contract schema migration?</summary>
 
 Expand (add nullable column) → Dual-write & backfill → Switch reads → Contract (drop old column).
 </details>
 
-<!-- id: des-mig-expand-contract-steps -->
+<!-- id: des-mig-expand-contract-steps p1 -->
 <details>
 <summary>Renaming <code>fullname</code> to <code>display_name</code>: when can code start reading only <code>display_name</code>?</summary>
 
 After every server dual-writes and the backfill of old rows completes.
 </details>
 
-<!-- id: des-mig-dual-write-rollback -->
+<!-- id: des-mig-dual-write-rollback p1 -->
 <details>
 <summary>During expand-contract, why keep dual-writing immediately after switching reads to the new column?</summary>
 
 Keeps the old column current so rolling back to previous binaries stays safe.
 </details>
 
-<!-- id: des-mig-proto-reserved -->
+<!-- id: des-mig-proto-reserved p2 -->
 <details>
 <summary>How do you stop a deleted Protobuf field number from ever being reused?</summary>
 
 Declare it `reserved` (e.g. `reserved 3;`) so the compiler rejects reuse.
 </details>
 
-<!-- id: des-mig-proto-add-field -->
+<!-- id: des-mig-proto-add-field p1 -->
 <details>
 <summary>A Protobuf field is added with a new number. What do old and new readers do?</summary>
 
 Old readers skip the unknown tag; new readers see the default when it's missing.
 </details>
 
-<!-- id: des-mig-reuse-trace p1 -->
+<!-- id: des-mig-reuse-trace p2 -->
 <details>
 <summary>v3 reuses tag 3 (formerly <code>balance_cents</code>) for <code>loyalty_points</code>. What happens reading a v1 message?</summary>
 
@@ -218,14 +218,14 @@ The old balance silently becomes loyalty points: same wire type, no parse error.
 Ignore them; strict closed-schema validation breaks when the server adds a field.
 </details>
 
-<!-- id: des-mig-contract-when -->
+<!-- id: des-mig-contract-when p2 -->
 <details>
 <summary>When can an expand-contract migration drop the old column?</summary>
 
 When no running binary, and none you might roll back to, reads it.
 </details>
 
-<!-- id: des-mig-rollback-compat -->
+<!-- id: des-mig-rollback-compat p1 -->
 <details>
 <summary>Why does rolling back a deploy need forward compatibility?</summary>
 

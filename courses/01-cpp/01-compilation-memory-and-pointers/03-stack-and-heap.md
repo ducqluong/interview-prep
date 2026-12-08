@@ -318,7 +318,7 @@ flowchart TB
 Moves the stack pointer down on call and back up on return (LIFO, ~1 instruction).
 </details>
 
-<!-- id: cpp-stack-size-limits -->
+<!-- id: cpp-stack-size-limits p1 -->
 <details>
 <summary>Typical thread stack limit on Linux vs. secondary threads on macOS?</summary>
 
@@ -360,7 +360,7 @@ When its size is runtime-determined, exceeds stack limits, or must outlive its c
 The allocator stores a block-size header immediately before the returned pointer `p`.
 </details>
 
-<!-- id: cpp-heap-alloc-cost -->
+<!-- id: cpp-heap-alloc-cost p1 -->
 <details>
 <summary>Rough latency of one heap allocation (<code>new</code>/<code>malloc</code>)?</summary>
 
@@ -388,7 +388,7 @@ Freeing the same address twice corrupts the allocator's internal free-list metad
 Use-after-free: the allocator reused that freed block for a newer object.
 </details>
 
-<!-- id: cpp-heap-leak-vs-uaf -->
+<!-- id: cpp-heap-leak-vs-uaf p1 -->
 <details>
 <summary>A long-running service's RSS climbs steadily until OOMKill without growing active requests. What heap bug?</summary>
 

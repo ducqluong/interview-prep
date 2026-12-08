@@ -172,35 +172,35 @@ L7 HTTP/HTTPS host/path routing and TLS termination from external traffic into S
 Readiness removes the Pod from Service Endpoints; liveness kills and restarts the container.
 </details>
 
-<!-- id: ops-k8s-startup-probe -->
+<!-- id: ops-k8s-startup-probe p1 -->
 <details>
 <summary>Why does a slow-booting vLLM Pod need a startup probe?</summary>
 
 Delays liveness checks until weights finish loading, preventing premature restart loops.
 </details>
 
-<!-- id: ops-k8s-liveness-db-trap -->
+<!-- id: ops-k8s-liveness-db-trap p1 -->
 <details>
 <summary>Why must a liveness probe never check an external database?</summary>
 
 A brief DB hiccup fails every Pod's liveness simultaneously, triggering a fleet-wide restart storm.
 </details>
 
-<!-- id: ops-k8s-graceful-drain -->
+<!-- id: ops-k8s-graceful-drain p1 -->
 <details>
 <summary>Why add a 5–10 s <code>preStop</code> sleep before handling <code>SIGTERM</code> in Kubernetes?</summary>
 
 Endpoint removal propagates asynchronously with `SIGTERM`; sleeping drains new traffic before closing sockets.
 </details>
 
-<!-- id: ops-k8s-grace-period -->
+<!-- id: ops-k8s-grace-period p1 -->
 <details>
 <summary>What happens if an LLM SSE stream outlives <code>terminationGracePeriodSeconds</code>?</summary>
 
 kubelet sends `SIGKILL`, abruptly severing the active client stream.
 </details>
 
-<!-- id: ops-k8s-gpu-plugin p1 -->
+<!-- id: ops-k8s-gpu-plugin p2 -->
 <details>
 <summary>How does Kubernetes learn which nodes have <code>nvidia.com/gpu</code> capacity?</summary>
 

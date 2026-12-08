@@ -183,7 +183,7 @@ Each technique moves a rule from "something every caller must remember" to "some
 Four booleans permit 16 mostly illegal states; one enum enforces only valid transitions.
 </details>
 
-<!-- id: des-state-transition-fn -->
+<!-- id: des-state-transition-fn p1 -->
 <details>
 <summary>Why route every order state change through one <code>next(state, event)</code> function?</summary>
 
@@ -197,14 +197,14 @@ Legality is decided in one place, and illegal transitions fail loudly there.
 The transition applies only from the expected state; zero rows means it already moved.
 </details>
 
-<!-- id: des-state-variant -->
+<!-- id: des-state-variant p1 -->
 <details>
 <summary>How does a <code>std::variant</code> of per-state structs beat optional fields on one struct?</summary>
 
 Each state carries only its own data, so illegal field combinations can't exist.
 </details>
 
-<!-- id: des-err-define-out -->
+<!-- id: des-err-define-out p1 -->
 <details>
 <summary>What does "define errors out of existence" mean for <code>erase(key)</code> on a missing key?</summary>
 
@@ -218,7 +218,7 @@ Redefine it as "key absent afterward," so erasing a missing key is a no-op.
 When continuing corrupts state: failed WAL `fsync`, invalid amounts, checksum mismatches.
 </details>
 
-<!-- id: des-case-pay-double-entry -->
+<!-- id: des-case-pay-double-entry p1 -->
 <details>
 <summary>What is the core invariant of a double-entry payments ledger?</summary>
 
@@ -232,49 +232,49 @@ Every journal entry writes immutable debit and credit lines whose signed amounts
 Avoids binary floating-point rounding errors while keeping exact arithmetic with an ISO currency code.
 </details>
 
-<!-- id: des-case-pay-immutable-reversal -->
+<!-- id: des-case-pay-immutable-reversal p1 -->
 <details>
 <summary>How do you refund or reverse a posted charge in an append-only ledger?</summary>
 
 Never edit or delete rows; append a new offsetting journal entry summing to zero.
 </details>
 
-<!-- id: des-err-unix-unlink p1 -->
+<!-- id: des-err-unix-unlink p2 -->
 <details>
 <summary>How does Unix define "delete a file another process has open" out of existence?</summary>
 
 It removes the name now and frees the data when the last descriptor closes.
 </details>
 
-<!-- id: des-err-substr p1 -->
+<!-- id: des-err-substr p2 -->
 <details>
 <summary>How does <code>substr(pos, len)</code> avoid a past-the-end error for <code>len</code>?</summary>
 
 It returns whatever characters exist in the range instead of failing.
 </details>
 
-<!-- id: des-err-mask-rule -->
+<!-- id: des-err-mask-rule p2 -->
 <details>
 <summary>When is masking an error into normal behavior correct?</summary>
 
 When the masked result is what the caller actually meant.
 </details>
 
-<!-- id: des-case-pay-balance-derived -->
+<!-- id: des-case-pay-balance-derived p1 -->
 <details>
 <summary>How is an account's balance computed in a double-entry ledger?</summary>
 
 As the sum of its ledger lines, so any balance can be replayed.
 </details>
 
-<!-- id: des-case-pay-currency-code p1 -->
+<!-- id: des-case-pay-currency-code p2 -->
 <details>
 <summary>Why does every ledger amount travel with an ISO currency code?</summary>
 
 Minor units differ by currency: JPY has none, and some have three.
 </details>
 
-<!-- id: des-case-pay-no-update p1 -->
+<!-- id: des-case-pay-no-update p2 -->
 <details>
 <summary>Why do ledger tables usually forbid <code>UPDATE</code> and <code>DELETE</code>?</summary>
 

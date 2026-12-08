@@ -97,42 +97,42 @@ flowchart TB
 `nvidia-smi` only reports whether any kernel is running, and NCCL polling kernels spin-wait on the GPU during hangs.
 </details>
 
-<!-- id: ai-ops-dcgm-tensor -->
+<!-- id: ai-ops-dcgm-tensor p2 -->
 <details>
 <summary>Which DCGM metric distinguishes real Tensor Core math from spin-wait hangs or memory stalls?</summary>
 
 `DCGM_FI_PROF_PIPE_TENSOR_ACTIVE`, measuring actual Tensor Core pipeline utilization.
 </details>
 
-<!-- id: ai-ops-xid-31-vs-79 -->
+<!-- id: ai-ops-xid-31-vs-79 p2 -->
 <details>
 <summary>CUDA <code>Xid 31</code> vs. <code>Xid 79</code> in <code>dmesg</code>: which is a software bug vs. severe hardware failure?</summary>
 
 `Xid 31` is a GPU page fault (usually illegal app memory access); `Xid 79` means the GPU fell off PCIe (cordon/reboot).
 </details>
 
-<!-- id: ai-ops-xid-ecc -->
+<!-- id: ai-ops-xid-ecc p2 -->
 <details>
 <summary>What causes CUDA <code>Xid 48/63/64/95</code> errors, and what action must cluster automation take?</summary>
 
 Uncorrectable double-bit HBM ECC / row-remapping faults—cordon the node, reset to remap rows, or RMA.
 </details>
 
-<!-- id: ai-ops-nccl-tcp-fallback -->
+<!-- id: ai-ops-nccl-tcp-fallback p1 -->
 <details>
 <summary>A multi-node NCCL job runs at 1 GB/s instead of 50 GB/s. What silent fallback do you check in <code>NCCL_DEBUG=INFO</code>?</summary>
 
 Check for `NET/Socket` (TCP Ethernet fallback) instead of `NET/IB` (InfiniBand/RoCE RDMA).
 </details>
 
-<!-- id: ai-ops-flight-recorder -->
+<!-- id: ai-ops-flight-recorder p1 -->
 <details>
 <summary>How does PyTorch's NCCL Flight Recorder pinpoint the culprit rank in a 64-GPU collective hang?</summary>
 
 Dumps each rank's recent collective sequence numbers on timeout, exposing which rank never entered the barrier.
 </details>
 
-<!-- id: ai-ops-nccl-ifname p1 -->
+<!-- id: ai-ops-nccl-ifname p2 -->
 <details>
 <summary>Why can a 2-node NCCL job hang immediately at init when <code>NCCL_SOCKET_IFNAME</code> is unset?</summary>
 
@@ -153,7 +153,7 @@ Classic RDMA uses Go-Back-N retransmission over lossless expectations, collapsin
 InfiniBand uses native hardware credit-based flow control; RoCEv2 relies on tuned ECN/DCQCN plus PFC pause frames.
 </details>
 
-<!-- id: ai-ops-pfc-ecn p1 -->
+<!-- id: ai-ops-pfc-ecn p2 -->
 <details>
 <summary>In RoCEv2 fabrics, why must ECN throttle senders before PFC pause thresholds trigger?</summary>
 
@@ -167,14 +167,14 @@ Excessive PFC pause frames spread upstream, causing head-of-line blocking, pause
 Stops two 8-GPU jobs on an 8-GPU cluster from each grabbing 4 GPUs and waiting forever—admits all Pods atomically.
 </details>
 
-<!-- id: ai-ops-lws p1 -->
+<!-- id: ai-ops-lws p2 -->
 <details>
 <summary>Why use Kubernetes <code>LeaderWorkerSet</code> (LWS) instead of a plain <code>Deployment</code> for multi-node LLM serving?</summary>
 
 Deploys, restarts, and autoscales a multi-node TP×PP serving replica as one atomic leader-plus-workers group.
 </details>
 
-<!-- id: ai-ops-gpu-operator p1 -->
+<!-- id: ai-ops-gpu-operator p2 -->
 <details>
 <summary>What four components does the NVIDIA GPU Operator automate across Kubernetes GPU nodes?</summary>
 

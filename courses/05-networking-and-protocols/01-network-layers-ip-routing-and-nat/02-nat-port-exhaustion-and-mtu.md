@@ -163,14 +163,14 @@ Ports run out when connections churn faster than `TIME_WAIT` releases them, on t
 Protocol, source IP, source port, destination IP, and destination port.
 </details>
 
-<!-- id: net-nat-ephemeral-range -->
+<!-- id: net-nat-ephemeral-range p2 -->
 <details>
 <summary>What is Linux's default ephemeral source port range?</summary>
 
 32,768–60,999, providing roughly 28,000 outbound source ports per IP.
 </details>
 
-<!-- id: net-nat-port-exhaustion -->
+<!-- id: net-nat-port-exhaustion p1 -->
 <details>
 <summary>Why does one Linux client IP hit ~470 new conns/s to one backend?</summary>
 
@@ -191,7 +191,7 @@ Protocol, source IP, source port, destination IP, and destination port.
 Reuse connections with pooling/keep-alive instead of churning short-lived sockets into `TIME_WAIT`.
 </details>
 
-<!-- id: net-nat-tw-reuse p1 -->
+<!-- id: net-nat-tw-reuse p2 -->
 <details>
 <summary>What does <code>net.ipv4.tcp_tw_reuse = 1</code> allow?</summary>
 
@@ -205,21 +205,21 @@ New outgoing connections reuse `TIME_WAIT` ports when TCP timestamps prove old p
 SNAT rewrites source (sharing a public IP); DNAT rewrites destination (LBs, K8s Services).
 </details>
 
-<!-- id: net-nat-state -->
+<!-- id: net-nat-state p1 -->
 <details>
 <summary>Why do idle TCP (minutes) or UDP (~30 s) connections behind NAT die silently?</summary>
 
 The NAT mapping expires, so peer replies have no translation entry and drop.
 </details>
 
-<!-- id: net-nat-shared-gateway -->
+<!-- id: net-nat-shared-gateway p1 -->
 <details>
 <summary>Why can one NAT gateway hit port exhaustion when no single VM behind it does?</summary>
 
 Every host behind it draws from the same public IP's port space.
 </details>
 
-<!-- id: net-mtu-mss -->
+<!-- id: net-mtu-mss p1 -->
 <details>
 <summary>Over a 1,500-byte Ethernet MTU, what is the IPv4 TCP MSS?</summary>
 
@@ -233,14 +233,14 @@ Every host behind it draws from the same public IP's port space.
 Outer encapsulation headers consume bytes from the underlying 1,500-byte Ethernet frame.
 </details>
 
-<!-- id: net-mtu-pmtud -->
+<!-- id: net-mtu-pmtud p2 -->
 <details>
 <summary>How does Path MTU discovery shrink packet size across a smaller link?</summary>
 
 Router drops the oversized DF packet and returns ICMP fragmentation-needed with its MTU.
 </details>
 
-<!-- id: net-mtu-black-hole -->
+<!-- id: net-mtu-black-hole p1 -->
 <details>
 <summary>Handshake and small requests work over a VPN, but large downloads hang. Cause?</summary>
 

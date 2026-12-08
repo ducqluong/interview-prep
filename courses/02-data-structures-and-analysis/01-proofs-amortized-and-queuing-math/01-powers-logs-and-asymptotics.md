@@ -118,7 +118,7 @@ $O$/$\Omega$/$\Theta$ describe *growth*, not *which input* you are measuring. Al
 10³, 10⁶, 10⁹, 4.3 × 10⁹, and 1.8 × 10¹⁹.
 </details>
 
-<!-- id: cpp-math-log-base -->
+<!-- id: cpp-math-log-base p1 -->
 <details>
 <summary>Why does Big-O omit the logarithm's base?</summary>
 
@@ -139,7 +139,7 @@ About `30`, since `2³⁰ ≈ 10⁹`.
 Arithmetic: `n(n+1)/2 = Θ(n²)`. Doubling geometric: `< 2n = Θ(n)`.
 </details>
 
-<!-- id: cpp-math-halving-series -->
+<!-- id: cpp-math-halving-series p1 -->
 <details>
 <summary>What does the infinite halving series <code>1 + 1/2 + 1/4 + 1/8 + …</code> converge to?</summary>
 
@@ -174,42 +174,42 @@ Arithmetic: `n(n+1)/2 = Θ(n²)`. Doubling geometric: `< 2n = Θ(n)`.
 Worst: slowest single input; average: mean over randomness; amortized: total sequence cost divided by length.
 </details>
 
-<!-- id: cpp-math-log-product -->
+<!-- id: cpp-math-log-product p2 -->
 <details>
 <summary>What does <code>log(a · b)</code> simplify to?</summary>
 
 `log a + log b`: products inside a logarithm become sums.
 </details>
 
-<!-- id: cpp-math-billion-ids-ram -->
+<!-- id: cpp-math-billion-ids-ram p1 -->
 <details>
 <summary>How much RAM do 1 billion 8-byte user IDs take in an array?</summary>
 
 About 8 GB (10⁹ × 8 bytes).
 </details>
 
-<!-- id: cpp-math-big-o-loose -->
+<!-- id: cpp-math-big-o-loose p1 -->
 <details>
 <summary>Is "linear search is O(n²)" a true statement?</summary>
 
 Technically yes, since O is only an upper bound; Θ(n) states its real growth.
 </details>
 
-<!-- id: cpp-math-prefix-loop-count -->
+<!-- id: cpp-math-prefix-loop-count p1 -->
 <details>
 <summary><code>for (i = 0; i &lt; n; ++i) for (j = 0; j &lt; i; ++j) work();</code> — how many <code>work()</code> calls?</summary>
 
 `n(n − 1)/2`, which is Θ(n²).
 </details>
 
-<!-- id: cpp-math-doubling-loop-count -->
+<!-- id: cpp-math-doubling-loop-count p1 -->
 <details>
 <summary><code>for (size = 1; size &lt; n; size *= 2) copy(size);</code> — total elements copied?</summary>
 
 `1 + 2 + … + n/2 = n − 1`, which is Θ(n).
 </details>
 
-<!-- id: cpp-math-geometric-last-term -->
+<!-- id: cpp-math-geometric-last-term p1 -->
 <details>
 <summary>In <code>1 + 2 + 4 + … + 2ᵏ</code>, how does the last term compare to all earlier terms combined?</summary>
 

@@ -141,7 +141,7 @@ Both cases ($p(x) \le q(x)$ and $p(x) > q(x)$) simplify identically to **$p(x)$*
 
 ## Q&A
 
-<!-- id: ai-math-dot-product -->
+<!-- id: ai-math-dot-product p1 -->
 <details>
 <summary>What geometric quantity does the dot product <code>a · b</code> (and cosine similarity) measure in attention and RAG?</summary>
 
@@ -169,14 +169,14 @@ Splits inner dimension `K` into independent sub-products summed afterward (in SR
 Swaps only tensor shape and stride metadata without moving HBM bytes, making the view non-contiguous.
 </details>
 
-<!-- id: ai-math-contiguous-cost -->
+<!-- id: ai-math-contiguous-cost p1 -->
 <details>
 <summary>Why does calling <code>.contiguous()</code> after a transpose allocate memory and copy bytes?</summary>
 
 Reorders elements in HBM so the innermost dimension has stride 1 for coalesced GPU kernels.
 </details>
 
-<!-- id: ai-math-low-rank -->
+<!-- id: ai-math-low-rank p1 -->
 <details>
 <summary>By what factor does rank-16 LoRA shrink a <code>4096 × 4096</code> weight update matrix?</summary>
 
@@ -197,7 +197,7 @@ Projects through rank `r` first, cutting FLOPs by `O(d / r)` without materializi
 Prevents `exp(z)` from overflowing FP16 (`max 65,504`) into `NaN`, while canceling `e^(−max)` leaves probabilities unchanged.
 </details>
 
-<!-- id: ai-math-cross-entropy -->
+<!-- id: ai-math-cross-entropy p1 -->
 <details>
 <summary>Formula for next-token cross-entropy loss when the true token receives predicted probability <code>p(y)</code>?</summary>
 
@@ -218,7 +218,7 @@ Prevents `exp(z)` from overflowing FP16 (`max 65,504`) into `NaN`, while canceli
 Computing each layer's weight gradient during backward directly requires that layer's saved forward input `X`.
 </details>
 
-<!-- id: ai-math-backprop-4nd -->
+<!-- id: ai-math-backprop-4nd p1 -->
 <details>
 <summary>Why does the backward pass of a linear layer <code>Y = XW</code> cost twice the FLOPs of the forward pass?</summary>
 

@@ -168,7 +168,7 @@ Each system is the same short list of primitives (a log, a quorum, a lease, a ca
 
 ## Q&A
 
-<!-- id: ds-sys-gfs-split p1 -->
+<!-- id: ds-sys-gfs-split -->
 <details>
 <summary>How does GFS avoid bottlenecking data transfers on its single master?</summary>
 
@@ -196,21 +196,21 @@ Tablet servers hold LSM memtables in RAM while persisting WALs and SSTables on G
 Consensus lock service handling master election and storing the root tablet pointer.
 </details>
 
-<!-- id: ds-sys-amazon-dynamo -->
+<!-- id: ds-sys-amazon-dynamo p1 -->
 <details>
 <summary>What core trade-off defines Amazon's 2007 Dynamo paper?</summary>
 
 Always-writable availability (AP/EL) via sloppy quorums and hinted handoff, resolving conflicts on reads.
 </details>
 
-<!-- id: ds-sys-dynamo-cart-merge p1 -->
+<!-- id: ds-sys-dynamo-cart-merge p2 -->
 <details>
 <summary>Dynamo merges two concurrent cart versions by union. What anomaly results?</summary>
 
 An item deleted on one side of a partition can reappear.
 </details>
 
-<!-- id: ds-sys-spanner-truetime -->
+<!-- id: ds-sys-spanner-truetime p2 -->
 <details>
 <summary>Why does Spanner's commit-wait sleep for <code>2ε</code> before replying?</summary>
 
@@ -231,7 +231,7 @@ Lock-free consistent snapshot reads at any safe past timestamp without blocking 
 Low acquisition rates keep Paxos load tiny and let locks survive brief failovers.
 </details>
 
-<!-- id: ds-sys-chubby-sequencer p1 -->
+<!-- id: ds-sys-chubby-sequencer p2 -->
 <details>
 <summary>What does a Chubby sequencer let downstream servers do?</summary>
 

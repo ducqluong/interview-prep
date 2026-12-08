@@ -153,14 +153,14 @@ Retries recover from lost requests, jitter and budgets keep retries from becomin
 
 ## Q&A
 
-<!-- id: ds-retry-jitter-why -->
+<!-- id: ds-retry-jitter-why p1 -->
 <details>
 <summary>Why add random jitter to exponential backoff?</summary>
 
 Spreads retries smoothly instead of hammering a recovering server in synchronized waves.
 </details>
 
-<!-- id: ds-retry-full-jitter p1 -->
+<!-- id: ds-retry-full-jitter p2 -->
 <details>
 <summary>What sleep range does full jitter sample on retry attempt <code>k</code>?</summary>
 
@@ -174,7 +174,7 @@ Uniform random in `[0, min(cap, base * 2^k)]`.
 4^4 = 256 downstream calls, triggering cascading overload.
 </details>
 
-<!-- id: ds-retry-budget -->
+<!-- id: ds-retry-budget p1 -->
 <details>
 <summary>What is a client-fleet retry budget?</summary>
 
@@ -188,7 +188,7 @@ A cap on total extra retry traffic (e.g., 10%) to protect overloaded backends.
 Retry timeouts, resets, `503`, and `429` (after `Retry-After`); never `400` or `403`.
 </details>
 
-<!-- id: ds-retry-deadline-prop -->
+<!-- id: ds-retry-deadline-prop p1 -->
 <details>
 <summary>Why propagate the remaining RPC deadline down a call tree?</summary>
 
@@ -216,28 +216,28 @@ Setting a fixed value repeats identically; creating a charge bills again on ever
 Atomically in the same transaction or replicated log entry as the state mutation.
 </details>
 
-<!-- id: ds-fence-client-check-fails -->
+<!-- id: ds-fence-client-check-fails p1 -->
 <details>
 <summary>Why can a client still corrupt storage after verifying its lease right before writing?</summary>
 
 A GC pause, swap stall, or network delay can strike between check and write.
 </details>
 
-<!-- id: ds-fence-token-mechanism -->
+<!-- id: ds-fence-token-mechanism p1 -->
 <details>
 <summary>How does storage use a fencing token to block a zombie lock holder?</summary>
 
 Tracks the highest monotonic token accepted and rejects any write carrying a lower token.
 </details>
 
-<!-- id: ds-fence-without-storage -->
+<!-- id: ds-fence-without-storage p1 -->
 <details>
 <summary>What guarantee does a distributed lease give if storage never checks fencing tokens?</summary>
 
 Only an efficiency optimization, never a correctness guarantee against stale writes.
 </details>
 
-<!-- id: ds-fence-token-source p1 -->
+<!-- id: ds-fence-token-source p2 -->
 <details>
 <summary>What can serve as a fencing token in a consensus-backed lock service?</summary>
 

@@ -229,7 +229,7 @@ The CPU traps with a fault instead of executing it.
 Loads syscall number and arguments into registers, then executes a trap (`syscall`/`svc`).
 </details>
 
-<!-- id: os-proc-syscall-trap p1 -->
+<!-- id: os-proc-syscall-trap p2 -->
 <details>
 <summary>What does the x86-64 <code>syscall</code> instruction do in hardware?</summary>
 
@@ -250,7 +250,7 @@ Raises the CPU to kernel mode and jumps to one fixed, kernel-registered entry ad
 It verifies `buf` lies in user memory, returning `-EFAULT` instead of overwriting the kernel.
 </details>
 
-<!-- id: os-proc-syscall-cost -->
+<!-- id: os-proc-syscall-cost p1 -->
 <details>
 <summary>Roughly how fast is a trivial Linux syscall compared to a function call?</summary>
 
@@ -292,7 +292,7 @@ Address space (code, globals, heap, mappings), open file descriptors, and signal
 Registers, program counter, stack, thread-local storage (`thread_local`), and its signal mask.
 </details>
 
-<!-- id: os-proc-signal-mask-vs-handler p1 -->
+<!-- id: os-proc-signal-mask-vs-handler p2 -->
 <details>
 <summary>Between signal handlers and signal masks, which is per-thread and which is process-wide?</summary>
 

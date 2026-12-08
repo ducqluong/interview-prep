@@ -126,7 +126,7 @@ GPUs brute-force billions of `SHA-256` guesses/sec; Argon2id/bcrypt are delibera
 Precomputed rainbow tables and spotting users who share identical passwords.
 </details>
 
-<!-- id: ops-sec-hmac-vs-hash -->
+<!-- id: ops-sec-hmac-vs-hash p1 -->
 <details>
 <summary>Why use <code>HMAC-SHA256</code> instead of plain <code>SHA-256</code> to verify a webhook payload?</summary>
 
@@ -189,7 +189,7 @@ The client sends its ephemeral ECDHE key share immediately inside `ClientHello`.
 Confidentiality (symmetric encryption), integrity (AEAD auth tags), and server authentication (CA cert).
 </details>
 
-<!-- id: ops-sec-mtls -->
+<!-- id: ops-sec-mtls p1 -->
 <details>
 <summary>Standard TLS vs. mTLS: who proves identity via certificate?</summary>
 

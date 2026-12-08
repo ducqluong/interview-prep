@@ -226,7 +226,7 @@ Depth: edges from root to node. Height: maximum depth of any node.
 Complete: every level full except possibly the left-filled last. Balanced: height stays O(log n).
 </details>
 
-<!-- id: cpp-tree-complete-height -->
+<!-- id: cpp-tree-complete-height p1 -->
 <details>
 <summary>Exact height of a complete binary tree with <code>n</code> nodes?</summary>
 
@@ -240,7 +240,7 @@ Complete: every level full except possibly the left-filled last. Balanced: heigh
 Postorder: each node's children are freed before the node itself.
 </details>
 
-<!-- id: cpp-tree-traversal-copy -->
+<!-- id: cpp-tree-traversal-copy p1 -->
 <details>
 <summary>Which traversal order copies a tree?</summary>
 

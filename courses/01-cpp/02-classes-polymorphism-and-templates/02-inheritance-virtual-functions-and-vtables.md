@@ -170,14 +170,14 @@ Because `s` is literally a `Shape`-sized box on the stack, copying `c` into `s` 
 Static uses the declared pointer/reference type at compile time; dynamic uses runtime object type.
 </details>
 
-<!-- id: cpp-oop-override -->
+<!-- id: cpp-oop-override p1 -->
 <details>
 <summary>What silent bug does the <code>override</code> specifier prevent?</summary>
 
 A signature mismatch (typo or missing `const`) quietly declaring a new, unrelated function.
 </details>
 
-<!-- id: cpp-oop-final -->
+<!-- id: cpp-oop-final p1 -->
 <details>
 <summary>What does <code>final</code> forbid on a virtual function or class?</summary>
 
@@ -226,7 +226,7 @@ Undefined behavior; in practice only `~Base` runs, leaking resources owned by `D
 Object slicing: only the `Shape` subobject and `Shape` vptr copy; pass `const Shape&`.
 </details>
 
-<!-- id: cpp-oop-poly-container -->
+<!-- id: cpp-oop-poly-container p1 -->
 <details>
 <summary>Why can't <code>std::vector&lt;Base&gt;</code> hold derived objects polymorphically?</summary>
 

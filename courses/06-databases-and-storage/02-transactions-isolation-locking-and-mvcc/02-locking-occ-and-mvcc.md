@@ -216,7 +216,7 @@ With next-key or gap locks on index ranges, blocking inserts into queried interv
 Tracks reads and writes, validates at commit that read data didn't change, else aborts.
 </details>
 
-<!-- id: db-occ-contention -->
+<!-- id: db-occ-contention p1 -->
 <details>
 <summary>Why does optimistic concurrency control perform poorly under high contention?</summary>
 
@@ -230,7 +230,7 @@ Transactions repeatedly fail commit validation and abort, wasting work retrying.
 Tracks read-write dependencies across concurrent snapshots and aborts one transaction on dangerous patterns.
 </details>
 
-<!-- id: db-ssi -->
+<!-- id: db-ssi p1 -->
 <details>
 <summary>What must applications handle when running at PostgreSQL's <code>SERIALIZABLE</code> level?</summary>
 
@@ -272,14 +272,14 @@ v1: its deleter, 120, isn't committed in that snapshot.
 PostgreSQL stores full tuples (`xmin`/`xmax`) in the heap; InnoDB reconstructs old versions from undo logs.
 </details>
 
-<!-- id: db-mvcc-vacuum -->
+<!-- id: db-mvcc-vacuum p1 -->
 <details>
 <summary>When can PostgreSQL <code>VACUUM</code> or InnoDB purge remove an old row version?</summary>
 
 Only once no running transaction snapshot can still see it.
 </details>
 
-<!-- id: db-mvcc-long-txn -->
+<!-- id: db-mvcc-long-txn p1 -->
 <details>
 <summary>How does a forgotten 6-hour open transaction harm PostgreSQL?</summary>
 

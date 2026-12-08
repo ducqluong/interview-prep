@@ -209,7 +209,7 @@ Two layers reorder your memory operations, and they do it differently on every a
 
 ## Q&A
 
-<!-- id: os-atom-coherence-not-enough -->
+<!-- id: os-atom-coherence-not-enough p1 -->
 <details>
 <summary>Why doesn't MESI cache coherence make <code>x++</code> safe across threads?</summary>
 
@@ -272,14 +272,14 @@ The acquire load reading the exact value written by the release store.
 Independent atomic counters or statistics where no other shared data depends on the value.
 </details>
 
-<!-- id: os-atom-release -->
+<!-- id: os-atom-release p1 -->
 <details>
 <summary>Which reordering does a <code>memory_order_release</code> store forbid?</summary>
 
 Moving any earlier read or write in the thread after that store.
 </details>
 
-<!-- id: os-atom-acquire -->
+<!-- id: os-atom-acquire p1 -->
 <details>
 <summary>Which reordering does a <code>memory_order_acquire</code> load forbid?</summary>
 
@@ -293,21 +293,21 @@ Moving any later read or write in the thread before that load.
 Plain instructions (free) on x86; dedicated `ldar` and `stlr` instructions on ARM.
 </details>
 
-<!-- id: os-atom-acq-rel -->
+<!-- id: os-atom-acq-rel p1 -->
 <details>
 <summary>Which operations use <code>memory_order_acq_rel</code>?</summary>
 
 Atomic read-modify-write operations (like CAS) that must both consume and publish state.
 </details>
 
-<!-- id: os-atom-seq-cst -->
+<!-- id: os-atom-seq-cst p1 -->
 <details>
 <summary>What does <code>memory_order_seq_cst</code> guarantee beyond acquire/release?</summary>
 
 A single global total order agreed upon by all threads for all `seq_cst` operations.
 </details>
 
-<!-- id: os-atom-sb-needs-seq-cst p1 -->
+<!-- id: os-atom-sb-needs-seq-cst p2 -->
 <details>
 <summary>Store-buffer test with <code>release</code> stores and <code>acquire</code> loads: can both loads read 0?</summary>
 
@@ -328,14 +328,14 @@ It emits a full memory fence (`xchg` or `mfence`) to drain the store buffer.
 Producer writes payload then stores flag with `release`; consumer loads flag with `acquire` first.
 </details>
 
-<!-- id: os-atom-publication-relaxed-bug -->
+<!-- id: os-atom-publication-relaxed-bug p1 -->
 <details>
 <summary>What bug happens if the publication pattern's ready flag uses <code>memory_order_relaxed</code>?</summary>
 
 The consumer can see `ready == true` while reading a half-constructed payload.
 </details>
 
-<!-- id: os-atom-mutex-ordering -->
+<!-- id: os-atom-mutex-ordering p1 -->
 <details>
 <summary>Why do ordinary non-atomic variables work safely inside a mutex-protected critical section?</summary>
 

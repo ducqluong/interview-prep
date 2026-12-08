@@ -125,21 +125,21 @@ The non-goals and alternatives sections do the most work: they stop scope from g
 
 ## Q&A
 
-<!-- id: des-dbg-git-bisect -->
+<!-- id: des-dbg-git-bisect p1 -->
 <details>
 <summary>How many builds does <code>git bisect</code> need to isolate a regression across 1,000 commits?</summary>
 
 About 10 builds (log2 1,000) via binary search.
 </details>
 
-<!-- id: des-dbg-bisect-run p1 -->
+<!-- id: des-dbg-bisect-run p2 -->
 <details>
 <summary>What does <code>git bisect run ./check.sh</code> need from the script?</summary>
 
 Exit code 0 for a good commit, nonzero (except 125) for bad.
 </details>
 
-<!-- id: des-rev-dangling-view -->
+<!-- id: des-rev-dangling-view p1 -->
 <details>
 <summary>A function returns <code>std::string_view</code> of <code>a + " " + b</code>. What's wrong?</summary>
 
@@ -160,7 +160,7 @@ Stalls waiting threads for milliseconds instead of nanoseconds, collapsing throu
 Handles spurious wakeups and another thread consuming the condition first.
 </details>
 
-<!-- id: des-rev-ignored-write -->
+<!-- id: des-rev-ignored-write p1 -->
 <details>
 <summary>Why is <code>write(fd, buf, n);</code> with the return value ignored a bug on sockets?</summary>
 
@@ -174,28 +174,28 @@ It may write fewer than `n` bytes or fail with `EPIPE`, silently dropping data.
 Fetching N items in one query, then firing N separate DB/RPC calls in a loop.
 </details>
 
-<!-- id: des-rev-n-plus-one-fix -->
+<!-- id: des-rev-n-plus-one-fix p1 -->
 <details>
 <summary>How do you fix an N+1 loop issuing one query per order for 10,000 orders?</summary>
 
 Fetch them in one `WHERE id IN (...)` query or batches of a few hundred.
 </details>
 
-<!-- id: des-rev-lock-rpc-fix -->
+<!-- id: des-rev-lock-rpc-fix p1 -->
 <details>
 <summary>A cache lookup holds its mutex across a 20 ms RPC on a miss. Fix?</summary>
 
 Release the lock before the RPC, then reacquire it to insert the result.
 </details>
 
-<!-- id: des-rev-dangling-asan p1 -->
+<!-- id: des-rev-dangling-asan p2 -->
 <details>
 <summary>Which ASan reports expose a returned <code>string_view</code> of a destroyed temporary?</summary>
 
 `heap-use-after-free` or `stack-use-after-return`.
 </details>
 
-<!-- id: des-rev-test-value p1 -->
+<!-- id: des-rev-test-value p2 -->
 <details>
 <summary>What question decides whether a unit test proves anything?</summary>
 

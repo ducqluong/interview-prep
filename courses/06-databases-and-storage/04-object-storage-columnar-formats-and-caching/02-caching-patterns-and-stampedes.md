@@ -200,7 +200,7 @@ A cache multiplies a database's capacity by its hit rate, so anything that drops
 Write-back, because writes ack in cache and flush to the DB asynchronously.
 </details>
 
-<!-- id: db-cache-write-through -->
+<!-- id: db-cache-write-through p1 -->
 <details>
 <summary>What are the two downsides of write-through caching?</summary>
 
@@ -214,7 +214,7 @@ Higher write latency from synchronous DB writes, and caching cold data never rea
 Concurrent writes can finish in opposite orders in DB and cache, leaving stale data.
 </details>
 
-<!-- id: db-cache-ttl -->
+<!-- id: db-cache-ttl p1 -->
 <details>
 <summary>Why attach a TTL even when writes explicitly invalidate cache keys?</summary>
 
@@ -256,7 +256,7 @@ Each reader randomly refreshes early, increasingly likely near expiry, so typica
 Store short-TTL negative cache entries (`"NOT_FOUND"`) or front the DB with a Bloom filter.
 </details>
 
-<!-- id: des-case-url-bloom-penetration -->
+<!-- id: des-case-url-bloom-penetration p1 -->
 <details>
 <summary>How do you stop nonexistent random short codes from bypassing cache and hammering the DB?</summary>
 

@@ -93,14 +93,14 @@ Disaggregation wins whenever **exposed KV transfer time is much smaller than the
 Stops compute-heavy prefills from stalling concurrent decode steps, letting each pool tune independently.
 </details>
 
-<!-- id: des-case-llm-disagg-why -->
+<!-- id: des-case-llm-disagg-why p1 -->
 <details>
 <summary>Why disaggregate LLM prefill and decode onto separate GPU pools?</summary>
 
 Prefill is compute-bound (TTFT) and decode is bandwidth-bound (TPOT); separation prevents prefill stalls.
 </details>
 
-<!-- id: ds-llm-disagg-when -->
+<!-- id: ds-llm-disagg-when p1 -->
 <details>
 <summary>When does disaggregated prefill/decode pay off over colocated serving?</summary>
 
@@ -114,7 +114,7 @@ When NVLink/RDMA KV transfer time is much smaller than the interference delay it
 Maximum throughput that simultaneously satisfies both TTFT and TPOT latency SLOs.
 </details>
 
-<!-- id: ai-srv-disagg-autoscale -->
+<!-- id: ai-srv-disagg-autoscale p1 -->
 <details>
 <summary>Which separate metrics should autoscale disaggregated prefill vs. decode pools?</summary>
 
@@ -128,7 +128,7 @@ Prefill scales on queue depth and TTFT; decode scales on KV-cache HBM utilizatio
 Ships layer `i`'s KV blocks asynchronously while prefill computes layer `i + 1`, exposing only the final layer's transfer.
 </details>
 
-<!-- id: ai-srv-pd-ratio -->
+<!-- id: ai-srv-pd-ratio p1 -->
 <details>
 <summary>How does the optimal <code>P:D</code> GPU pool ratio shift between long-prompt RAG vs. long-output reasoning workloads?</summary>
 
@@ -149,7 +149,7 @@ Prefill uses higher TP to slash single-prompt TTFT; decode uses lower TP and lar
 Short prompts / tiny clusters (minimal interference) or slow networks where KV transfer latency exceeds interference savings.
 </details>
 
-<!-- id: ai-srv-kv-size-70b-gqa p1 -->
+<!-- id: ai-srv-kv-size-70b-gqa p2 -->
 <details>
 <summary>Approximate KV-cache size per token (and for a 32k prompt) on Llama-3 70B GQA in BF16 (<code>L=80, H_kv=8, d_h=128</code>)?</summary>
 

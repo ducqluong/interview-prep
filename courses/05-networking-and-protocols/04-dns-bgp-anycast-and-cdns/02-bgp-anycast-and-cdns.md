@@ -179,14 +179,14 @@ BGP decides which site a packet reaches, anycast makes one address mean "the nea
 A network under one administrative control (ISP, cloud), identified by an ASN speaking BGP.
 </details>
 
-<!-- id: net-bgp-announce p1 -->
+<!-- id: net-bgp-announce p2 -->
 <details>
 <summary>What does a BGP router add as it forwards a neighbor's prefix announcement?</summary>
 
 Prepends its own ASN to the AS path alongside the reachable prefix.
 </details>
 
-<!-- id: net-bgp-policy p1 -->
+<!-- id: net-bgp-policy p2 -->
 <details>
 <summary>What criteria does BGP use to pick among multiple routes to a prefix?</summary>
 
@@ -221,7 +221,7 @@ Routes to Facebook's authoritative DNS servers vanished, making all its domains 
 Every site announces the same prefix; BGP delivers each client to the topologically nearest.
 </details>
 
-<!-- id: net-anycast-failover p1 -->
+<!-- id: net-anycast-failover p2 -->
 <details>
 <summary>How does an anycast site drain traffic during an outage?</summary>
 
@@ -256,7 +256,7 @@ ECMP routers hash each packet's 5-tuple to pick the server.
 Edge fetches from origin (or origin shield), serves the user, and caches per `Cache-Control`.
 </details>
 
-<!-- id: net-cdn-cache-key -->
+<!-- id: net-cdn-cache-key p1 -->
 <details>
 <summary>A release drops CDN hit ratio from 95% to 20%. What cache-key bug causes this?</summary>
 
@@ -270,7 +270,7 @@ Including per-user data (session cookie or unique query param) makes every cache
 Caches store one copy per distinct User-Agent string, and there are thousands.
 </details>
 
-<!-- id: net-cdn-max-age -->
+<!-- id: net-cdn-max-age p1 -->
 <details>
 <summary><code>Cache-Control: max-age</code> vs. <code>s-maxage</code>: which caches obey each?</summary>
 
@@ -305,7 +305,7 @@ Concurrent cache misses for the same object wait on a single upstream origin fet
 Serve the stale cached copy immediately while refreshing it in the background.
 </details>
 
-<!-- id: net-cdn-sie p1 -->
+<!-- id: net-cdn-sie p2 -->
 <details>
 <summary>What does <code>Cache-Control: stale-if-error</code> allow when the origin fails?</summary>
 

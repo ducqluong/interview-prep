@@ -95,7 +95,7 @@ Sampling has fixed low overhead (N interrupts/sec); tracing scales overhead with
 Near-zero-overhead hardware counter totals: cycles, instructions (IPC), cache misses, and branch misses.
 </details>
 
-<!-- id: arch-perf-record-g p1 -->
+<!-- id: arch-perf-record-g p2 -->
 <details>
 <summary>In <code>perf record -F 99 -g</code>, what does the <code>-g</code> flag enable?</summary>
 
@@ -123,14 +123,14 @@ The share of sampled stacks containing that function (self plus callees).
 Alphabetical sorting of sibling frames, not chronological time.
 </details>
 
-<!-- id: arch-perf-flame-plateau -->
+<!-- id: arch-perf-flame-plateau p1 -->
 <details>
 <summary>What flame-graph shape points directly to a function burning CPU itself?</summary>
 
 A wide box with a flat top (nothing stacked above it).
 </details>
 
-<!-- id: arch-perf-flame-tower p1 -->
+<!-- id: arch-perf-flame-tower p2 -->
 <details>
 <summary>In a flame graph, what does a wide box with a tall tower above it signify?</summary>
 
@@ -144,14 +144,14 @@ That function delegates work; the CPU cost lives in the functions stacked above 
 Off-CPU profiling (`offcputime` in BCC) or tracing to see I/O, lock, or scheduler waits.
 </details>
 
-<!-- id: arch-perf-use -->
+<!-- id: arch-perf-use p1 -->
 <details>
 <summary>What do the letters of the USE method stand for?</summary>
 
 Utilization, Saturation, and Errors, checked across every hardware or software resource.
 </details>
 
-<!-- id: arch-perf-cpu-saturation p1 -->
+<!-- id: arch-perf-cpu-saturation p2 -->
 <details>
 <summary>In the USE method, what Linux metric signals CPU saturation?</summary>
 
@@ -165,7 +165,7 @@ Run-queue length exceeding core count, shown by `vmstat`'s `r` column.
 Averages hide short bursts; queueing work exposes overload that 60% average utilization masks.
 </details>
 
-<!-- id: arch-perf-red -->
+<!-- id: arch-perf-red p1 -->
 <details>
 <summary>What do the letters of the RED method stand for?</summary>
 

@@ -294,21 +294,21 @@ A **`const std::string&`** promises read-only access, so the compiler allows it 
 Both are `8` bytes (every data pointer is 8 bytes on 64-bit).
 </details>
 
-<!-- id: cpp-mem-lp64-llp64 p1 -->
+<!-- id: cpp-mem-lp64-llp64 p2 -->
 <details>
 <summary><code>sizeof(long)</code> on 64-bit Linux/macOS (LP64) vs. 64-bit Windows (LLP64)?</summary>
 
 8 bytes on Linux/macOS; 4 bytes on Windows.
 </details>
 
-<!-- id: cpp-mem-int-width -->
+<!-- id: cpp-mem-int-width p1 -->
 <details>
 <summary>Why use <code>int32_t</code> or <code>uint64_t</code> instead of <code>int</code> in wire or file formats?</summary>
 
 The C++ standard only guarantees `int` is at least 16 bits.
 </details>
 
-<!-- id: cpp-mem-size-t-vs-byte -->
+<!-- id: cpp-mem-size-t-vs-byte p1 -->
 <details>
 <summary>Standard C++ types for container indexes vs. raw untyped bytes?</summary>
 
@@ -322,21 +322,21 @@ The C++ standard only guarantees `int` is at least 16 bits.
 `int x;` holds indeterminate garbage (reading is UB); `int x{};` value-initializes to `0`.
 </details>
 
-<!-- id: cpp-ptr-what-it-stores -->
+<!-- id: cpp-ptr-what-it-stores p1 -->
 <details>
 <summary>What value is stored inside a pointer variable?</summary>
 
 The memory address of the target object's first byte.
 </details>
 
-<!-- id: cpp-ptr-amp-vs-star -->
+<!-- id: cpp-ptr-amp-vs-star p1 -->
 <details>
 <summary>Unary <code>&amp;x</code> vs. unary <code>*p</code>?</summary>
 
 `&x` yields `x`'s address; `*p` accesses the object at address `p`.
 </details>
 
-<!-- id: cpp-ptr-arrow -->
+<!-- id: cpp-ptr-arrow p2 -->
 <details>
 <summary>What is <code>p-&gt;size</code> shorthand for?</summary>
 
@@ -350,14 +350,14 @@ The memory address of the target object's first byte.
 `0x1004` (advances by `sizeof(T)` = 4 bytes).
 </details>
 
-<!-- id: cpp-ptr-index-equiv -->
+<!-- id: cpp-ptr-index-equiv p1 -->
 <details>
 <summary>What pointer-arithmetic expression is <code>arr[i]</code> identical to?</summary>
 
 `*(arr + i)`.
 </details>
 
-<!-- id: cpp-ptr-one-past-end -->
+<!-- id: cpp-ptr-one-past-end p1 -->
 <details>
 <summary>For <code>int a[4]</code>, what operations are legal vs. UB on <code>a + 4</code>?</summary>
 
@@ -378,14 +378,14 @@ Array decay converts the parameter to `int*`, losing the length.
 It is UB, and the OS leaves virtual memory page 0 unmapped.
 </details>
 
-<!-- id: cpp-ptr-void-star -->
+<!-- id: cpp-ptr-void-star p1 -->
 <details>
 <summary>Why is pointer arithmetic on a <code>void*</code> a compile error in C++?</summary>
 
 `void` has no size, so the compiler doesn't know the stride.
 </details>
 
-<!-- id: cpp-ptr-double-ptr -->
+<!-- id: cpp-ptr-double-ptr p1 -->
 <details>
 <summary>When must a function take <code>T**</code> instead of <code>T*</code>?</summary>
 

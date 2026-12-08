@@ -91,14 +91,14 @@ When someone bypasses Git and edits a Security Group rule or IAM policy directly
 Separates IAM blast radius, API quotas, and billing so dev mistakes never touch prod.
 </details>
 
-<!-- id: ops-iam-policy-tuple p1 -->
+<!-- id: ops-iam-policy-tuple p2 -->
 <details>
 <summary>What four fields define an IAM policy statement?</summary>
 
 `Effect` (`Allow`/`Deny`), `Action`, `Resource`, and optional `Condition`.
 </details>
 
-<!-- id: ops-iam-eval-order -->
+<!-- id: ops-iam-eval-order p1 -->
 <details>
 <summary>A user has <code>Allow s3:*</code> and <code>Deny s3:DeleteObject</code>. Can they delete objects?</summary>
 
@@ -119,7 +119,7 @@ Explicit Deny wins, then explicit Allow; anything else is implicitly denied.
 Issues short-lived STS tokens rotating hourly, minimizing blast radius if leaked.
 </details>
 
-<!-- id: ops-iam-least-priv-arn -->
+<!-- id: ops-iam-least-priv-arn p1 -->
 <details>
 <summary>How do you apply least privilege to an IAM role reading an S3 model bucket?</summary>
 
@@ -147,7 +147,7 @@ Maps resource blocks in `.tf` code to real cloud resource IDs (e.g., `vpc-0a1b2c
 Shares one source of truth across teams/CI and stops concurrent `apply` runs from corrupting state.
 </details>
 
-<!-- id: ops-iac-plan-destroy p1 -->
+<!-- id: ops-iac-plan-destroy p2 -->
 <details>
 <summary>What does <code>-/+</code> in <code>terraform plan</code> warn about on a database or VPC?</summary>
 
@@ -161,7 +161,7 @@ Destroy-and-recreate rather than in-place update—which can wipe live data or s
 Configuration drift between the real infrastructure and the declared code.
 </details>
 
-<!-- id: ops-iac-drift-detect p1 -->
+<!-- id: ops-iac-drift-detect p2 -->
 <details>
 <summary>How does Terraform detect configuration drift?</summary>
 

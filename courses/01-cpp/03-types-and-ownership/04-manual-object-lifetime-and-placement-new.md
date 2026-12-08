@@ -123,7 +123,7 @@ A `std::vector<T>` with `size() == 3` and `capacity() == 8` is literally this ex
 
 ## Q&A
 
-<!-- id: cpp-life-placement-new -->
+<!-- id: cpp-life-placement-new p1 -->
 <details>
 <summary>What does placement <code>new (addr) T(args...)</code> do compared to ordinary <code>new T(args...)</code>?</summary>
 
@@ -137,21 +137,21 @@ Constructs `T` directly at existing address `addr` without allocating heap memor
 `delete` tries to free `addr` to the heap allocator, which did not independently allocate it.
 </details>
 
-<!-- id: cpp-life-placement-destroy -->
+<!-- id: cpp-life-placement-destroy p1 -->
 <details>
 <summary>How do you destroy an object constructed with placement <code>new</code> without freeing its buffer?</summary>
 
 Call its destructor explicitly (`p->~T()`) or use `std::destroy_at(p)`.
 </details>
 
-<!-- id: cpp-life-raw-slot-align p1 -->
+<!-- id: cpp-life-raw-slot-align p2 -->
 <details>
 <summary>How do you declare an uninitialized inline byte buffer inside a struct that safely holds a <code>T</code>?</summary>
 
 `alignas(T) std::byte storage[sizeof(T)];` (meets both size and alignment without constructing `T`).
 </details>
 
-<!-- id: cpp-life-construct-destroy-at p1 -->
+<!-- id: cpp-life-construct-destroy-at p2 -->
 <details>
 <summary>What <code>&lt;memory&gt;</code> functions wrap placement <code>new</code> and explicit destructor calls?</summary>
 
@@ -186,14 +186,14 @@ Array `new` default-constructs every element, and `Connection` has no default co
 It tells the optimizer a new `T` object now lives at that address.
 </details>
 
-<!-- id: cpp-life-slot-occupied p1 -->
+<!-- id: cpp-life-slot-occupied p2 -->
 <details>
 <summary>Why must <code>~Slot()</code> check <code>occupied</code> before calling <code>std::destroy_at</code>?</summary>
 
 Destroying bytes that hold no live `T` is undefined behavior.
 </details>
 
-<!-- id: cpp-life-misaligned-construct p1 -->
+<!-- id: cpp-life-misaligned-construct p2 -->
 <details>
 <summary>Placement-<code>new</code> an 8-byte-aligned <code>T</code> at address <code>0x1001</code>. What happens?</summary>
 

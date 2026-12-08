@@ -67,14 +67,14 @@ An effective postmortem contains three concrete sections:
 
 ## Q&A
 
-<!-- id: ops-cd-ci-sanitizers -->
+<!-- id: ops-cd-ci-sanitizers p1 -->
 <details>
 <summary>Besides unit tests, what C++ runtime checks belong in CI on every PR?</summary>
 
 `ASan`, `UBSan`, and `TSan` before building the immutable release image.
 </details>
 
-<!-- id: ops-cd-immutable-tag -->
+<!-- id: ops-cd-immutable-tag p1 -->
 <details>
 <summary>Why tag deployed container images by git commit SHA instead of <code>:latest</code>?</summary>
 
@@ -95,14 +95,14 @@ Old and new Pods run simultaneously while replicas replace gradually.
 Canary tests 1–5% live traffic cheaply; blue/green flips 100% instantly at 2× compute cost.
 </details>
 
-<!-- id: ops-cd-feature-flags -->
+<!-- id: ops-cd-feature-flags p1 -->
 <details>
 <summary>What do feature flags decouple in software delivery?</summary>
 
 Code deployment from user release, allowing instant config rollback without redeploying binaries.
 </details>
 
-<!-- id: ops-cd-auto-rollback -->
+<!-- id: ops-cd-auto-rollback p1 -->
 <details>
 <summary>What triggers an automated rollback during a canary deployment?</summary>
 
@@ -116,21 +116,21 @@ Canary error rate, p99 latency, or SLO burn rate regressing past threshold versu
 Add new column, dual-write and backfill, cut reads over, then drop the old column last.
 </details>
 
-<!-- id: ops-cd-blameless-postmortem -->
+<!-- id: ops-cd-blameless-postmortem p2 -->
 <details>
 <summary>Why do blameless postmortems target system guardrails instead of blaming the engineer?</summary>
 
 Blaming people hides root causes; fixing missing CI, rollout, or alert guardrails prevents recurrence.
 </details>
 
-<!-- id: ops-cd-rollback-sha -->
+<!-- id: ops-cd-rollback-sha p1 -->
 <details>
 <summary>Images are tagged by commit SHA. How does a rollback work?</summary>
 
 Re-point the deployment at the previous SHA's image; nothing is rebuilt mid-incident.
 </details>
 
-<!-- id: ops-cd-flag-debt p1 -->
+<!-- id: ops-cd-flag-debt p2 -->
 <details>
 <summary>What cost do feature flags accumulate over time?</summary>
 
@@ -151,7 +151,7 @@ Per-version metrics and enough traffic for a statistically meaningful comparison
 Argo Rollouts and Flagger, querying Prometheus throughout the canary window.
 </details>
 
-<!-- id: ops-cd-ttd-ttm p1 -->
+<!-- id: ops-cd-ttd-ttm p2 -->
 <details>
 <summary>What do TTD and TTM measure in a postmortem?</summary>
 

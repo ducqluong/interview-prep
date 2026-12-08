@@ -177,21 +177,21 @@ The election restriction protects entries a current-term majority holds; everyth
 
 ## Q&A
 
-<!-- id: ds-raft-current-term-commit -->
+<!-- id: ds-raft-current-term-commit p1 -->
 <details>
 <summary>Why may a Raft leader never commit old-term entries by majority count alone (Figure 8 bug)?</summary>
 
 A future leader with a higher-term entry can overwrite them until a current-term entry commits.
 </details>
 
-<!-- id: ds-raft-fig8-commit-rule p1 -->
+<!-- id: ds-raft-fig8-commit-rule p2 -->
 <details>
 <summary>Term-4 leader S1 has replicated its term-2 entry at index 2 to a majority. When is index 2 committed?</summary>
 
 Only once a term-4 entry after it reaches a majority; then index 2 commits indirectly.
 </details>
 
-<!-- id: ds-raft-noop -->
+<!-- id: ds-raft-noop p1 -->
 <details>
 <summary>Why does a newly elected Raft leader append a current-term no-op entry immediately?</summary>
 
@@ -212,7 +212,7 @@ When a lagging follower needs log entries the leader already compacted and disca
 A partitioned old leader may not know a new leader already committed newer writes.
 </details>
 
-<!-- id: ds-raft-readindex -->
+<!-- id: ds-raft-readindex p1 -->
 <details>
 <summary>How does Raft's ReadIndex serve linearizable reads without writing to the WAL?</summary>
 
@@ -226,7 +226,7 @@ Record `commitIndex`, confirm leadership via majority heartbeat, wait until `las
 Bounded clock drift across nodes so an old leader's lease expires before any new election.
 </details>
 
-<!-- id: ds-raft-client-dedup -->
+<!-- id: ds-raft-client-dedup p1 -->
 <details>
 <summary>How does Raft keep client retries idempotent if a leader crashes after committing but before replying?</summary>
 
@@ -282,7 +282,7 @@ Every write runs majority consensus and `fsync`, capping throughput to a few tho
 Compare-and-swap, leases/ephemeral nodes, watches, and monotonic revisions.
 </details>
 
-<!-- id: ds-coord-fencing-revision -->
+<!-- id: ds-coord-fencing-revision p1 -->
 <details>
 <summary>Which etcd or ZooKeeper field provides a ready-made fencing token for downstream storage?</summary>
 

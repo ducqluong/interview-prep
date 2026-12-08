@@ -174,7 +174,7 @@ A connected, undirected, acyclic graph with exactly `V − 1` edges.
 List: `O(V + E)` space, `O(deg(u))` check. Matrix: `O(V²)` space, `O(1)` check.
 </details>
 
-<!-- id: cpp-graph-sparse-choice -->
+<!-- id: cpp-graph-sparse-choice p1 -->
 <details>
 <summary>Why does a 1M-user social graph (200 friends each) use an adjacency list?</summary>
 

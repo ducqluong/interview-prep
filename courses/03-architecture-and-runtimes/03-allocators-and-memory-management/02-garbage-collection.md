@@ -105,14 +105,14 @@ External fragmentation, because surviving objects stay in place without compacti
 Compacts live objects for bump-pointer allocation and zero fragmentation, at the cost of 2× space.
 </details>
 
-<!-- id: arch-gc-generational -->
+<!-- id: arch-gc-generational p1 -->
 <details>
 <summary>What empirical observation makes generational GC cheap?</summary>
 
 Most objects die young, so frequent small young-generation collections reclaim most garbage cheaply.
 </details>
 
-<!-- id: arch-gc-tricolor-barrier p1 -->
+<!-- id: arch-gc-tricolor-barrier p2 -->
 <details>
 <summary>Why does concurrent tri-color GC need a write barrier on pointer stores?</summary>
 
@@ -126,7 +126,7 @@ Prevents an app thread from hiding an unscanned white object inside an already-s
 They collect mostly concurrently, whereas G1 still runs STW evacuation pauses of tens–hundreds of ms.
 </details>
 
-<!-- id: arch-gc-stw-tail -->
+<!-- id: arch-gc-stw-tail p1 -->
 <details>
 <summary>How does a 50 ms stop-the-world GC pause show up in a 10 ms-p50 service?</summary>
 
@@ -147,14 +147,14 @@ The live objects it copies, not the garbage it leaves behind.
 To find old-to-young pointers without scanning the whole old generation.
 </details>
 
-<!-- id: arch-gc-gray p1 -->
+<!-- id: arch-gc-gray p2 -->
 <details>
 <summary>In tri-color marking, what is a gray object?</summary>
 
 Discovered as reachable, but its outgoing pointers aren't all scanned yet.
 </details>
 
-<!-- id: arch-gc-white-end p1 -->
+<!-- id: arch-gc-white-end p2 -->
 <details>
 <summary>What happens to objects still white when marking finishes?</summary>
 

@@ -211,7 +211,7 @@ The meaning of HTTP stayed fixed while the transport underneath changed twice, e
 
 ## Q&A
 
-<!-- id: net-http-anatomy -->
+<!-- id: net-http-anatomy p1 -->
 <details>
 <summary>What four elements make up an HTTP request message?</summary>
 
@@ -225,7 +225,7 @@ Method, path, headers, and an optional body.
 Safe has no side effects (`GET`); idempotent means repeating equals once (`PUT`, `DELETE`).
 </details>
 
-<!-- id: net-http-post-retry -->
+<!-- id: net-http-post-retry p1 -->
 <details>
 <summary>Why shouldn't a proxy automatically retry a timed-out <code>POST</code> request?</summary>
 
@@ -246,14 +246,14 @@ Attach an `Idempotency-Key` header so the server deduplicates repeated requests.
 5xx (server fault) may retry; 4xx (client fault) should not, except `429` after backoff.
 </details>
 
-<!-- id: net-http-502-504 -->
+<!-- id: net-http-502-504 p1 -->
 <details>
 <summary><code>502 Bad Gateway</code> vs. <code>504 Gateway Timeout</code>: what happened upstream?</summary>
 
 `502`: upstream sent invalid data or reset; `504`: upstream didn't answer in time.
 </details>
 
-<!-- id: des-case-url-301-302 -->
+<!-- id: des-case-url-301-302 p1 -->
 <details>
 <summary>URL shortener <code>301</code> vs. <code>302</code> redirect: what is the trade-off?</summary>
 
@@ -274,7 +274,7 @@ REST manipulates URL-addressed resources via HTTP verbs; RPC invokes remote func
 The tag: field number 1, wire type 0, as `(1 << 3) | 0`.
 </details>
 
-<!-- id: net-http-protobuf-evolution -->
+<!-- id: net-http-protobuf-evolution p1 -->
 <details>
 <summary>What is the cardinal rule when evolving a Protobuf schema?</summary>
 
@@ -288,7 +288,7 @@ Never reuse or renumber field numbers; add new fields as optional with fresh num
 A connection carries one request at a time, so a slow response blocks those queued behind it.
 </details>
 
-<!-- id: net-http-h1-workaround -->
+<!-- id: net-http-h1-workaround p1 -->
 <details>
 <summary>How do browsers work around HTTP/1.1 head-of-line blocking?</summary>
 
@@ -330,28 +330,28 @@ Runs over UDP with independent per-stream recovery, so loss stalls only that str
 Connections are keyed by connection IDs rather than the IP/port 5-tuple.
 </details>
 
-<!-- id: net-grpc-what -->
+<!-- id: net-grpc-what p1 -->
 <details>
 <summary>What transport and serialization protocol stack underlies gRPC?</summary>
 
 Protobuf messages framed over HTTP/2 streams, generated from `.proto` service definitions.
 </details>
 
-<!-- id: net-grpc-call-types -->
+<!-- id: net-grpc-call-types p1 -->
 <details>
 <summary>What are gRPC's four call types?</summary>
 
 Unary, server streaming, client streaming, and bidirectional streaming.
 </details>
 
-<!-- id: net-grpc-deadline -->
+<!-- id: net-grpc-deadline p1 -->
 <details>
 <summary>Why does gRPC propagate deadlines into downstream request metadata?</summary>
 
 Downstream services see remaining budget and cancel together instead of doing wasted work.
 </details>
 
-<!-- id: net-stream-sse -->
+<!-- id: net-stream-sse p1 -->
 <details>
 <summary>How does Server-Sent Events (SSE) stream LLM tokens over HTTP?</summary>
 
@@ -365,7 +365,7 @@ One long `text/event-stream` response emitting `data:` lines separated by blank 
 WebSocket upgrades to a bidirectional message channel; SSE is one-way server-to-client HTTP.
 </details>
 
-<!-- id: net-stream-buffering -->
+<!-- id: net-stream-buffering p1 -->
 <details>
 <summary>An SSE chat response arrives all at once after 20 s instead of per-token. Likely cause?</summary>
 

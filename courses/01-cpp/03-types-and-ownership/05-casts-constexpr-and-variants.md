@@ -159,7 +159,7 @@ C-style casts silently combine `const_cast`, `static_cast`, and `reinterpret_cas
 `dynamic_cast` (requires at least one `virtual` function and uses RTTI).
 </details>
 
-<!-- id: cpp-cast-dynamic-failure -->
+<!-- id: cpp-cast-dynamic-failure p1 -->
 <details>
 <summary>When <code>dynamic_cast</code> fails on a pointer vs. on a reference, what happens?</summary>
 
@@ -187,28 +187,28 @@ Undefined behavior (the object may sit in read-only memory or be constant-folded
 Evaluates at compile time and discards the untaken branch before type-checking it.
 </details>
 
-<!-- id: cpp-ct-static-assert -->
+<!-- id: cpp-ct-static-assert p1 -->
 <details>
 <summary>When does <code>static_assert(sizeof(Header) == 16)</code> run, and what happens if it fails?</summary>
 
 Runs at compile time and aborts the build with a compile error if false.
 </details>
 
-<!-- id: cpp-var-enum-class -->
+<!-- id: cpp-var-enum-class p1 -->
 <details>
 <summary>Two bugs that <code>enum class</code> prevents compared to a plain C <code>enum</code>?</summary>
 
 Enumerator names stay scoped (no namespace collisions) and do not implicitly convert to `int`.
 </details>
 
-<!-- id: cpp-var-variant-size -->
+<!-- id: cpp-var-variant-size p1 -->
 <details>
 <summary>Roughly how large is <code>std::variant&lt;A, B, C&gt;</code>?</summary>
 
 The largest alternative's size plus a small tag, padded to alignment.
 </details>
 
-<!-- id: cpp-var-variant-inline -->
+<!-- id: cpp-var-variant-inline p1 -->
 <details>
 <summary>Where does <code>std::variant</code> store its active value?</summary>
 

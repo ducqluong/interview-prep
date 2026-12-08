@@ -186,21 +186,21 @@ The same data often lives in several of these at once: rows for transactions, co
 Object storage (S3), which replaces the entire immutable blob on overwrite.
 </details>
 
-<!-- id: db-obj-flat-namespace -->
+<!-- id: db-obj-flat-namespace p1 -->
 <details>
 <summary>In Amazon S3, what are the slashes in <code>logs/2026/11/part-0.parquet</code>?</summary>
 
 Cosmetic characters in a flat string key, not POSIX directories.
 </details>
 
-<!-- id: db-obj-tradeoff -->
+<!-- id: db-obj-tradeoff p1 -->
 <details>
 <summary>What does S3 gain by dropping POSIX mutability and accepting tens-of-ms latency?</summary>
 
 Cross-AZ erasure-coded 11-nines durability at a fraction of block-storage cost.
 </details>
 
-<!-- id: db-obj-s3-consistency -->
+<!-- id: db-obj-s3-consistency p1 -->
 <details>
 <summary>What consistency does modern Amazon S3 guarantee for new <code>PUT</code>s, overwrites, and deletes?</summary>
 
@@ -228,14 +228,14 @@ Parts upload independently and in parallel; a final call assembles them atomical
 It reads only that column's contiguous blocks, skipping unused columns on disk.
 </details>
 
-<!-- id: db-col-parquet-layout p1 -->
+<!-- id: db-col-parquet-layout p2 -->
 <details>
 <summary>What is the physical hierarchy inside an Apache Parquet file?</summary>
 
 Row groups (128–512 MB) split into column chunks and compressed pages, plus a footer.
 </details>
 
-<!-- id: db-col-parquet-pushdown -->
+<!-- id: db-col-parquet-pushdown p1 -->
 <details>
 <summary>How does Parquet predicate pushdown skip data on S3 without scanning it?</summary>
 
@@ -291,7 +291,7 @@ Each normalized token to a sorted document-ID posting list (often Roaring bitmap
 Exact search over millions of high-dimensional vectors is O(n); ANN trades tiny recall for milliseconds.
 </details>
 
-<!-- id: db-idx-vector-ann p1 -->
+<!-- id: db-idx-vector-ann p2 -->
 <details>
 <summary>HNSW vs. IVF vector indexes: what is the core RAM-vs-speed trade-off?</summary>
 

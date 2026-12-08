@@ -156,42 +156,42 @@ Compute and KV memory scale with tokens—one 16k prompt dwarfs a 50-token promp
 Causal attention makes block `i`'s KV tensors depend on every preceding token; independent hashes would falsely match differing prefixes.
 </details>
 
-<!-- id: ai-dyn-prefix-index -->
+<!-- id: ai-dyn-prefix-index p1 -->
 <details>
 <summary>How does a KV-aware router know which workers currently cache a prompt's prefix?</summary>
 
 Subscribes to worker KV block-creation and eviction events, indexing hashed prefix blocks to worker IDs.
 </details>
 
-<!-- id: ai-dyn-stale-router-index p1 -->
+<!-- id: ai-dyn-stale-router-index p2 -->
 <details>
 <summary>What happens if a worker evicts a KV block right before a request routed by a slightly stale KV-aware router arrives?</summary>
 
 Benign latency miss only—the worker checks its authoritative local block table and transparently recomputes missing suffix blocks.
 </details>
 
-<!-- id: ds-llm-dynamo-router -->
+<!-- id: ds-llm-dynamo-router p1 -->
 <details>
 <summary>What two competing signals must NVIDIA Dynamo's KV-aware router balance?</summary>
 
 Prefix-cache hit rate against worker queue depth so hot prefixes don't overload one GPU.
 </details>
 
-<!-- id: des-case-llm-router-score -->
+<!-- id: des-case-llm-router-score p1 -->
 <details>
 <summary>Why shouldn't a KV-aware LLM router always pick the worker with highest prefix overlap?</summary>
 
 Popular system prompts hot-spot one GPU; balance prefix hit rate against active KV load.
 </details>
 
-<!-- id: des-case-llm-kv-transfer -->
+<!-- id: des-case-llm-kv-transfer p1 -->
 <details>
 <summary>How do disaggregated prefill workers send KV blocks to decode workers?</summary>
 
 Zero-copy transfer via NIXL over NVLink or InfiniBand RDMA before releasing prefill HBM.
 </details>
 
-<!-- id: ds-llm-dynamo-nixl p1 -->
+<!-- id: ds-llm-dynamo-nixl p2 -->
 <details>
 <summary>What does NVIDIA Dynamo's NIXL layer provide?</summary>
 
@@ -219,21 +219,21 @@ Reloading cached KV blocks from host RAM/NVMe is faster and cheaper than re-pref
 When storage read time (`KV bytes ÷ tier BW`, e.g., slow S3 or NVMe on small 8B models) exceeds prefill compute time.
 </details>
 
-<!-- id: ai-dyn-prefill-release -->
+<!-- id: ai-dyn-prefill-release p2 -->
 <details>
 <summary>In disaggregated serving, when is a prefill worker safe to free a request's KV blocks?</summary>
 
 Only after the target decode worker confirms receipt of the zero-copy KV transfer.
 </details>
 
-<!-- id: ds-llm-dynamo-migration -->
+<!-- id: ds-llm-dynamo-migration p2 -->
 <details>
 <summary>How does NVIDIA Dynamo recover a request when its decode worker crashes mid-stream?</summary>
 
 Reroutes the prompt plus emitted tokens to a healthy worker, rebuilds/fetches KV, and resumes streaming.
 </details>
 
-<!-- id: des-case-llm-midstream-crash -->
+<!-- id: des-case-llm-midstream-crash p1 -->
 <details>
 <summary>How can an LLM gateway recover transparently if a decode worker crashes mid-SSE stream?</summary>
 
@@ -254,7 +254,7 @@ Prevents coordinated omission from hiding queue spikes during long prefills or K
 Real traffic has skewed prompt/output lengths that trigger prefill-decode stalls, fragmentation, and KV preemption.
 </details>
 
-<!-- id: ai-dyn-graceful-sse p1 -->
+<!-- id: ai-dyn-graceful-sse p2 -->
 <details>
 <summary>How do rolling deploys avoid cutting off active LLM SSE streams?</summary>
 

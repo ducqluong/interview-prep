@@ -219,7 +219,7 @@ Memory and queue latency explode; tasks execute after clients already timed out 
 About one thread per core; extra threads only add context-switching overhead.
 </details>
 
-<!-- id: os-pool-sizing -->
+<!-- id: os-pool-sizing p1 -->
 <details>
 <summary>How does Little's Law size a thread pool for blocking I/O tasks?</summary>
 
@@ -233,35 +233,35 @@ Worker threads ≈ task arrival rate × average blocking time per task.
 Block the submitter, reject fast (`429`/`503`), or drop the oldest item.
 </details>
 
-<!-- id: os-pool-shutdown -->
+<!-- id: os-pool-shutdown p1 -->
 <details>
 <summary>What is the three-step sequence for graceful thread-pool shutdown?</summary>
 
 Stop accepting submissions, let queued and running tasks finish up to a deadline, then join workers.
 </details>
 
-<!-- id: os-pool-destructor-join -->
+<!-- id: os-pool-destructor-join p1 -->
 <details>
 <summary>What breaks if a thread pool's destructor exits without joining its worker threads?</summary>
 
 Running workers continue executing and dereference already-destroyed pool memory.
 </details>
 
-<!-- id: os-coro-stackless-vs-stackful -->
+<!-- id: os-coro-stackless-vs-stackful p1 -->
 <details>
 <summary>Where can a stackless coroutine suspend compared to a stackful coroutine?</summary>
 
 Stackless (C++, Rust) suspends only at explicit `co_await`; stackful (Go) suspends inside nested calls.
 </details>
 
-<!-- id: os-coro-coloring p1 -->
+<!-- id: os-coro-coloring p2 -->
 <details>
 <summary>What is "function coloring" in stackless coroutine models like C++ or Rust <code>async</code>?</summary>
 
 Every caller up the chain must also become `async` to await a coroutine.
 </details>
 
-<!-- id: os-coro-blocking -->
+<!-- id: os-coro-blocking p1 -->
 <details>
 <summary>What happens when a coroutine calls an unintercepted blocking OS syscall?</summary>
 
@@ -282,21 +282,21 @@ An ordinary process isolated by namespaces and resource-limited by cgroups.
 Namespaces restrict what a process can see; cgroups restrict how much resource it can use.
 </details>
 
-<!-- id: os-iso-user-ns p1 -->
+<!-- id: os-iso-user-ns p2 -->
 <details>
 <summary>What security isolation does the Linux user namespace provide to containers?</summary>
 
 It maps UID 0 (root) inside the container to an unprivileged user outside.
 </details>
 
-<!-- id: os-iso-cpu-throttle -->
+<!-- id: os-iso-cpu-throttle p1 -->
 <details>
 <summary>Why can an 8-thread container with a 2-core <code>cpu.max</code> suffer 75 ms stalls on an idle host?</summary>
 
 All 8 threads burn the 200 ms quota in 25 ms, then freeze for 75 ms.
 </details>
 
-<!-- id: os-iso-throttle-evidence p1 -->
+<!-- id: os-iso-throttle-evidence p2 -->
 <details>
 <summary>Which cgroup file shows a container is being CPU-throttled?</summary>
 
@@ -317,14 +317,14 @@ Attempts memory reclaim, then invokes the OOM killer on a process inside that cg
 Subsequent `fork()` or thread-creation calls fail immediately.
 </details>
 
-<!-- id: os-iso-pid1 -->
+<!-- id: os-iso-pid1 p1 -->
 <details>
 <summary>Why can a container running your app as PID 1 leak zombies?</summary>
 
 The PID namespace makes it PID 1, which inherits responsibility for reaping orphaned children.
 </details>
 
-<!-- id: os-iso-pid1-sigterm -->
+<!-- id: os-iso-pid1-sigterm p1 -->
 <details>
 <summary>Why does <code>SIGTERM</code> do nothing to a container's PID 1 app unless it installs a handler?</summary>
 

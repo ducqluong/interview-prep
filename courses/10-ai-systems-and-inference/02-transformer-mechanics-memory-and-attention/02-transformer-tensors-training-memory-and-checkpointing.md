@@ -145,42 +145,42 @@ MHA has 1 KV head per query head; MQA shares 1 total; GQA shares 1 KV head per g
 The feed-forward MLP (SwiGLU) block, not attention.
 </details>
 
-<!-- id: ai-tfm-moe-tradeoff p1 -->
+<!-- id: ai-tfm-moe-tradeoff -->
 <details>
 <summary>What does a Mixture-of-Experts (MoE) layer decouple, and what resource does it still pay in full?</summary>
 
 Decouples parameter capacity from per-token FLOPs (top-k active experts), while all experts must still fit in HBM.
 </details>
 
-<!-- id: ai-tfm-why-activations -->
+<!-- id: ai-tfm-why-activations p1 -->
 <details>
 <summary>Why must training retain forward activations in GPU HBM across all layers during the forward pass?</summary>
 
 Backpropagation needs each layer's forward input `X` to compute weight gradients `X^T · dY`.
 </details>
 
-<!-- id: ai-tfm-act-scaling -->
+<!-- id: ai-tfm-act-scaling p1 -->
 <details>
 <summary>Which four dimensions drive Transformer activation memory linearly?</summary>
 
 Layers `L`, microbatch size `B`, sequence length `S`, and hidden width `d`.
 </details>
 
-<!-- id: ai-tfm-grad-checkpoint -->
+<!-- id: ai-tfm-grad-checkpoint p1 -->
 <details>
 <summary>How does activation (gradient) checkpointing cut training VRAM, and what is its compute tax?</summary>
 
 Discards intra-layer activations and recomputes them during backward, adding ~33% compute (`6ND` → `8ND`).
 </details>
 
-<!-- id: ai-tfm-7b-static-gb -->
+<!-- id: ai-tfm-7b-static-gb p1 -->
 <details>
 <summary>Why does fine-tuning a 7B BF16 model (14 GB weights) with full AdamW OOM a single 80 GB GPU?</summary>
 
 Static mixed-precision AdamW state alone takes `7B × 16 B = 112 GB` before any activations.
 </details>
 
-<!-- id: ai-tfm-swiglu-matrices p1 -->
+<!-- id: ai-tfm-swiglu-matrices p2 -->
 <details>
 <summary>How many weight matrices make up a SwiGLU MLP block compared to a classic 2-matrix ReLU MLP?</summary>
 

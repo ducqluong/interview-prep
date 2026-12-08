@@ -134,21 +134,21 @@ The two halves of this lesson share one lesson: averages hide the failure. A bac
 
 ## Q&A
 
-<!-- id: des-tail-amplification -->
+<!-- id: des-tail-amplification p1 -->
 <details>
 <summary>A page fans out to 100 backends each with p99 = 10 ms. What fraction exceed 10 ms?</summary>
 
 ~63% (1 − 0.99^100 ≈ 0.634); the slowest leaf dominates fan-out latency.
 </details>
 
-<!-- id: des-tail-hedged -->
+<!-- id: des-tail-hedged p1 -->
 <details>
 <summary>How does a hedged request cut p999 fan-out latency while adding ≤ 5% load?</summary>
 
 Sends a duplicate read after passing p95 latency and cancels the slower reply.
 </details>
 
-<!-- id: des-tail-hedged-limits p1 -->
+<!-- id: des-tail-hedged-limits p2 -->
 <details>
 <summary>What two safety constraints restrict hedged requests in production?</summary>
 
@@ -162,14 +162,14 @@ Only safe for idempotent reads, and must be disabled during overload.
 86,400 seconds (~10^5 for quick mental math).
 </details>
 
-<!-- id: des-math-100m-qps -->
+<!-- id: des-math-100m-qps p1 -->
 <details>
 <summary>Roughly what average and peak QPS is 100 million requests/day?</summary>
 
 ~1,200 req/s average; ~2,500–6,000 req/s peak (2–5× average).
 </details>
 
-<!-- id: des-math-bandwidth -->
+<!-- id: des-math-bandwidth p1 -->
 <details>
 <summary>What bandwidth is 10,000 req/s × 10 KB, and does it fit a 10 Gbps NIC?</summary>
 

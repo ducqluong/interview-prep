@@ -128,7 +128,7 @@ Tail padding rounds size to a multiple of alignment (8) so array elements stay a
 Taking a reference to an unaligned packed member is undefined behavior.
 </details>
 
-<!-- id: arch-rep-alignas-cacheline -->
+<!-- id: arch-rep-alignas-cacheline p1 -->
 <details>
 <summary>Why mark a per-thread counter struct with <code>alignas(64)</code> (or <code>128</code> on Apple Silicon)?</summary>
 
@@ -142,7 +142,7 @@ Isolates each element onto its own cache line, preventing false-sharing invalida
 24: 7 padding bytes after `a`, then 7 tail bytes after `c`.
 </details>
 
-<!-- id: arch-rep-good-struct-size -->
+<!-- id: arch-rep-good-struct-size p1 -->
 <details>
 <summary><code>sizeof(struct { double b; char a; char c; })</code> on x86-64?</summary>
 
@@ -170,7 +170,7 @@ Two cache accesses, or a bus error on strict-alignment hardware.
 Explicit serialization: `std::memcpy` each field into aligned locals.
 </details>
 
-<!-- id: arch-rep-alignas-size p1 -->
+<!-- id: arch-rep-alignas-size p2 -->
 <details>
 <summary><code>struct alignas(64) S { std::atomic&lt;uint64_t&gt; hits; };</code> — <code>sizeof(S)</code>?</summary>
 

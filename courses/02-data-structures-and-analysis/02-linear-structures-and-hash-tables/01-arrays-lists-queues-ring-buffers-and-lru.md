@@ -175,7 +175,7 @@ Every public method must preserve one strict invariant: **a 1-to-1 bijection bet
 Array: O(1) index, O(n) middle insert. List: O(n) search, O(1) insert at node.
 </details>
 
-<!-- id: cpp-list-unlink-steps -->
+<!-- id: cpp-list-unlink-steps p1 -->
 <details>
 <summary>Two pointer assignments to unlink node <code>x</code> from a sentinel-bounded doubly linked list?</summary>
 
@@ -189,7 +189,7 @@ Array: O(1) index, O(n) middle insert. List: O(n) search, O(1) insert at node.
 No `prev` pointer, so finding the predecessor to rewire `next` requires walking from head.
 </details>
 
-<!-- id: cpp-list-sentinel -->
+<!-- id: cpp-list-sentinel p1 -->
 <details>
 <summary>What do sentinel head and tail nodes eliminate in a doubly linked list?</summary>
 
@@ -210,7 +210,7 @@ Separate heap node allocations—the link pointers live inside the object itself
 Stacks sorted lists with ~half the nodes per level (used in LevelDB/RocksDB memtables, Redis).
 </details>
 
-<!-- id: cpp-stack-vs-queue -->
+<!-- id: cpp-stack-vs-queue p1 -->
 <details>
 <summary>Stack vs. queue: removal order and active ends?</summary>
 
@@ -224,28 +224,28 @@ Stack is LIFO (push/pop one end); queue is FIFO (push back, pop front).
 Front pops either shift O(n) elements or waste front slots forever (use a ring buffer).
 </details>
 
-<!-- id: cpp-ring-buffer-counters -->
+<!-- id: cpp-ring-buffer-counters p1 -->
 <details>
 <summary>Why keep ring-buffer <code>head</code> and <code>tail</code> as monotonic unsigned counters?</summary>
 
 `size = tail − head` avoids full/empty ambiguity and stays exact across unsigned wraparound.
 </details>
 
-<!-- id: cpp-ring-power-of-two -->
+<!-- id: cpp-ring-power-of-two p1 -->
 <details>
 <summary>What constraint is required to map ring-buffer counters with <code>counter &amp; (cap − 1)</code>?</summary>
 
 `capacity` must be a power of two.
 </details>
 
-<!-- id: cpp-math-lru-invariant -->
+<!-- id: cpp-math-lru-invariant p1 -->
 <details>
 <summary>Core invariant linking an <code>LruCache</code>'s hash map and doubly linked list?</summary>
 
 1-to-1 bijection between map keys and list nodes, with `map.size() == list.size() <= capacity`.
 </details>
 
-<!-- id: cpp-math-lru-stale-node -->
+<!-- id: cpp-math-lru-stale-node p1 -->
 <details>
 <summary><code>LruCache::put</code> appends a new node for an existing key without unlinking the old one. Bug?</summary>
 
@@ -259,7 +259,7 @@ Two nodes exist for one key; evicting the stale node leaves the map dangling (us
 Unlinking an accessed node needs `prev` in O(1), and tail eviction needs the key for `map.erase`.
 </details>
 
-<!-- id: dsa-lru-ttl-read -->
+<!-- id: dsa-lru-ttl-read p1 -->
 <details>
 <summary>In a TTL-enabled LRU cache, what should <code>get(key)</code> do on an expired vs. live hit?</summary>
 

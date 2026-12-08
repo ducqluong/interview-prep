@@ -171,7 +171,7 @@ Reliability comes from keeping unacknowledged bytes until an ACK covers them. Th
 
 ## Q&A
 
-<!-- id: net-tcp-cumulative-ack -->
+<!-- id: net-tcp-cumulative-ack p1 -->
 <details>
 <summary>What does a cumulative TCP ACK of 5,001 mean?</summary>
 
@@ -185,14 +185,14 @@ Every byte through 5,000 arrived intact; byte 5,001 is expected next.
 Three duplicate ACKs for the same byte, signaling later segments arrived past a gap.
 </details>
 
-<!-- id: net-tcp-sack -->
+<!-- id: net-tcp-sack p1 -->
 <details>
 <summary>What does selective acknowledgment (SACK) add to cumulative ACKs?</summary>
 
 Ranges already received past a gap, so only missing segments are resent.
 </details>
 
-<!-- id: net-tcp-rto-tail -->
+<!-- id: net-tcp-rto-tail p1 -->
 <details>
 <summary>Why do TCP retransmission timeouts (RTO) spike tail latency on fast LANs?</summary>
 
@@ -220,7 +220,7 @@ The receiver's socket buffer, bounding in-flight bytes to advertised free space.
 Its buffer fills, `rwnd` drops to zero, and the sender stalls (network backpressure).
 </details>
 
-<!-- id: net-tcp-zero-window-ss p1 -->
+<!-- id: net-tcp-zero-window-ss p2 -->
 <details>
 <summary>How does a stuck TCP zero-window stall appear in <code>ss</code>?</summary>
 
@@ -241,7 +241,7 @@ Large `Recv-Q` on the slow receiver and large `Send-Q` on the blocked sender.
 Starts at 10 segments (~14 KB), doubling every RTT until loss or `ssthresh`.
 </details>
 
-<!-- id: net-tcp-cold-connection -->
+<!-- id: net-tcp-cold-connection p1 -->
 <details>
 <summary>Why is a 1 MB transfer slower on a fresh TCP connection than a reused one?</summary>
 
@@ -255,7 +255,7 @@ Slow start begins at ~14 KB and needs several RTTs to ramp up `cwnd`.
 Adds ~1 segment per RTT, and cuts multiplicatively on loss (×0.5 Reno, ×0.7 CUBIC).
 </details>
 
-<!-- id: net-tcp-timeout-cwnd -->
+<!-- id: net-tcp-timeout-cwnd p1 -->
 <details>
 <summary>What happens to <code>cwnd</code> when a TCP retransmission timeout (RTO) fires?</summary>
 
@@ -283,21 +283,21 @@ Keeps queues short on lossy WANs, at some fairness cost to loss-based flows.
 Congested routers mark IP headers instead of dropping packets, telling senders to back off.
 </details>
 
-<!-- id: net-tcp-nagle -->
+<!-- id: net-tcp-nagle p1 -->
 <details>
 <summary>What does Nagle's algorithm do to small outbound writes?</summary>
 
 Buffers tiny writes while earlier data is unACKed, coalescing them into fuller segments.
 </details>
 
-<!-- id: net-tcp-nagle-delayed-ack -->
+<!-- id: net-tcp-nagle-delayed-ack p1 -->
 <details>
 <summary>Why do two small writes on a 1 ms LAN suddenly take ~40 ms?</summary>
 
 Nagle holds the second write for an ACK; Linux delays that ACK up to 40 ms.
 </details>
 
-<!-- id: net-tcp-nodelay -->
+<!-- id: net-tcp-nodelay p1 -->
 <details>
 <summary>How do you eliminate the 40 ms Nagle + delayed-ACK stall?</summary>
 

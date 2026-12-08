@@ -129,21 +129,21 @@ Two's-complement range is asymmetric, so `+2³¹` overflows a 32-bit signed `int
 `0xffffffff` (4,294,967,295): same-width conversion preserves bits and changes interpretation.
 </details>
 
-<!-- id: arch-rep-sign-extension -->
+<!-- id: arch-rep-sign-extension p1 -->
 <details>
 <summary>What happens to the upper bits when widening <code>int8_t{-1}</code> to <code>int32_t</code>?</summary>
 
 Sign extension copies the sign bit (`1`) upward, preserving −1 as `0xffffffff`.
 </details>
 
-<!-- id: arch-rep-float-fields -->
+<!-- id: arch-rep-float-fields p1 -->
 <details>
 <summary>What are the bit widths of FP32's sign, exponent, and fraction fields?</summary>
 
 1 sign, 8 exponent (bias 127), and 23 fraction bits.
 </details>
 
-<!-- id: arch-rep-fp64-fields p1 -->
+<!-- id: arch-rep-fp64-fields p2 -->
 <details>
 <summary>What are the bit widths of FP64's sign, exponent, and fraction fields?</summary>
 
@@ -157,14 +157,14 @@ Sign extension copies the sign bit (`1`) upward, preserving −1 as `0xffffffff`
 0.1 and 0.2 repeat infinitely in binary, so rounded storage sums to `0.30000000000000004`.
 </details>
 
-<!-- id: arch-rep-float-exact-ints -->
+<!-- id: arch-rep-float-exact-ints p1 -->
 <details>
 <summary>At what integer does a <code>float</code> counter stop incrementing by 1?</summary>
 
 2²⁴ (16,777,216): above it, spacing exceeds 1 so `+1` rounds back down.
 </details>
 
-<!-- id: arch-rep-double-exact-ints -->
+<!-- id: arch-rep-double-exact-ints p1 -->
 <details>
 <summary>Up to what integer can an IEEE 754 <code>double</code> represent every integer exactly?</summary>
 
@@ -178,7 +178,7 @@ Sign extension copies the sign bit (`1`) upward, preserving −1 as `0xffffffff`
 Decimal fractions like 0.10 aren't exact in binary, causing rounding drift that breaks reconciliation.
 </details>
 
-<!-- id: arch-rep-inf-vs-nan p1 -->
+<!-- id: arch-rep-inf-vs-nan p2 -->
 <details>
 <summary>In IEEE 754 bits, how does NaN differ from ±Infinity?</summary>
 
@@ -199,7 +199,7 @@ NaN compares unequal to every value, including itself.
 All-zero exponent, nonzero fraction, and no implied leading `1.`.
 </details>
 
-<!-- id: arch-rep-subnormal-cliff p1 -->
+<!-- id: arch-rep-subnormal-cliff p2 -->
 <details>
 <summary>Why can numeric code suddenly run 10–100× slower as values approach zero?</summary>
 
@@ -220,7 +220,7 @@ Exponent bits set dynamic range; fraction (mantissa) bits set precision.
 BF16 keeps FP32's 8-bit exponent (~3.4×10³⁸), avoiding FP16's 65,504 overflow ceiling and loss scaling.
 </details>
 
-<!-- id: arch-rep-bf16-bits p1 -->
+<!-- id: arch-rep-bf16-bits p2 -->
 <details>
 <summary>How is an FP32 value converted into BF16 at the bit level?</summary>
 

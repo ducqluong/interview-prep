@@ -83,14 +83,14 @@ UTF-8's prefix design gives three crucial properties—and one sharp trap:
 
 ## Q&A
 
-<!-- id: arch-rep-hex-why -->
+<!-- id: arch-rep-hex-why p1 -->
 <details>
 <summary>Why do programmers inspect raw bytes in hexadecimal rather than decimal?</summary>
 
 One hex digit equals 4 bits, so every byte is exactly two hex digits.
 </details>
 
-<!-- id: arch-rep-byte-range -->
+<!-- id: arch-rep-byte-range p2 -->
 <details>
 <summary>What is the unsigned value range of an 8-bit byte?</summary>
 
@@ -111,7 +111,7 @@ One hex digit equals 4 bits, so every byte is exactly two hex digits.
 Big-endian (network byte order); little-endian hosts convert via `htonl`/`ntohl` or `std::byteswap`.
 </details>
 
-<!-- id: arch-rep-endian-when -->
+<!-- id: arch-rep-endian-when p1 -->
 <details>
 <summary>When does byte order affect C++ code?</summary>
 
@@ -139,28 +139,28 @@ Continuation bytes (`10xxxxxx`) never share a bit prefix with any character's st
 `size()` counts bytes, and UTF-8 encodes `é` (U+00E9) in two bytes.
 </details>
 
-<!-- id: arch-rep-utf8-truncate -->
+<!-- id: arch-rep-utf8-truncate p1 -->
 <details>
 <summary>What breaks if you truncate a UTF-8 string at an arbitrary byte offset like <code>s.substr(0, 100)</code>?</summary>
 
 It can split a multi-byte code point mid-sequence, emitting invalid UTF-8 bytes.
 </details>
 
-<!-- id: arch-rep-hex-convert -->
+<!-- id: arch-rep-hex-convert p2 -->
 <details>
 <summary>Convert decimal <code>200</code> to hexadecimal.</summary>
 
 `0xc8`: binary `1100 1000`, nibbles `c` and `8`.
 </details>
 
-<!-- id: arch-rep-deadbeef-le -->
+<!-- id: arch-rep-deadbeef-le p1 -->
 <details>
 <summary>Bytes of <code>0xdeadbeef</code> stored little-endian, lowest address first?</summary>
 
 `ef be ad de`: the byte order reverses, but each byte's bits don't.
 </details>
 
-<!-- id: arch-rep-utf8-e-acute p1 -->
+<!-- id: arch-rep-utf8-e-acute p2 -->
 <details>
 <summary>UTF-8 bytes for <code>é</code> (<code>U+00E9</code>)?</summary>
 
@@ -174,7 +174,7 @@ It can split a multi-byte code point mid-sequence, emitting invalid UTF-8 bytes.
 Four: `U+10000`–`U+10FFFF` use `11110xxx` plus three continuation bytes.
 </details>
 
-<!-- id: arch-rep-code-point p1 -->
+<!-- id: arch-rep-code-point -->
 <details>
 <summary>Unicode code point vs. UTF-8 encoding?</summary>
 

@@ -201,7 +201,7 @@ Multi-AZ is sync standby for HA failover (no reads); Read Replicas replicate asy
 Schema design, indexes, connection pooling, query patterns, and sharding.
 </details>
 
-<!-- id: ops-cloud-eks-ownership p1 -->
+<!-- id: ops-cloud-eks-ownership p2 -->
 <details>
 <summary>On managed Kubernetes (EKS/GKE), what does the cloud run vs. what do you manage?</summary>
 

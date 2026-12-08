@@ -185,7 +185,7 @@ Every row is a specific two-transaction interleaving, and the default level of m
 Atomicity undoes partial work on crash/abort; isolation hides partial work from concurrent transactions.
 </details>
 
-<!-- id: db-txn-consistency -->
+<!-- id: db-txn-consistency p1 -->
 <details>
 <summary>Why isn't the "C" in ACID a standalone database guarantee?</summary>
 
@@ -199,21 +199,21 @@ Application invariants are the app's job; the database only checks constraints a
 Flushes the transaction's write-ahead log records to disk with `fsync`.
 </details>
 
-<!-- id: db-anom-dirty-write -->
+<!-- id: db-anom-dirty-write p1 -->
 <details>
 <summary>What anomaly occurs when one transaction overwrites another's uncommitted write?</summary>
 
 A dirty write, letting interleaved updates leave related rows referencing different buyers.
 </details>
 
-<!-- id: db-anom-dirty-read -->
+<!-- id: db-anom-dirty-read p1 -->
 <details>
 <summary>What anomaly occurs when a query sees uncommitted writes that later roll back?</summary>
 
 A dirty read, exposing uncommitted changes that may never commit.
 </details>
 
-<!-- id: db-anom-read-skew -->
+<!-- id: db-anom-read-skew p1 -->
 <details>
 <summary>A backup reads Account 1 before a transfer and Account 2 after it, losing 100—what anomaly is this?</summary>
 
@@ -234,14 +234,14 @@ A phantom read, where a query's matching row set changes mid-transaction.
 A lost update, where the second write silently overwrites the first.
 </details>
 
-<!-- id: db-anom-write-skew -->
+<!-- id: db-anom-write-skew p1 -->
 <details>
 <summary>Two on-call doctors read "2 on call" and update different rows to go off call—what anomaly is this?</summary>
 
 Write skew: disjoint row writes jointly violate a cross-row invariant.
 </details>
 
-<!-- id: db-anom-write-skew-locks -->
+<!-- id: db-anom-write-skew-locks p1 -->
 <details>
 <summary>Why don't row locks on modified rows stop write skew?</summary>
 
@@ -262,14 +262,14 @@ Only dirty reads and dirty writes; read skew, phantoms, lost updates, and write 
 Non-repeatable reads (read skew) and most read phantoms via a fixed transaction snapshot.
 </details>
 
-<!-- id: db-iso-snapshot-skew -->
+<!-- id: db-iso-snapshot-skew p1 -->
 <details>
 <summary>Which major anomaly still slips through snapshot isolation?</summary>
 
 Write skew (and lost updates in engines without conflict detection).
 </details>
 
-<!-- id: db-iso-defaults -->
+<!-- id: db-iso-defaults p1 -->
 <details>
 <summary>What are the default isolation levels in PostgreSQL vs. MySQL InnoDB?</summary>
 

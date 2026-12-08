@@ -139,7 +139,7 @@ Adding **`explicit Seconds(int s)`** blocks the implicit conversion so `set_time
 Implementation-defined has one compiler-documented choice; UB has zero guarantees and enables optimizer assumptions.
 </details>
 
-<!-- id: cpp-types-unspecified p1 -->
+<!-- id: cpp-types-unspecified p2 -->
 <details>
 <summary>What category of behavior is argument evaluation order in <code>f(a(), b())</code>?</summary>
 
@@ -160,7 +160,7 @@ Optimizers assume UB never occurs and delete checks or branches that debug build
 Multiplication overflows in 32-bit `int` before widening; cast an operand (`std::int64_t{count} * item_bytes`).
 </details>
 
-<!-- id: cpp-types-overflow-check-deleted -->
+<!-- id: cpp-types-overflow-check-deleted p1 -->
 <details>
 <summary>Why can <code>-O2</code> optimize <code>if (x + 1 &lt; x)</code> to <code>false</code> for signed <code>int x</code>?</summary>
 
@@ -181,14 +181,14 @@ Signed overflow is undefined behavior; unsigned overflow is defined and wraps mo
 Plain `char` is signed there (0xE9 reads as −23); use `unsigned char`, `uint8_t`, or `std::byte`.
 </details>
 
-<!-- id: cpp-types-int-vs-size-t -->
+<!-- id: cpp-types-int-vs-size-t p1 -->
 <details>
 <summary>Why is <code>int n = -1; n &lt; v.size()</code> false?</summary>
 
 `n` converts to `size_t` (2⁶⁴−1); `std::cmp_less(n, v.size())` compares correctly.
 </details>
 
-<!-- id: cpp-types-signed-wider-unsigned -->
+<!-- id: cpp-types-signed-wider-unsigned p2 -->
 <details>
 <summary>Result of <code>int64_t{-1} &lt; uint32_t{1}</code> and why?</summary>
 
@@ -202,14 +202,14 @@ Plain `char` is signed there (0xE9 reads as −23); use `unsigned char`, `uint8_
 `v.size() - 1` wraps to 2⁶⁴−1, reading out of bounds; write `i + 1 < v.size()`.
 </details>
 
-<!-- id: cpp-types-integral-promotion -->
+<!-- id: cpp-types-integral-promotion p1 -->
 <details>
 <summary><code>uint8_t a = 200, b = 100; uint8_t s = a + b;</code> — value of <code>s</code> and why?</summary>
 
 `44`—both promote to `int` (`300`), and storing back keeps only the low 8 bits.
 </details>
 
-<!-- id: cpp-types-brace-narrowing -->
+<!-- id: cpp-types-brace-narrowing p1 -->
 <details>
 <summary><code>int x = 3.7;</code> vs. <code>int x{3.7};</code>?</summary>
 

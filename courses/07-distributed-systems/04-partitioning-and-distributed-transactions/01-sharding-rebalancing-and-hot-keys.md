@@ -138,7 +138,7 @@ Partitioning works by giving every key exactly one home. That makes writes scale
 
 ## Q&A
 
-<!-- id: ds-part-vertical-vs-horizontal -->
+<!-- id: ds-part-vertical-vs-horizontal p1 -->
 <details>
 <summary>Vertical vs. horizontal scaling: what ceilings does vertical scaling hit?</summary>
 
@@ -173,14 +173,14 @@ Hashes `user_id` evenly across partitions and sorts by `timestamp` inside each p
 Remaps roughly `(N - 1)/N` of all keys, triggering massive unnecessary data movement.
 </details>
 
-<!-- id: ds-part-fixed-partitions -->
+<!-- id: ds-part-fixed-partitions p1 -->
 <details>
 <summary>How does pre-creating far more logical partitions than physical nodes simplify rebalancing?</summary>
 
 Whole partition files move to new nodes without rehashing keys or changing key-to-partition mappings.
 </details>
 
-<!-- id: ds-part-dynamic-split -->
+<!-- id: ds-part-dynamic-split p1 -->
 <details>
 <summary>How do range-partitioned stores like HBase and CockroachDB rebalance growing shards?</summary>
 
@@ -215,7 +215,7 @@ Place a caching tier or local read replicas in front of the hot partition.
 Salt the key with random suffix `0..K-1` on write, then scatter-gather all K keys on read.
 </details>
 
-<!-- id: des-case-pay-hot-account -->
+<!-- id: des-case-pay-hot-account p1 -->
 <details>
 <summary>How do you scale a hot platform-fee account receiving 5,000 TPS without lock contention?</summary>
 

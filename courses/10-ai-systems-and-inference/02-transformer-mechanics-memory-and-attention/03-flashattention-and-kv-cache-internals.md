@@ -118,7 +118,7 @@ When HBM fills, RadixAttention evicts unused **leaf** nodes in LRU order while k
 
 ## Q&A
 
-<!-- id: ai-attn-hbm-wall -->
+<!-- id: ai-attn-hbm-wall p1 -->
 <details>
 <summary>How big is one layer's naive FP16 <code>QK^T</code> matrix for 32 heads at sequence length 32,768?</summary>
 
@@ -167,7 +167,7 @@ The final row max `m` and softmax normalization sum `l` (logsumexp), not the `S 
 Recomputing `K` and `V` projections for all `t − 1` prior tokens at every decode step `t`.
 </details>
 
-<!-- id: ai-attn-radix-evict p1 -->
+<!-- id: ai-attn-radix-evict p2 -->
 <details>
 <summary>When GPU HBM fills up, how does SGLang's RadixAttention evict cached KV prefix blocks?</summary>
 
@@ -188,7 +188,7 @@ Evicts unreferenced leaf nodes in LRU order, keeping hot shared prefix roots pin
 `2 × layers × KV_heads × head_dim × bytes_per_elem × sequence_length`.
 </details>
 
-<!-- id: ds-llm-kv-per-token -->
+<!-- id: ds-llm-kv-per-token p1 -->
 <details>
 <summary>80 layers, 8 KV heads, head dim 128, FP16: KV-cache bytes per token?</summary>
 
@@ -202,21 +202,21 @@ About 320 KB: 2 × 80 × 8 × 128 × 2 bytes.
 Shares fewer KV heads across query heads, linearly reducing `H_kv` in KV bytes.
 </details>
 
-<!-- id: ds-llm-paged-attention -->
+<!-- id: ds-llm-paged-attention p1 -->
 <details>
 <summary>How does vLLM's PagedAttention eliminate 60–80% HBM KV-cache fragmentation?</summary>
 
 Splits KV cache into fixed non-contiguous blocks allocated on demand via a per-request block table.
 </details>
 
-<!-- id: ds-llm-paged-cow -->
+<!-- id: ds-llm-paged-cow p1 -->
 <details>
 <summary>How does PagedAttention share system-prompt or beam-search KV caches across requests?</summary>
 
 Multiple block tables point to the same physical KV blocks using copy-on-write.
 </details>
 
-<!-- id: ds-llm-radix-attention -->
+<!-- id: ds-llm-radix-attention p1 -->
 <details>
 <summary>How does SGLang's RadixAttention reuse KV prefixes across multi-turn requests?</summary>
 

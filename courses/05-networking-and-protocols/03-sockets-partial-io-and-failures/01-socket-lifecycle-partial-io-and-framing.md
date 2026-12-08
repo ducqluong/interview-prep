@@ -236,28 +236,28 @@ Each connected socket is distinguished by its full 5-tuple (including client IP 
 No; `accept()` pops each completed connection and returns a fresh data file descriptor.
 </details>
 
-<!-- id: net-sock-reuseaddr -->
+<!-- id: net-sock-reuseaddr p1 -->
 <details>
 <summary>Restarting a server fails with <code>EADDRINUSE</code> while old sockets sit in <code>TIME_WAIT</code>. Fix?</summary>
 
 Set `SO_REUSEADDR` before `bind()` so the port can rebind over `TIME_WAIT` sockets.
 </details>
 
-<!-- id: net-sock-shutdown-wr -->
+<!-- id: net-sock-shutdown-wr p1 -->
 <details>
 <summary>What does <code>shutdown(fd, SHUT_WR)</code> do that <code>close()</code> cannot?</summary>
 
 Sends FIN ("done sending") while keeping the descriptor open to read remaining replies.
 </details>
 
-<!-- id: net-sock-kernel-handshake -->
+<!-- id: net-sock-kernel-handshake p1 -->
 <details>
 <summary>When does the TCP 3-way handshake finish on a server relative to <code>accept()</code>?</summary>
 
 Before `accept()`: the kernel completes handshakes independently and queues ready sockets.
 </details>
 
-<!-- id: net-sock-two-queues -->
+<!-- id: net-sock-two-queues p1 -->
 <details>
 <summary>SYN queue vs. accept queue: what connection state sits in each?</summary>
 
@@ -278,7 +278,7 @@ SYN cookies let the kernel complete handshakes statelessly without allocating SY
 The smaller of `listen(backlog)` and `net.core.somaxconn`.
 </details>
 
-<!-- id: net-sock-accept-overflow -->
+<!-- id: net-sock-accept-overflow p1 -->
 <details>
 <summary>Connect latency suddenly jumps in ~1 s then 3 s steps. What server queue overflowed?</summary>
 
@@ -292,7 +292,7 @@ The accept queue: dropped SYNs/final ACKs force 1 s + 2 s retransmissions.
 `ListenOverflows` (established connections dropped because the app accepts too slowly).
 </details>
 
-<!-- id: net-sock-ss-queues p1 -->
+<!-- id: net-sock-ss-queues p2 -->
 <details>
 <summary>On a <code>LISTEN</code> socket in <code>ss -lnt</code>, what do <code>Recv-Q</code> and <code>Send-Q</code> show?</summary>
 
@@ -320,14 +320,14 @@ End of stream: the peer sent FIN and will send no more bytes.
 A full send buffer makes `write()` accept only a prefix of your buffer.
 </details>
 
-<!-- id: net-sock-eintr-eagain -->
+<!-- id: net-sock-eintr-eagain p1 -->
 <details>
 <summary>In a non-blocking <code>write()</code> loop, how should you handle <code>EINTR</code> vs. <code>EAGAIN</code>?</summary>
 
 `EINTR`: retry immediately; `EAGAIN`: send buffer is full, wait for writability.
 </details>
 
-<!-- id: net-sock-localhost-trap -->
+<!-- id: net-sock-localhost-trap p1 -->
 <details>
 <summary>Why does code assuming "one <code>read()</code> = one message" pass on localhost yet break remotely?</summary>
 
@@ -341,7 +341,7 @@ Localhost delivers small messages whole; real networks split or coalesce bytes a
 Length prefix tells exact bytes upfront; delimiters require scanning and payload escaping.
 </details>
 
-<!-- id: net-sock-length-cap -->
+<!-- id: net-sock-length-cap p1 -->
 <details>
 <summary>Why must a length-prefixed TCP reader reject oversized frame lengths before allocating?</summary>
 

@@ -83,7 +83,7 @@ Practice **active benchmarking**: attach a profiler or hardware-counter tool (`p
 Queueing makes latency climb steeply as load nears capacity, so latency alone is meaningless.
 </details>
 
-<!-- id: arch-perf-response-vs-service -->
+<!-- id: arch-perf-response-vs-service p1 -->
 <details>
 <summary>How does client response time differ from service time?</summary>
 
@@ -104,7 +104,7 @@ Waiting off-CPU on I/O, locks, or the scheduler—invisible to a CPU profiler.
 The 29.9 ms average matches no real request while hiding the 2-second tail outlier.
 </details>
 
-<!-- id: arch-perf-p99-def -->
+<!-- id: arch-perf-p99-def p2 -->
 <details>
 <summary>What does a p99 latency of 50 ms mean?</summary>
 
@@ -125,77 +125,77 @@ About 63% (`1 − 0.99¹⁰⁰`), turning backend p99 into the page's median exp
 Percentiles aren't additive; merge raw histograms (HdrHistogram, Prometheus buckets) first, then compute p99.
 </details>
 
-<!-- id: arch-perf-coordinated-omission -->
+<!-- id: arch-perf-coordinated-omission p1 -->
 <details>
 <summary>How does a closed-loop load generator hide a 1-second server stall?</summary>
 
 It waits for the stalled response instead of sending scheduled traffic, omitting hundreds of slow requests.
 </details>
 
-<!-- id: arch-perf-open-loop -->
+<!-- id: arch-perf-open-loop p1 -->
 <details>
 <summary>How does an open-loop load generator (like <code>wrk2</code>) prevent coordinated omission?</summary>
 
 Sends on a fixed arrival schedule regardless of responses and measures from intended send time.
 </details>
 
-<!-- id: arch-perf-closed-loop-ok -->
+<!-- id: arch-perf-closed-loop-ok p2 -->
 <details>
 <summary>When is a closed-loop load generator still valid to use?</summary>
 
 Measuring maximum sustainable throughput, never tail latency under load.
 </details>
 
-<!-- id: arch-perf-dce -->
+<!-- id: arch-perf-dce p1 -->
 <details>
 <summary>A <code>-O2</code> microbenchmark runs 100× faster than expected. What likely happened?</summary>
 
 Dead-code elimination deleted unused work; consume results via `benchmark::DoNotOptimize` or a printed checksum.
 </details>
 
-<!-- id: arch-perf-const-fold p1 -->
+<!-- id: arch-perf-const-fold p2 -->
 <details>
 <summary>How do you stop compiler constant folding from precomputing a microbenchmark?</summary>
 
 Feed inputs at runtime instead of compile-time constants.
 </details>
 
-<!-- id: arch-perf-warmup -->
+<!-- id: arch-perf-warmup p1 -->
 <details>
 <summary>Why must a benchmark discard its first iterations?</summary>
 
 Initial runs pay one-time cold caches, page faults, CPU frequency ramp-up, and JIT compilation.
 </details>
 
-<!-- id: arch-perf-working-set -->
+<!-- id: arch-perf-working-set p1 -->
 <details>
 <summary>Why can benchmarking with a tiny input produce misleadingly fast latency?</summary>
 
 The working set fits in L1/L2 cache, hiding production DRAM cache misses.
 </details>
 
-<!-- id: arch-perf-single-run -->
+<!-- id: arch-perf-single-run p2 -->
 <details>
 <summary>Why is a single benchmark run unreliable even after warmup?</summary>
 
 Frequency scaling, thermal throttling, and noisy neighbors skew it; repeat, report distributions, pin CPUs.
 </details>
 
-<!-- id: arch-perf-short-op p1 -->
+<!-- id: arch-perf-short-op p2 -->
 <details>
 <summary>Why shouldn't you time a single nanosecond-scale operation directly?</summary>
 
 Clock resolution and timer call overhead dominate; time a large batch and divide.
 </details>
 
-<!-- id: arch-perf-debug-build -->
+<!-- id: arch-perf-debug-build p2 -->
 <details>
 <summary>Why are <code>-O0</code> debug-build benchmark numbers invalid for performance work?</summary>
 
 They measure unoptimized overhead that release builds (`-O2`/`-O3`) completely remove.
 </details>
 
-<!-- id: arch-perf-active-bench p1 -->
+<!-- id: arch-perf-active-bench p2 -->
 <details>
 <summary>What is active benchmarking?</summary>
 

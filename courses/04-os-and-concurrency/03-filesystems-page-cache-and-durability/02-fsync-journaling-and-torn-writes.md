@@ -204,28 +204,28 @@ Dirty file data and metadata written to storage, plus the drive's volatile cache
 It skips metadata unnecessary to read data back, like `mtime`, avoiding an extra write.
 </details>
 
-<!-- id: os-fs-plp p1 -->
+<!-- id: os-fs-plp p2 -->
 <details>
 <summary>Why is <code>fsync()</code> orders of magnitude faster on enterprise SSDs with power-loss protection?</summary>
 
 Capacitors power flushing the drive's DRAM cache on outage, allowing safe immediate flush acknowledgment.
 </details>
 
-<!-- id: os-fs-group-commit -->
+<!-- id: os-fs-group-commit p1 -->
 <details>
 <summary>How do databases overcome high <code>fsync()</code> latency under heavy write concurrency?</summary>
 
 Group commit batches many concurrent transactions' WAL records into a single `fsync()`.
 </details>
 
-<!-- id: os-fs-fsync-ceiling -->
+<!-- id: os-fs-fsync-ceiling p1 -->
 <details>
 <summary>Each <code>fsync</code> takes 2 ms and every commit flushes alone. Maximum commits per second?</summary>
 
 500, regardless of core count, until group commit batches flushes.
 </details>
 
-<!-- id: os-fs-dir-fsync -->
+<!-- id: os-fs-dir-fsync p1 -->
 <details>
 <summary>Why is <code>fsync(file_fd)</code> insufficient to make a newly created file survive a crash?</summary>
 
@@ -239,14 +239,14 @@ The filename lives in the parent directory, which also needs `fsync(dir_fd)` to 
 Write a temp file, `fsync` it, `rename` over the target, then `fsync` the directory.
 </details>
 
-<!-- id: os-fs-zero-length -->
+<!-- id: os-fs-zero-length p1 -->
 <details>
 <summary>What crash bug results from calling <code>rename()</code> on a temp file before <code>fsync()</code>ing it?</summary>
 
 A zero-length or corrupted file, if the rename persists before the file's data blocks.
 </details>
 
-<!-- id: os-fs-fsync-failure -->
+<!-- id: os-fs-fsync-failure p2 -->
 <details>
 <summary>Why do modern databases crash instead of retrying after a Linux <code>fsync()</code> error?</summary>
 
@@ -274,28 +274,28 @@ It writes file data blocks to disk before committing the corresponding metadata 
 `writeback` is fastest but risks stale data; `journal` logs data too at half write bandwidth.
 </details>
 
-<!-- id: os-fs-torn-write -->
+<!-- id: os-fs-torn-write p1 -->
 <details>
 <summary>Why can a crash during an 8 KB database page write leave half-old, half-new data?</summary>
 
 Storage devices guarantee atomic writes only at sector granularity (512 bytes or 4 KB).
 </details>
 
-<!-- id: os-fs-torn-db-page -->
+<!-- id: os-fs-torn-db-page p2 -->
 <details>
 <summary>How does PostgreSQL recover from a torn 8 KB database page write?</summary>
 
 Page checksums detect corruption and full-page writes in the WAL restore the intact page.
 </details>
 
-<!-- id: os-fs-wal-crc -->
+<!-- id: os-fs-wal-crc p1 -->
 <details>
 <summary>How does a WAL recover from a torn tail record after a crash?</summary>
 
 Recovery validates each record's CRC checksum and truncates the log at the first mismatch.
 </details>
 
-<!-- id: os-fs-torn-tail-safe -->
+<!-- id: os-fs-torn-tail-safe p1 -->
 <details>
 <summary>Why is truncating a torn WAL tail record safe for clients?</summary>
 
@@ -316,7 +316,7 @@ Flash programs 4–16 KB pages but can erase only whole blocks of hundreds of pa
 The FTL writes updates to fresh pages and copies live pages during block garbage collection.
 </details>
 
-<!-- id: os-fs-sequential-ssd p1 -->
+<!-- id: os-fs-sequential-ssd p2 -->
 <details>
 <summary>Why do WALs and LSM-tree files keep SSD write amplification near 1?</summary>
 

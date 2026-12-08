@@ -142,42 +142,42 @@ Use exec-form `ENTRYPOINT ["app"]` with an explicit `SIGTERM` handler, or run a 
 
 ## Q&A
 
-<!-- id: ops-lin-vmstat-iostat -->
+<!-- id: ops-lin-vmstat-iostat p2 -->
 <details>
 <summary>Which Linux commands reveal CPU run-queue saturation (<code>r</code>) vs. disk wait (<code>await</code>)?</summary>
 
 `vmstat 1` shows CPU run queue and swap; `iostat -xz 1` shows `%util` and `await`.
 </details>
 
-<!-- id: ops-lin-df-vs-du -->
+<!-- id: ops-lin-df-vs-du p2 -->
 <details>
 <summary>Disk full on Linux: what does <code>df -h</code> show vs. <code>du -sh *</code>?</summary>
 
 `df -h` shows filesystem usage; `du -sh *` sums directory sizes to find large files.
 </details>
 
-<!-- id: ops-lin-dmesg-oom -->
+<!-- id: ops-lin-dmesg-oom p1 -->
 <details>
 <summary>A process vanished with exit code <code>137</code>. Which command confirms a kernel OOMKill?</summary>
 
 `dmesg -T | grep -i oom` shows the victim PID and cgroup memory limit.
 </details>
 
-<!-- id: ops-lin-lsof -->
+<!-- id: ops-lin-lsof p1 -->
 <details>
 <summary>How do you find who holds port <code>8000</code> or leaked fds (<code>EMFILE</code>) on Linux?</summary>
 
 `lsof -i :8000` for port owners; `lsof -p <pid>` for open fds and deleted-but-open files.
 </details>
 
-<!-- id: ops-lin-ss-vs-tcpdump -->
+<!-- id: ops-lin-ss-vs-tcpdump p1 -->
 <details>
 <summary><code>ss</code> vs. <code>tcpdump</code>: what does each inspect?</summary>
 
 `ss` reads the kernel socket table (`CLOSE_WAIT`, queues); `tcpdump` captures live wire packets.
 </details>
 
-<!-- id: ops-lin-strace-what -->
+<!-- id: ops-lin-strace-what p1 -->
 <details>
 <summary>What does <code>strace -f -p &lt;pid&gt;</code> reveal on a hung staging process?</summary>
 
@@ -247,7 +247,7 @@ Writes in the container's writable layer vanish on deletion; volumes persist acr
 All 8 threads burn 200 ms in 25 ms, then freeze for the remaining 75 ms of the period.
 </details>
 
-<!-- id: ops-cont-pid1-signals -->
+<!-- id: ops-cont-pid1-signals p1 -->
 <details>
 <summary>What two special kernel rules affect PID 1 inside a container?</summary>
 

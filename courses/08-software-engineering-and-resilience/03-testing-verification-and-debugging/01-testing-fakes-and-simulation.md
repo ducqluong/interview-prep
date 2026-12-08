@@ -177,7 +177,7 @@ Example tests confirm what you expected; generated inputs, fuzzing, and simulati
 E2E tests are slow, flaky, and hide which component actually broke.
 </details>
 
-<!-- id: des-test-change-detector -->
+<!-- id: des-test-change-detector p1 -->
 <details>
 <summary>A unit test fails after refactoring internals with identical public behavior. What anti-pattern is this?</summary>
 
@@ -191,7 +191,7 @@ A change-detector test coupled to private call order or implementation details.
 Fakes test real state transitions across refactors; mocks break on call-order changes.
 </details>
 
-<!-- id: des-test-stub-vs-fake p1 -->
+<!-- id: des-test-stub-vs-fake p2 -->
 <details>
 <summary>Stub vs. fake test double: how do they differ?</summary>
 
@@ -205,14 +205,14 @@ A stub returns canned answers statelessly; a fake runs a lightweight working imp
 Stubbing a mock to return X and only asserting it returned X.
 </details>
 
-<!-- id: des-test-property -->
+<!-- id: des-test-property p1 -->
 <details>
 <summary>How does property-based testing catch edge cases missed by example-based tests?</summary>
 
 Feeds thousands of random inputs asserting universal invariants like `decode(encode(x)) == x`.
 </details>
 
-<!-- id: des-test-shrink p1 -->
+<!-- id: des-test-shrink p2 -->
 <details>
 <summary>What does shrinking do after a property-based test finds a failing random input?</summary>
 
@@ -240,7 +240,7 @@ Crashes, out-of-bounds reads, UB, and hangs in parsers, codecs, and WAL readers.
 Replaces clocks, RNG, scheduling, disk, and network with one seeded single-process simulator.
 </details>
 
-<!-- id: des-test-dst-prereq p1 -->
+<!-- id: des-test-dst-prereq p2 -->
 <details>
 <summary>What design property must code have before deterministic simulation can test it?</summary>
 

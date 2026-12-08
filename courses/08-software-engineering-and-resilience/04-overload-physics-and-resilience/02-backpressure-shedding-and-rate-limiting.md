@@ -208,7 +208,7 @@ Full quotas at 0:59 and 1:00 allow a 2× burst across the window boundary.
 Log stores O(requests) timestamps per key; weighted counter stores just two window counts.
 </details>
 
-<!-- id: des-case-rl-lua -->
+<!-- id: des-case-rl-lua p1 -->
 <details>
 <summary>Why run a Redis rate limiter in a Lua script instead of <code>GET</code> then <code>SET</code>?</summary>
 
@@ -222,14 +222,14 @@ Runs atomically on Redis's single thread, preventing concurrent gateways from ra
 Maintain local token buckets per gateway and sync counters periodically with the central store.
 </details>
 
-<!-- id: des-case-rl-token-lease p1 -->
+<!-- id: des-case-rl-token-lease p2 -->
 <details>
 <summary>How does local token leasing cut Redis QPS in a distributed API gateway?</summary>
 
 Gateways lease token batches (e.g., 20) from Redis, trading tiny overage for 10–20× fewer hops.
 </details>
 
-<!-- id: des-case-rl-fail-open -->
+<!-- id: des-case-rl-fail-open p1 -->
 <details>
 <summary>Rate-limiter Redis goes down: when do you fail open vs. fail closed?</summary>
 
@@ -257,7 +257,7 @@ Caps queues/pools and slows callers or rejects early with `429`/`503`.
 Dropping low-priority traffic (analytics, background sync) at the edge so critical requests stay fast.
 </details>
 
-<!-- id: des-over-shed-boundary -->
+<!-- id: des-over-shed-boundary p1 -->
 <details>
 <summary>Where in a request lifecycle should load shedding drop excess traffic?</summary>
 
@@ -271,14 +271,14 @@ At the cheapest edge boundary, before parsing payloads or querying databases.
 FIFO serves already-expired requests (zero goodput); LIFO serves fresh requests within deadline.
 </details>
 
-<!-- id: des-cb-states -->
+<!-- id: des-cb-states p1 -->
 <details>
 <summary>What are the three states of a circuit breaker?</summary>
 
 Closed (normal), Open (fail fast after threshold trips), Half-Open (limited probes after cooldown).
 </details>
 
-<!-- id: des-cb-vs-retry -->
+<!-- id: des-cb-vs-retry p1 -->
 <details>
 <summary>What failure mode does a circuit breaker stop that per-call timeouts alone cannot?</summary>
 

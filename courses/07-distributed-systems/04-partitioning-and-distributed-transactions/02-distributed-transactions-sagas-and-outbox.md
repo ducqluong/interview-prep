@@ -202,28 +202,28 @@ Even with perfect local transactions, a payments system's database is not the wh
 Phase 1 flushes WAL, holds locks, and votes YES/NO; Phase 2 persists and broadcasts Commit/Abort.
 </details>
 
-<!-- id: ds-tx-2pc-yes-promise -->
+<!-- id: ds-tx-2pc-yes-promise p1 -->
 <details>
 <summary>What durable promise does a 2PC participant make before voting YES in Phase 1?</summary>
 
 Flush changes to its WAL and hold row locks until Phase 2 arrives, surviving crashes.
 </details>
 
-<!-- id: ds-tx-2pc-point-of-no-return -->
+<!-- id: ds-tx-2pc-point-of-no-return p1 -->
 <details>
 <summary>What is the exact point of no return in Two-Phase Commit?</summary>
 
 When the coordinator writes COMMIT to its own WAL after all participants vote YES.
 </details>
 
-<!-- id: ds-tx-2pc-blocking -->
+<!-- id: ds-tx-2pc-blocking p1 -->
 <details>
 <summary>Why does a coordinator crash after Phase 1 block 2PC participants indefinitely?</summary>
 
 In-doubt participants can neither commit nor abort, holding row locks until the coordinator recovers.
 </details>
 
-<!-- id: ds-tx-2pc-over-raft p1 -->
+<!-- id: ds-tx-2pc-over-raft p2 -->
 <details>
 <summary>How does Spanner prevent a 2PC coordinator crash from blocking shards?</summary>
 
@@ -237,28 +237,28 @@ Replicates both the coordinator and every shard as Paxos consensus groups for au
 Services lack prepare hooks, and holding database locks across network HTTP calls destroys throughput.
 </details>
 
-<!-- id: ds-tx-saga-how -->
+<!-- id: ds-tx-saga-how p1 -->
 <details>
 <summary>How does a saga handle failure midway through a multi-service workflow?</summary>
 
 Runs compensating transactions in reverse order to semantically undo already-committed local steps.
 </details>
 
-<!-- id: ds-tx-saga-no-isolation -->
+<!-- id: ds-tx-saga-no-isolation p1 -->
 <details>
 <summary>Which ACID property do sagas give up compared with 2PC?</summary>
 
 Isolation: intermediate local commits are visible to other requests before the workflow finishes.
 </details>
 
-<!-- id: ds-tx-saga-dirty-mitigation p1 -->
+<!-- id: ds-tx-saga-dirty-mitigation p2 -->
 <details>
 <summary>How do saga workflows guard users from acting on dirty intermediate states?</summary>
 
 Expose explicit transitional statuses such as `PENDING` until the final workflow step succeeds.
 </details>
 
-<!-- id: ds-tx-saga-orch-vs-choreo -->
+<!-- id: ds-tx-saga-orch-vs-choreo p2 -->
 <details>
 <summary>Saga choreography vs. orchestration: when does choreography break down?</summary>
 
@@ -279,14 +279,14 @@ Hanging PSP calls hold row locks and exhaust pools; commit `PENDING` + outbox fi
 Crashing after the database commit and before the Kafka publish (or vice versa).
 </details>
 
-<!-- id: ds-tx-outbox -->
+<!-- id: ds-tx-outbox p1 -->
 <details>
 <summary>How does the transactional outbox pattern eliminate dual writes without 2PC?</summary>
 
 Writes the domain row and `outbox` event in one local DB transaction; a relay publishes at-least-once.
 </details>
 
-<!-- id: ds-tx-outbox-dedup -->
+<!-- id: ds-tx-outbox-dedup p1 -->
 <details>
 <summary>Because an outbox relay publishes at-least-once, what must downstream consumers do?</summary>
 
@@ -300,7 +300,7 @@ Deduplicate incoming events by event ID to make consumption idempotent.
 Tails the database's own WAL or binlog directly into Kafka as the single source of truth.
 </details>
 
-<!-- id: des-case-pay-reconciliation -->
+<!-- id: des-case-pay-reconciliation p2 -->
 <details>
 <summary>Why does an ACID payments ledger still need daily batch reconciliation?</summary>
 

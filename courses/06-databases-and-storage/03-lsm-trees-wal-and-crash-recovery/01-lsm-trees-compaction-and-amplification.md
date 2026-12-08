@@ -167,14 +167,14 @@ The LSM tree makes every write sequential by deferring the work of organizing da
 
 ## Q&A
 
-<!-- id: db-lsm-seq-vs-random -->
+<!-- id: db-lsm-seq-vs-random p1 -->
 <details>
 <summary>Roughly how fast is random 4 KB I/O vs. sequential I/O on a spinning disk?</summary>
 
 100–200 random IOPS (5–10 ms seeks) vs. 100–250 MB/s sequential.
 </details>
 
-<!-- id: db-lsm-ssd-seq -->
+<!-- id: db-lsm-ssd-seq p1 -->
 <details>
 <summary>Why do sequential appends still outperform random small writes on an NVMe SSD?</summary>
 
@@ -265,7 +265,7 @@ They must merge iterators across the memtable, all L0 files, and every deeper le
 Merges SSTables to discard shadowed versions, reclaim space, and bound files per read.
 </details>
 
-<!-- id: db-lsm-leveled-vs-tiered -->
+<!-- id: db-lsm-leveled-vs-tiered p1 -->
 <details>
 <summary>Leveled vs. size-tiered compaction: what is the core trade-off?</summary>
 
@@ -286,7 +286,7 @@ Compaction falls behind, L0 files pile up, and the engine stalls incoming writes
 Disk bytes written per app byte; disk reads per logical read; disk bytes per live byte.
 </details>
 
-<!-- id: db-amp-write-causes p1 -->
+<!-- id: db-amp-write-causes p2 -->
 <details>
 <summary>What typical total write amplification does leveled compaction incur?</summary>
 

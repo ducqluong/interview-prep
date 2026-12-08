@@ -272,14 +272,14 @@ Follower, Candidate, and Leader—with at most one Leader per term.
 `currentTerm`, `votedFor`, and `log[]`—all three are required for crash safety.
 </details>
 
-<!-- id: ds-raft-votedfor-ram-bug -->
+<!-- id: ds-raft-votedfor-ram-bug p1 -->
 <details>
 <summary>What breaks if a Raft node keeps <code>votedFor</code> in RAM instead of fsyncing it?</summary>
 
 A restarted node forgets its vote, votes twice in one term, and can elect two leaders.
 </details>
 
-<!-- id: ds-raft-volatile-state p1 -->
+<!-- id: ds-raft-volatile-state p2 -->
 <details>
 <summary>Which two volatile arrays does a Raft leader rebuild in RAM to track followers?</summary>
 
@@ -293,7 +293,7 @@ A restarted node forgets its vote, votes twice in one term, and can elect two le
 So one follower times out first and wins cleanly instead of repeating split votes.
 </details>
 
-<!-- id: ds-raft-log-uptodate -->
+<!-- id: ds-raft-log-uptodate p1 -->
 <details>
 <summary>When is a Raft candidate's log considered "at least as up-to-date" as a voter's?</summary>
 
@@ -307,14 +307,14 @@ Higher last-entry term, or equal last-entry term with a log at least as long.
 Committed entries live on a majority, so at least one voter rejects any older log.
 </details>
 
-<!-- id: ds-raft-higher-term -->
+<!-- id: ds-raft-higher-term p1 -->
 <details>
 <summary>What must a Raft leader or candidate do upon seeing any message with a higher term?</summary>
 
 Update `currentTerm`, clear `votedFor`, and immediately step down to Follower.
 </details>
 
-<!-- id: ds-raft-prev-log-check -->
+<!-- id: ds-raft-prev-log-check p1 -->
 <details>
 <summary>What happens when a follower fails Raft's <code>(prevLogIndex, prevLogTerm)</code> check?</summary>
 
@@ -335,7 +335,7 @@ Two logs sharing an entry's index and term are identical up to that index.
 Truncate after them: delete only on a term conflict, or acknowledged entries vanish.
 </details>
 
-<!-- id: ds-raft-commit-rule -->
+<!-- id: ds-raft-commit-rule p1 -->
 <details>
 <summary>When does a Raft leader advance <code>commitIndex</code> to N?</summary>
 

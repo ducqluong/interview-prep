@@ -172,7 +172,7 @@ Accessing an unmapped virtual address or violating a page's permission bits.
 Demand paging reserves only virtual addresses; physical frames are allocated on first touch via minor faults.
 </details>
 
-<!-- id: os-vm-first-touch-cost -->
+<!-- id: os-vm-first-touch-cost p1 -->
 <details>
 <summary>Touching every 4 KB page of a fresh 1 GB buffer takes about 250 ms. Why?</summary>
 
@@ -200,7 +200,7 @@ Parent and child share frames marked read-only; writing triggers a fault that co
 The kernel flips its mapping to writable directly without copying the page.
 </details>
 
-<!-- id: os-vm-redis-fork -->
+<!-- id: os-vm-redis-fork p1 -->
 <details>
 <summary>Why does Redis fork to write a disk snapshot while continuing to serve requests?</summary>
 
@@ -214,7 +214,7 @@ The child reads a frozen copy-on-write snapshot while only pages mutated by the 
 About 12 GB: the original 10 GB plus 2 GB of copied pages.
 </details>
 
-<!-- id: os-vm-mmap-shared-private -->
+<!-- id: os-vm-mmap-shared-private p1 -->
 <details>
 <summary>How do writes behave differently under <code>MAP_SHARED</code> versus <code>MAP_PRIVATE</code> on a mapped file?</summary>
 
@@ -256,7 +256,7 @@ VSZ counts all mapped virtual bytes (mostly untouched); RSS counts physical page
 RSS counts shared pages fully in every process; PSS divides shared pages among their sharers.
 </details>
 
-<!-- id: os-vm-overcommit -->
+<!-- id: os-vm-overcommit p1 -->
 <details>
 <summary>What does Linux memory overcommit allow?</summary>
 
@@ -270,14 +270,14 @@ Processes may reserve more virtual memory than RAM plus swap, betting most pages
 Under overcommit, `malloc` already succeeded; when physical memory runs out, the OOM killer sends `SIGKILL`.
 </details>
 
-<!-- id: os-vm-oom-score-adj p1 -->
+<!-- id: os-vm-oom-score-adj p2 -->
 <details>
 <summary>What does setting <code>oom_score_adj</code> to <code>-1000</code> do to a process?</summary>
 
 Exempts it from the OOM killer; `+1000` makes it the first victim.
 </details>
 
-<!-- id: os-vm-cgroup-oom -->
+<!-- id: os-vm-cgroup-oom p1 -->
 <details>
 <summary>Why can a container get <code>OOMKilled</code> when the host still has abundant free RAM?</summary>
 

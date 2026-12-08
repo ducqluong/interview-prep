@@ -214,14 +214,14 @@ Sit idle; each partition is owned by at most one consumer per group.
 Each team runs its own consumer group tracking independent offsets in `__consumer_offsets`.
 </details>
 
-<!-- id: ds-log-consumer-lag -->
+<!-- id: ds-log-consumer-lag p1 -->
 <details>
 <summary>What formula defines Kafka consumer lag?</summary>
 
 Latest produced partition offset minus the consumer group's last committed offset.
 </details>
 
-<!-- id: ds-log-poison-pill -->
+<!-- id: ds-log-poison-pill p1 -->
 <details>
 <summary>How do you stop one malformed poison-pill message from stalling a Kafka partition forever?</summary>
 
@@ -235,28 +235,28 @@ Route unrecoverable validation/deserialization errors to a Dead-Letter Queue (DL
 Records beyond it aren't on every in-sync replica yet and could vanish on failover.
 </details>
 
-<!-- id: ds-log-acks-0-vs-1 -->
+<!-- id: ds-log-acks-0-vs-1 p1 -->
 <details>
 <summary>With Kafka <code>acks=1</code>, what failure still loses an acknowledged write?</summary>
 
 The partition leader crashes before followers copy the record from its page cache.
 </details>
 
-<!-- id: ds-log-isr-acks -->
+<!-- id: ds-log-isr-acks p1 -->
 <details>
 <summary>What do Kafka <code>acks=all</code> + <code>min.insync.replicas=2</code> guarantee on every acked write?</summary>
 
 Appended on at least 2 in-sync replicas, surviving a single broker crash without data loss.
 </details>
 
-<!-- id: ds-log-isr-unavail -->
+<!-- id: ds-log-isr-unavail p2 -->
 <details>
 <summary>With <code>acks=all</code> and <code>min.insync.replicas=2</code>, what happens if ISR shrinks to 1 broker?</summary>
 
 The broker rejects new writes rather than acknowledging un-replicated records.
 </details>
 
-<!-- id: ds-log-compaction p1 -->
+<!-- id: ds-log-compaction p2 -->
 <details>
 <summary>What does Kafka log compaction keep instead of expiring segments by age?</summary>
 

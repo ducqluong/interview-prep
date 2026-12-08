@@ -204,14 +204,14 @@ Clean and abrupt endings come back as return values you must handle. Silent ones
 FIN delivers remaining buffered data first; RST aborts immediately and discards both buffers.
 </details>
 
-<!-- id: net-sock-rst-causes -->
+<!-- id: net-sock-rst-causes p1 -->
 <details>
 <summary>What two conditions make <code>close()</code> send TCP RST instead of FIN?</summary>
 
 Unread bytes still in the receive buffer, or `SO_LINGER` configured with timeout 0.
 </details>
 
-<!-- id: net-sock-truncated-reply -->
+<!-- id: net-sock-truncated-reply p1 -->
 <details>
 <summary>Why does a server calling <code>close()</code> before draining a client's request truncate the response?</summary>
 
@@ -225,35 +225,35 @@ Unread receive-buffer bytes trigger RST, discarding the in-flight response befor
 `ECONNREFUSED` (the remote kernel replied with RST).
 </details>
 
-<!-- id: net-sock-econnreset -->
+<!-- id: net-sock-econnreset p1 -->
 <details>
 <summary>What <code>errno</code> does <code>read()</code> return after the peer aborts with TCP RST?</summary>
 
 `ECONNRESET` (connection reset by peer).
 </details>
 
-<!-- id: net-sock-epipe -->
+<!-- id: net-sock-epipe p1 -->
 <details>
 <summary>What <code>errno</code> does <code>write()</code> return after the peer already closed or reset the socket?</summary>
 
 `EPIPE` (writing to a closed or reset connection).
 </details>
 
-<!-- id: net-sock-half-open -->
+<!-- id: net-sock-half-open p1 -->
 <details>
 <summary>Peer loses power without sending FIN or RST. What happens to our blocking <code>read()</code>?</summary>
 
 The socket stays `ESTABLISHED` and `read()` blocks forever unless timed out or probed.
 </details>
 
-<!-- id: net-sock-retries2 p1 -->
+<!-- id: net-sock-retries2 p2 -->
 <details>
 <summary>How long does Linux retransmit unACKed writes to a silently dead peer by default?</summary>
 
 About 15 minutes (`tcp_retries2`) before failing the connection with `ETIMEDOUT`.
 </details>
 
-<!-- id: net-sock-keepalive-default -->
+<!-- id: net-sock-keepalive-default p1 -->
 <details>
 <summary>Why won't default Linux TCP keepalives catch a dead idle peer in seconds?</summary>
 
@@ -267,7 +267,7 @@ Linux waits 2 hours idle before the first probe unless `TCP_KEEPIDLE`/`INTVL`/`C
 Maximum time written data may stay unacknowledged before the kernel kills the connection.
 </details>
 
-<!-- id: net-sock-heartbeat -->
+<!-- id: net-sock-heartbeat p1 -->
 <details>
 <summary>What do application heartbeats (e.g., HTTP/2 PING) verify that TCP keepalives cannot?</summary>
 
@@ -281,28 +281,28 @@ That the peer's application process is responsive, not merely its kernel TCP sta
 Connect, read (idle), write, and an overall request deadline.
 </details>
 
-<!-- id: net-sock-trickle -->
+<!-- id: net-sock-trickle p1 -->
 <details>
 <summary>Why does a 30 s idle read timeout fail to bound total request duration?</summary>
 
 A peer trickling 1 byte every 29 s resets the idle timer forever.
 </details>
 
-<!-- id: net-sock-ss-close-wait p1 -->
+<!-- id: net-sock-ss-close-wait p2 -->
 <details>
 <summary>Which <code>ss</code> flag shows the process and descriptor holding each leaked <code>CLOSE_WAIT</code> socket?</summary>
 
 `-p` (as in `ss -tanp`): prints `users:(("name",pid=…,fd=…))`.
 </details>
 
-<!-- id: net-sock-tcpdump-rst p1 -->
+<!-- id: net-sock-tcpdump-rst p2 -->
 <details>
 <summary>In <code>tcpdump</code> output, which flag marks a TCP reset?</summary>
 
 `[R]` (or `[R.]` with ACK); `[S]` SYN, `[F]` FIN, `[P]` data.
 </details>
 
-<!-- id: net-sock-curl-timing p1 -->
+<!-- id: net-sock-curl-timing p2 -->
 <details>
 <summary><code>curl -w</code>: what does <code>time_connect − time_namelookup</code> measure?</summary>
 

@@ -197,14 +197,14 @@ The progression trades code simplicity for scale: from a thread's stack holding 
 Returns immediately with `EAGAIN` instead of sleeping until data arrives.
 </details>
 
-<!-- id: os-io-sync-vs-async -->
+<!-- id: os-io-sync-vs-async p1 -->
 <details>
 <summary>Why is non-blocking <code>read()</code> still considered synchronous I/O?</summary>
 
 The data copy into your buffer happens synchronously inside your `read()` call.
 </details>
 
-<!-- id: os-io-readiness-vs-completion -->
+<!-- id: os-io-readiness-vs-completion p1 -->
 <details>
 <summary>How does completion-based I/O (<code>io_uring</code>) differ from readiness-based I/O (<code>epoll</code>)?</summary>
 
@@ -232,7 +232,7 @@ Non-blocking event loops storing per-connection state in heap objects rather tha
 It blocks the single loop thread, stalling every other connection on that loop.
 </details>
 
-<!-- id: os-io-select-limits -->
+<!-- id: os-io-select-limits p1 -->
 <details>
 <summary>Beyond O(n) scanning, what hard limit breaks <code>select()</code> on busy servers?</summary>
 
@@ -246,28 +246,28 @@ It blocks the single loop thread, stalling every other connection on that loop.
 The kernel maintains the interest list persistently and `epoll_wait` returns only ready descriptors.
 </details>
 
-<!-- id: os-io-kqueue p1 -->
+<!-- id: os-io-kqueue p2 -->
 <details>
 <summary>What is the macOS/BSD counterpart to Linux's <code>epoll</code>?</summary>
 
 `kqueue`, which multiplexes sockets alongside timers, signals, and process events.
 </details>
 
-<!-- id: os-io-level-vs-edge -->
+<!-- id: os-io-level-vs-edge p1 -->
 <details>
 <summary>What extra obligation does edge-triggered <code>epoll</code> (<code>EPOLLET</code>) impose over level-triggered mode?</summary>
 
 You must drain the descriptor in a loop until `EAGAIN` on every wakeup.
 </details>
 
-<!-- id: os-io-edge-hang -->
+<!-- id: os-io-edge-hang p1 -->
 <details>
 <summary>Why can reading only one 4 KB chunk hang an edge-triggered <code>epoll</code> connection?</summary>
 
 Leftover buffered bytes emit no new edge event, so `epoll_wait` stays silent if the peer waits.
 </details>
 
-<!-- id: os-io-edge-starvation p1 -->
+<!-- id: os-io-edge-starvation p2 -->
 <details>
 <summary>How do edge-triggered handlers prevent one busy socket from starving others while draining?</summary>
 

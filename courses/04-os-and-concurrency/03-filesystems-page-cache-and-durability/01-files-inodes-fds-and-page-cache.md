@@ -211,7 +211,7 @@ A name is a directory row, a file is an inode, a descriptor is a per-process ind
 The file's name—directories map names to inode numbers, while inodes hold metadata and block pointers.
 </details>
 
-<!-- id: os-fs-directory -->
+<!-- id: os-fs-directory p1 -->
 <details>
 <summary>How is a directory represented inside a Unix filesystem?</summary>
 
@@ -232,7 +232,7 @@ The hard link keeps accessing the surviving inode; the symlink dangles and fails
 `unlink` removes only the name; blocks free once link count and open FDs reach zero.
 </details>
 
-<!-- id: os-fs-lsof-deleted p1 -->
+<!-- id: os-fs-lsof-deleted p2 -->
 <details>
 <summary>Which command lists deleted files still holding disk space through open descriptors?</summary>
 
@@ -246,7 +246,7 @@ The hard link keeps accessing the surviving inode; the symlink dangles and fails
 Per-process descriptor table, system-wide open-file table (offset, flags), and inode table.
 </details>
 
-<!-- id: os-fs-shared-offset -->
+<!-- id: os-fs-shared-offset p1 -->
 <details>
 <summary>Which operations cause two file descriptors to share the same file offset?</summary>
 
@@ -267,7 +267,7 @@ Its per-process open file descriptor limit (`ulimit -n`), usually from leaking s
 Bytes copy into a page-cache page marked dirty, and `write()` returns before disk I/O.
 </details>
 
-<!-- id: os-fs-writeback-timing -->
+<!-- id: os-fs-writeback-timing p1 -->
 <details>
 <summary>When does Linux background writeback flush dirty page-cache pages to storage?</summary>
 
@@ -295,7 +295,7 @@ None: bytes may sit only in volatile page-cache RAM and vanish on power loss.
 `stdio` keeps an extra user-space buffer, batching calls before invoking `write()`.
 </details>
 
-<!-- id: os-fs-o-direct -->
+<!-- id: os-fs-o-direct p1 -->
 <details>
 <summary>Why do databases with their own buffer pools open files with <code>O_DIRECT</code>?</summary>
 

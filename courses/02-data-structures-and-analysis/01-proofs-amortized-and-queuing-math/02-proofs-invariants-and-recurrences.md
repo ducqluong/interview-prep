@@ -112,28 +112,28 @@ Picture the recursion tree:
 
 ## Q&A
 
-<!-- id: cpp-math-contrapositive-vs-contradiction p1 -->
+<!-- id: cpp-math-contrapositive-vs-contradiction p2 -->
 <details>
 <summary>To prove <code>P ⇒ Q</code>, what do contrapositive vs. contradiction each assume?</summary>
 
 Contrapositive assumes `¬Q` to derive `¬P`; contradiction assumes `P ∧ ¬Q` to reach an impossibility.
 </details>
 
-<!-- id: cpp-math-induction-parts -->
+<!-- id: cpp-math-induction-parts p1 -->
 <details>
 <summary>What two steps complete an ordinary proof by induction?</summary>
 
 Base case (`P(0)` or `P(1)`) and inductive step (`P(k) ⇒ P(k+1)`).
 </details>
 
-<!-- id: cpp-math-strong-induction -->
+<!-- id: cpp-math-strong-induction p1 -->
 <details>
 <summary>How does strong induction differ from ordinary induction?</summary>
 
 The inductive step assumes `P(j)` for all `j ≤ k`, needed for divide-and-conquer recursion.
 </details>
 
-<!-- id: cpp-math-loop-invariant-parts -->
+<!-- id: cpp-math-loop-invariant-parts p1 -->
 <details>
 <summary>What three parts make up a loop-invariant proof?</summary>
 
@@ -147,42 +147,42 @@ Initialization (before loop), maintenance (preserved each iteration), and termin
 Combine work `f(n)` vs. leaf work `n^(log_b a)`; larger wins, tie multiplies by `log n`.
 </details>
 
-<!-- id: cpp-math-master-examples -->
+<!-- id: cpp-math-master-examples p1 -->
 <details>
 <summary>Solve <code>T(n) = 3T(n/2) + n</code> via the Master Theorem.</summary>
 
 `Θ(n^1.585)`—leaf work `n^(log₂ 3)` polynomially dominates `f(n) = n`.
 </details>
 
-<!-- id: cpp-math-counterexample -->
+<!-- id: cpp-math-counterexample p2 -->
 <details>
 <summary>How do you disprove a claim of the form "for every x"?</summary>
 
 Exhibit one counterexample, as 2 breaks "every prime is odd."
 </details>
 
-<!-- id: cpp-math-contrapositive-example p1 -->
+<!-- id: cpp-math-contrapositive-example p2 -->
 <details>
 <summary>Prove "if n² is even, n is even" by contrapositive. What do you show?</summary>
 
 That an odd `n` always gives an odd `n²`.
 </details>
 
-<!-- id: cpp-math-insertion-invariant -->
+<!-- id: cpp-math-insertion-invariant p1 -->
 <details>
 <summary>Insertion sort's invariant at the start of outer iteration <code>i</code>?</summary>
 
 `a[0..i)` holds the original first `i` elements, in sorted order.
 </details>
 
-<!-- id: cpp-math-ds-invariant -->
+<!-- id: cpp-math-ds-invariant p2 -->
 <details>
 <summary>A BST's ordering holds after construction and after every public method. What is this property called?</summary>
 
 A data-structure invariant, best checked inside randomized tests.
 </details>
 
-<!-- id: cpp-math-recursion-leaves -->
+<!-- id: cpp-math-recursion-leaves p1 -->
 <details>
 <summary>In <code>T(n) = aT(n/b) + f(n)</code>, how many leaves does the recursion tree have?</summary>
 
@@ -203,7 +203,7 @@ Tie: leaf work `n⁰ = 1` matches `f(n)`, giving Θ(log n).
 Tie: leaf work `n` matches `f(n)`, giving Θ(n log n).
 </details>
 
-<!-- id: cpp-math-master-root-wins -->
+<!-- id: cpp-math-master-root-wins p1 -->
 <details>
 <summary>Solve <code>T(n) = 2T(n/2) + n²</code> with the Master Theorem.</summary>
 

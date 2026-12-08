@@ -218,14 +218,14 @@ One node or link fails alone while the rest of the system keeps running.
 The server may have executed it and crashed before replying, or the reply was lost.
 </details>
 
-<!-- id: ds-rpc-timeout-four-causes -->
+<!-- id: ds-rpc-timeout-four-causes p1 -->
 <details>
 <summary>What are the four indistinguishable causes of an RPC timeout?</summary>
 
 Request lost, server crashed before running, crashed before replying, or delayed/lost reply.
 </details>
 
-<!-- id: ds-rpc-stub-role p1 -->
+<!-- id: ds-rpc-stub-role p2 -->
 <details>
 <summary>RPC client stub vs. server skeleton: what does each do?</summary>
 
@@ -246,7 +246,7 @@ Only state durably persisted to disk before the crash.
 Lie, forge messages, or send conflicting values instead of merely halting.
 </details>
 
-<!-- id: ds-model-async-timing p1 -->
+<!-- id: ds-model-async-timing p2 -->
 <details>
 <summary>What timing assumption does a purely asynchronous network model make?</summary>
 
@@ -267,7 +267,7 @@ Safety always holds under arbitrary delays; liveness resumes once delays eventua
 2f + 1 nodes for crash faults; at least 3f + 1 nodes for Byzantine faults.
 </details>
 
-<!-- id: ds-failure-detector-tradeoff -->
+<!-- id: ds-failure-detector-tradeoff p1 -->
 <details>
 <summary>Short vs. long failure-detection timeouts: what breaks at each extreme?</summary>
 
@@ -281,7 +281,7 @@ Short triggers false failovers on brief slowdowns; long extends recovery during 
 `CLOCK_REALTIME` can jump backward or forward on NTP steps; `CLOCK_MONOTONIC` never jumps.
 </details>
 
-<!-- id: ds-clock-quartz-drift p1 -->
+<!-- id: ds-clock-quartz-drift p2 -->
 <details>
 <summary>Roughly how fast do server quartz clocks drift without synchronization?</summary>
 
@@ -295,28 +295,28 @@ Short triggers false failovers on brief slowdowns; long extends recovery during 
 A later write from a slower clock gets a lower timestamp and is discarded.
 </details>
 
-<!-- id: ds-clock-lamport-rule -->
+<!-- id: ds-clock-lamport-rule p1 -->
 <details>
 <summary>How does a node update its Lamport clock <code>c</code> upon receiving message timestamp <code>m</code>?</summary>
 
 Set `c = max(c, m) + 1`.
 </details>
 
-<!-- id: ds-clock-lamport-limit -->
+<!-- id: ds-clock-lamport-limit p1 -->
 <details>
 <summary>If Lamport timestamps show <code>L(A) &lt; L(B)</code>, does that prove A caused B?</summary>
 
 No; causal order implies `L(A) < L(B)`, but concurrent events also receive ordered timestamps.
 </details>
 
-<!-- id: ds-clock-vector-detect -->
+<!-- id: ds-clock-vector-detect p1 -->
 <details>
 <summary>How does a vector clock detect two concurrent conflicting writes?</summary>
 
 Neither vector has every entry less than or equal to the other's.
 </details>
 
-<!-- id: ds-clock-hlc p1 -->
+<!-- id: ds-clock-hlc p2 -->
 <details>
 <summary>What does a Hybrid Logical Clock (HLC) combine?</summary>
 
@@ -330,14 +330,14 @@ Physical wall time and a logical counter to stay near real time while preserving
 41-bit millisecond timestamp, 10-bit machine ID, 12-bit per-millisecond sequence.
 </details>
 
-<!-- id: des-case-url-id-gen -->
+<!-- id: des-case-url-id-gen p1 -->
 <details>
 <summary>Why Base62-encode Snowflake or range-allocated IDs instead of hashing URLs?</summary>
 
 Guarantees uniqueness with zero hash-collision DB lookups on the write path.
 </details>
 
-<!-- id: des-case-url-base62 p1 -->
+<!-- id: des-case-url-base62 p2 -->
 <details>
 <summary>How many unique codes does a 7-character Base62 string provide?</summary>
 

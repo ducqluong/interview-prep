@@ -221,7 +221,7 @@ Separate page tables map each process's `0x1000` to different physical frames, i
 The byte offset within the page, passed through translation unchanged.
 </details>
 
-<!-- id: os-vm-translate-example -->
+<!-- id: os-vm-translate-example p1 -->
 <details>
 <summary>4 KB pages: virtual <code>0x00403a7c</code>, and VPN <code>0x00403</code> maps to frame <code>0x1f2</code>. Physical address?</summary>
 
@@ -235,7 +235,7 @@ The byte offset within the page, passed through translation unchanged.
 Present, writable, user-accessible, and no-execute.
 </details>
 
-<!-- id: os-vm-bss-vs-data p1 -->
+<!-- id: os-vm-bss-vs-data p2 -->
 <details>
 <summary>How does the BSS segment differ from the data segment in a process's address space?</summary>
 
@@ -256,7 +256,7 @@ Randomizes stack, heap, library, and code base addresses on each run so exploits
 A flat 48-bit table would require 512 GB per process; trees only allocate used subtrees.
 </details>
 
-<!-- id: os-vm-x86-walk-depth p1 -->
+<!-- id: os-vm-x86-walk-depth p2 -->
 <details>
 <summary>On x86-64, how many extra memory reads can a single 4-level page walk require?</summary>
 

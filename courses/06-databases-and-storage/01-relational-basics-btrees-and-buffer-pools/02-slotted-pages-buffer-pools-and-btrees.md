@@ -186,7 +186,7 @@ The B+ tree keeps every key within three or four page reads, the buffer pool kee
 
 ## Q&A
 
-<!-- id: db-page-size -->
+<!-- id: db-page-size p1 -->
 <details>
 <summary>What fixed disk page sizes do PostgreSQL and MySQL InnoDB use?</summary>
 
@@ -242,7 +242,7 @@ It ranks pages by their k-th most recent access, so single touches stay cold.
 The scan recycles a small private ring buffer of frames.
 </details>
 
-<!-- id: db-bp-own-cache p1 -->
+<!-- id: db-bp-own-cache -->
 <details>
 <summary>Why do databases bypass the OS page cache (<code>O_DIRECT</code>) with their own buffer pool?</summary>
 
@@ -263,7 +263,7 @@ Values live only in linked leaves, leaving internal nodes pure separator keys.
 Fanout ≈ 1,000, so three levels reach 10^9 keys.
 </details>
 
-<!-- id: db-btree-height -->
+<!-- id: db-btree-height p1 -->
 <details>
 <summary>How many keys does a B+ tree with fanout 500 index in 3 vs. 4 levels?</summary>
 

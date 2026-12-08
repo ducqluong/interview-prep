@@ -209,7 +209,7 @@ CAS makes updates safe without locks, but it compares values, not histories. Eve
 The atomic variable's current value, ready for the next CAS loop iteration.
 </details>
 
-<!-- id: os-atom-weak-vs-strong p1 -->
+<!-- id: os-atom-weak-vs-strong p2 -->
 <details>
 <summary>Why prefer <code>compare_exchange_weak</code> over <code>strong</code> inside a CAS retry loop?</summary>
 
@@ -223,14 +223,14 @@ The atomic variable's current value, ready for the next CAS loop iteration.
 `head` changes `A → B → A` (reused node), so a stale CAS installs freed node `B`.
 </details>
 
-<!-- id: os-atom-aba-fix -->
+<!-- id: os-atom-aba-fix p1 -->
 <details>
 <summary>What two techniques prevent the ABA problem in lock-free structures?</summary>
 
 Tagged pointers with version counters (double-width CAS), or safe memory reclamation blocking address reuse.
 </details>
 
-<!-- id: os-atom-reclaim-why -->
+<!-- id: os-atom-reclaim-why p1 -->
 <details>
 <summary>Why can't a lock-free stack's <code>pop()</code> immediately <code>delete</code> the removed node?</summary>
 
@@ -265,21 +265,21 @@ Writers publish a new version and free the old one after all active readers fini
 Lock-free guarantees some thread progresses (others may retry); wait-free bounds every thread's steps.
 </details>
 
-<!-- id: os-atom-cas-stack-lock-free -->
+<!-- id: os-atom-cas-stack-lock-free p1 -->
 <details>
 <summary>Why is a CAS-loop stack lock-free even though one thread can retry forever?</summary>
 
 A CAS fails only because another thread's CAS just succeeded.
 </details>
 
-<!-- id: os-atom-lock-free-not-fast -->
+<!-- id: os-atom-lock-free-not-fast p1 -->
 <details>
 <summary>Why can a lock-free queue run slower than a mutex under 32-thread contention?</summary>
 
 Failing CAS retries still bounce the shared cache line; sharding or a mutex often wins.
 </details>
 
-<!-- id: os-atom-when-lock-free -->
+<!-- id: os-atom-when-lock-free p1 -->
 <details>
 <summary>When is lock-free code genuinely worth its complexity over locks?</summary>
 

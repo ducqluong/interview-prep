@@ -180,7 +180,7 @@ One catch: **`std::function` requires the wrapped callable to be copyable**, so 
 Zero-overhead, inlinable per-type machine code at the cost of slower compiles and larger binaries.
 </details>
 
-<!-- id: cpp-tmpl-nontype-param -->
+<!-- id: cpp-tmpl-nontype-param p1 -->
 <details>
 <summary>In <code>template &lt;typename T, std::size_t N&gt; struct RingBuffer</code>, what is <code>N</code>?</summary>
 
@@ -229,21 +229,21 @@ An unnamed class with a unique type: captures become members and the body become
 Caller's stack frame dies before execution, dangling the captured references (use-after-free).
 </details>
 
-<!-- id: cpp-lam-move-capture -->
+<!-- id: cpp-lam-move-capture p1 -->
 <details>
 <summary>How do you move a <code>std::unique_ptr</code> into a lambda capture?</summary>
 
 Init-capture: `[p = std::move(ptr)]() { ... }`.
 </details>
 
-<!-- id: cpp-lam-std-function -->
+<!-- id: cpp-lam-std-function p1 -->
 <details>
 <summary>What overhead does <code>std::function</code> add over a template callable parameter?</summary>
 
 Type erasure: an indirect call (blocks inlining) plus heap allocation if captures exceed small-buffer size.
 </details>
 
-<!-- id: cpp-lam-move-only-fn p1 -->
+<!-- id: cpp-lam-move-only-fn p2 -->
 <details>
 <summary>Why can't <code>std::function&lt;void()&gt;</code> store a lambda capturing a <code>unique_ptr</code>?</summary>
 

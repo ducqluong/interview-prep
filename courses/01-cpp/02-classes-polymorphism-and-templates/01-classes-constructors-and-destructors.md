@@ -239,7 +239,7 @@ Default access: `struct` defaults to `public` members and bases; `class` default
 `8` bytes—non-virtual methods and `static` members live outside object storage.
 </details>
 
-<!-- id: cpp-cls-this -->
+<!-- id: cpp-cls-this p1 -->
 <details>
 <summary>What hidden parameter does <code>c.add(5)</code> pass to <code>Counter::add</code>?</summary>
 
@@ -253,14 +253,14 @@ Default access: `struct` defaults to `public` members and bases; `class` default
 Only `const` methods accept `const Counter* this` and promise not to mutate members.
 </details>
 
-<!-- id: cpp-cls-static-member -->
+<!-- id: cpp-cls-static-member p1 -->
 <details>
 <summary>Where is a <code>static</code> data member stored?</summary>
 
 Once in static storage, shared by all instances like a class-scoped global.
 </details>
 
-<!-- id: cpp-cls-static-fn-this -->
+<!-- id: cpp-cls-static-fn-this p1 -->
 <details>
 <summary>Why can't a <code>static</code> member function read a non-static data member?</summary>
 
@@ -302,21 +302,21 @@ Base constructor, then members in declaration order, then derived constructor bo
 Derived destructor body, then members in reverse declaration order, then base destructor.
 </details>
 
-<!-- id: cpp-cls-default-delete -->
+<!-- id: cpp-cls-default-delete p1 -->
 <details>
 <summary>What do <code>= default</code> and <code>= delete</code> do on a class's special member functions?</summary>
 
 `= default` asks the compiler to synthesize it; `= delete` forbids calling it at compile time.
 </details>
 
-<!-- id: cpp-cls-mutable -->
+<!-- id: cpp-cls-mutable p1 -->
 <details>
 <summary>Why mark a class's <code>std::mutex</code> member <code>mutable</code>?</summary>
 
 Allows `const` methods (like `size() const`) to lock it while preserving logical constness.
 </details>
 
-<!-- id: cpp-cls-functor-hash -->
+<!-- id: cpp-cls-functor-hash p1 -->
 <details>
 <summary>What operator must a custom <code>Hash</code> functor define to work with <code>std::unordered_map</code>?</summary>
 

@@ -191,7 +191,7 @@ A single leader makes the order of writes simple, because one node decides it. E
 
 ## Q&A
 
-<!-- id: ds-repl-three-goals -->
+<!-- id: ds-repl-three-goals p1 -->
 <details>
 <summary>What three goals does data replication serve?</summary>
 
@@ -219,14 +219,14 @@ Waits for one synchronous follower to persist while all other followers replicat
 Read the user's recent writes from the leader or wait for a follower past that offset.
 </details>
 
-<!-- id: ds-repl-monotonic-reads -->
+<!-- id: ds-repl-monotonic-reads p1 -->
 <details>
 <summary>How do you prevent a user from seeing time go backward across lagging followers?</summary>
 
 Pin the user to one replica or reject reads older than their last seen version.
 </details>
 
-<!-- id: ds-repl-consistent-prefix p1 -->
+<!-- id: ds-repl-consistent-prefix p2 -->
 <details>
 <summary>A user sees an answer before the question that prompted it—how do you enforce consistent-prefix reads?</summary>
 
@@ -247,7 +247,7 @@ The promoted follower lacks them, so they are discarded or require conflict reco
 Two partitioned nodes both act as leader and accept diverging writes simultaneously.
 </details>
 
-<!-- id: ds-repl-false-failover -->
+<!-- id: ds-repl-false-failover p1 -->
 <details>
 <summary>Why can an overly short failover timeout worsen a leader overload incident?</summary>
 
@@ -261,7 +261,7 @@ Triggers false failover on a slow leader, dumping its traffic onto fewer survivi
 AZs share ~1–2 ms metro fiber (safe for sync replication); Regions sit 30–150 ms apart.
 </details>
 
-<!-- id: ds-repl-active-active-passive -->
+<!-- id: ds-repl-active-active-passive p1 -->
 <details>
 <summary>Active-passive vs. active-active multi-region deployment: what is the core trade-off?</summary>
 
@@ -275,7 +275,7 @@ Active-passive keeps consistency simple with slower failover; active-active lowe
 RPO is maximum acceptable data loss in time; RTO is maximum acceptable recovery downtime.
 </details>
 
-<!-- id: ds-repl-rpo-zero -->
+<!-- id: ds-repl-rpo-zero p1 -->
 <details>
 <summary>What replication mode is required to guarantee RPO = 0 across failures?</summary>
 

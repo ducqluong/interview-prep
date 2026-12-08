@@ -119,7 +119,7 @@ Alerting on a single 1-hour window creates slow recovery: after you fix a 10-min
 Metrics show *that* an SLO broke; traces show *where* time went; logs show *why*.
 </details>
 
-<!-- id: ops-obs-high-cardinality -->
+<!-- id: ops-obs-high-cardinality p1 -->
 <details>
 <summary>Why must you never put <code>user_id</code> or <code>request_id</code> in a Prometheus label?</summary>
 
@@ -133,28 +133,28 @@ Every unique label tuple creates a time series, exploding memory and OOMing Prom
 Counters only increase (resetting on restart); gauges move up and down for current state.
 </details>
 
-<!-- id: ops-obs-counter-rate -->
+<!-- id: ops-obs-counter-rate p1 -->
 <details>
 <summary>Why query a Prometheus <code>Counter</code> with <code>rate(...[5m])</code> instead of its raw value?</summary>
 
 Computes per-second throughput and automatically handles counter resets on process restart.
 </details>
 
-<!-- id: ops-obs-histogram-vs-summary -->
+<!-- id: ops-obs-histogram-vs-summary p1 -->
 <details>
 <summary>Why use a Prometheus <code>Histogram</code> instead of a <code>Summary</code> across multiple Pods?</summary>
 
 Histogram buckets sum validly across Pods for fleet p99; per-Pod Summary quantiles cannot be averaged.
 </details>
 
-<!-- id: ops-obs-histogram-promql p1 -->
+<!-- id: ops-obs-histogram-promql p2 -->
 <details>
 <summary>What PromQL pattern computes fleet-wide p99 from a Prometheus <code>Histogram</code>?</summary>
 
 `histogram_quantile(0.99, sum by (le) (rate(metric_bucket[5m])))`
 </details>
 
-<!-- id: ops-obs-red-vs-use -->
+<!-- id: ops-obs-red-vs-use p1 -->
 <details>
 <summary>RED vs. USE monitoring checklists: what does each track?</summary>
 
@@ -175,7 +175,7 @@ Detects dead targets immediately (`up == 0`) and stops traffic spikes from flood
 Propagates `trace_id` and `parent_span_id` via the W3C `traceparent` header on outgoing RPCs.
 </details>
 
-<!-- id: ops-obs-log-trace-join -->
+<!-- id: ops-obs-log-trace-join p1 -->
 <details>
 <summary>Why attach <code>trace_id</code> to structured JSON logs?</summary>
 
@@ -203,35 +203,35 @@ SLI: measured good/total ratio; SLO: internal target; SLA: looser external contr
 43.2 minutes at 99.9%; 4.3 minutes at 99.99% (out of 43,200 minutes).
 </details>
 
-<!-- id: ops-slo-error-budget-policy -->
+<!-- id: ops-slo-error-budget-policy p1 -->
 <details>
 <summary>How does an error budget govern release velocity?</summary>
 
 Ship features while budget remains; freeze launches and prioritize reliability once exhausted.
 </details>
 
-<!-- id: ops-slo-why-not-100 -->
+<!-- id: ops-slo-why-not-100 p1 -->
 <details>
 <summary>Why is 100% reliability the wrong SLO target?</summary>
 
 Cost rises exponentially near 100% while halting feature velocity—past what users even perceive.
 </details>
 
-<!-- id: ops-slo-burn-rate -->
+<!-- id: ops-slo-burn-rate p1 -->
 <details>
 <summary>Why page on SLO burn rate instead of raw CPU &gt; 80%?</summary>
 
 Fires on user-visible error-budget loss instead of noisy cause-based alerts when users feel nothing.
 </details>
 
-<!-- id: ops-slo-burn-rate-14 p1 -->
+<!-- id: ops-slo-burn-rate-14 p2 -->
 <details>
 <summary>What does a burn rate of <code>14.4</code> mean for a 30-day error budget?</summary>
 
 Burns 2% of the 30-day error budget in 1 hour—triggering an immediate page.
 </details>
 
-<!-- id: ops-slo-multi-window p1 -->
+<!-- id: ops-slo-multi-window p2 -->
 <details>
 <summary>Why pair a long (1 h) and short (5 m) window in burn-rate alerts?</summary>
 

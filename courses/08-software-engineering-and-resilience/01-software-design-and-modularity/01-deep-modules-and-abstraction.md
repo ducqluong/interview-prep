@@ -177,28 +177,28 @@ Each tool attacks the same thing: the amount of knowledge a change requires. A d
 
 ## Q&A
 
-<!-- id: des-mod-complexity-symptoms p1 -->
+<!-- id: des-mod-complexity-symptoms p2 -->
 <details>
 <summary>What are Ousterhout's three symptoms of complexity?</summary>
 
 Change amplification, cognitive load, and unknown unknowns.
 </details>
 
-<!-- id: des-mod-unknown-unknowns p1 -->
+<!-- id: des-mod-unknown-unknowns p2 -->
 <details>
 <summary>Why are unknown unknowns the worst complexity symptom?</summary>
 
 You can't tell what else must change, so missed edits ship as bugs.
 </details>
 
-<!-- id: des-mod-deep-vs-shallow -->
+<!-- id: des-mod-deep-vs-shallow p1 -->
 <details>
 <summary>Deep vs. shallow module?</summary>
 
 Deep hides much functionality behind a small interface; shallow's interface rivals its implementation.
 </details>
 
-<!-- id: des-mod-classitis p1 -->
+<!-- id: des-mod-classitis p2 -->
 <details>
 <summary>What is the telltale symptom of "classitis"?</summary>
 
@@ -212,7 +212,7 @@ Many tiny classes whose methods only forward arguments to another class.
 One design decision, so changing it edits only that module.
 </details>
 
-<!-- id: des-mod-info-leakage -->
+<!-- id: des-mod-info-leakage p1 -->
 <details>
 <summary>Reader, parser, and defaults classes all know the config file format. What problem is this?</summary>
 

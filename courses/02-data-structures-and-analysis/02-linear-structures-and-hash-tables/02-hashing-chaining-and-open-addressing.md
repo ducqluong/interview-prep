@@ -104,7 +104,7 @@ Misses degrade quadratically as $(1 - \alpha)^{-2}$ because a miss must scan to 
 `h % capacity`, or `h & (capacity − 1)` for power-of-two capacities.
 </details>
 
-<!-- id: cpp-hash-collisions-unavoidable -->
+<!-- id: cpp-hash-collisions-unavoidable p1 -->
 <details>
 <summary>Why can no hash function completely prevent collisions?</summary>
 
@@ -118,21 +118,21 @@ Possible keys vastly outnumber table slots, forcing collisions by the pigeonhole
 `α = (live + tombstones) / capacity`.
 </details>
 
-<!-- id: cpp-hash-avalanche -->
+<!-- id: cpp-hash-avalanche p1 -->
 <details>
 <summary>Why does power-of-two slot masking require a hash function with avalanche?</summary>
 
 Masking keeps only low bits, which must depend on every input bit (1 flip flips ~50%).
 </details>
 
-<!-- id: cpp-hash-identity-clustering -->
+<!-- id: cpp-hash-identity-clustering p1 -->
 <details>
 <summary>A table masks <code>std::hash&lt;uint64_t&gt;</code> and keys are multiples of 4096. What happens?</summary>
 
 `std::hash` on integers is identity, so low 12 bits are zero and keys pile into slot 0.
 </details>
 
-<!-- id: cpp-hash-mix-constant p1 -->
+<!-- id: cpp-hash-mix-constant p2 -->
 <details>
 <summary>How do you break clustering from an identity integer hash before power-of-two masking?</summary>
 
@@ -167,7 +167,7 @@ Linear probes stay inside adjacent cache lines instead of chasing per-node heap 
 Lookups for keys that probed past that slot stop early and falsely report missing.
 </details>
 
-<!-- id: cpp-hash-tombstone-insert-rule -->
+<!-- id: cpp-hash-tombstone-insert-rule p1 -->
 <details>
 <summary>During linear-probing insert, when may you reuse the first tombstone passed?</summary>
 
@@ -181,14 +181,14 @@ Only after probing reaches an empty slot, proving the key isn't already stored f
 Tombstones weren't counted in load factor, leaving zero empty slots so misses probe endlessly.
 </details>
 
-<!-- id: cpp-hash-resize-live-count -->
+<!-- id: cpp-hash-resize-live-count p1 -->
 <details>
 <summary>Under heavy erase churn, how should open-addressing resize pick the new capacity?</summary>
 
 Reinsert only live entries (clearing tombstones) and size from live count, not `live + tombstones`.
 </details>
 
-<!-- id: cpp-hash-knuth-formulas p1 -->
+<!-- id: cpp-hash-knuth-formulas p2 -->
 <details>
 <summary>Knuth's expected probe count for linear probing at load <code>α</code> (hit vs. miss)?</summary>
 

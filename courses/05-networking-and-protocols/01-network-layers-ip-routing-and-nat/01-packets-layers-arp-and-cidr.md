@@ -194,21 +194,21 @@ At every hop the frame is rebuilt with new MAC addresses and a smaller TTL, whil
 
 ## Q&A
 
-<!-- id: net-layers-packet-vs-frame -->
+<!-- id: net-layers-packet-vs-frame p1 -->
 <details>
 <summary>Packet vs. frame: what layer and scope does each belong to?</summary>
 
 Packet is IP-layer (cross-network); frame is link-layer (one physical link with MACs).
 </details>
 
-<!-- id: net-layers-mac-vs-ip -->
+<!-- id: net-layers-mac-vs-ip p1 -->
 <details>
 <summary>MAC address vs. IP address: what scope does each address have?</summary>
 
 48-bit MAC works on the local link only; IP routes across networks.
 </details>
 
-<!-- id: net-layers-port -->
+<!-- id: net-layers-port p1 -->
 <details>
 <summary>What does a 16-bit TCP/UDP port identify on a host?</summary>
 
@@ -243,7 +243,7 @@ IP is best-effort: unreserved queues can delay, reorder, duplicate, or drop pack
 Ethernet MACs are rewritten and IP TTL decrements; source/destination IPs stay unchanged.
 </details>
 
-<!-- id: net-ip-ttl -->
+<!-- id: net-ip-ttl p1 -->
 <details>
 <summary>What happens when a router decrements an IP packet's TTL to zero?</summary>
 
@@ -257,14 +257,14 @@ The router drops it to kill routing loops (also how `traceroute` discovers hops)
 ARP broadcasts a request on the LAN and caches the reply (`ip neigh`).
 </details>
 
-<!-- id: net-ip-gateway -->
+<!-- id: net-ip-gateway p1 -->
 <details>
 <summary>When sending to an off-subnet IP, what destination MAC goes on the Ethernet frame?</summary>
 
 The default gateway's MAC, while keeping the final destination IP unchanged inside.
 </details>
 
-<!-- id: net-ip-gateway-diag -->
+<!-- id: net-ip-gateway-diag p1 -->
 <details>
 <summary>Host pings its default gateway fine, but nothing beyond. Local link or upstream fault?</summary>
 
@@ -278,28 +278,28 @@ Upstream routing or gateway fault; local link and ARP are working.
 2^(32 − p) addresses (e.g., `/24` = 256, `/16` = 65,536).
 </details>
 
-<!-- id: net-ip-cidr-non-octet -->
+<!-- id: net-ip-cidr-non-octet p1 -->
 <details>
 <summary>What address range does <code>10.20.0.0/14</code> cover?</summary>
 
 `10.20.0.0`–`10.23.255.255`: 2^18 = 262,144 addresses.
 </details>
 
-<!-- id: net-ip-private-ranges -->
+<!-- id: net-ip-private-ranges p1 -->
 <details>
 <summary>What are the three private IPv4 CIDR ranges?</summary>
 
 `10.0.0.0/8`, `172.16.0.0/12`, and `192.168.0.0/16` (unrouted publicly).
 </details>
 
-<!-- id: net-ip-overlap -->
+<!-- id: net-ip-overlap p1 -->
 <details>
 <summary>Why can't two VPCs both using <code>10.0.0.0/16</code> be peered?</summary>
 
 Overlapping addresses are ambiguous, so routers can't tell which VPC owns a destination.
 </details>
 
-<!-- id: net-ip-ipv6 p1 -->
+<!-- id: net-ip-ipv6 p2 -->
 <details>
 <summary>What is the standard IPv6 single-subnet prefix size?</summary>
 

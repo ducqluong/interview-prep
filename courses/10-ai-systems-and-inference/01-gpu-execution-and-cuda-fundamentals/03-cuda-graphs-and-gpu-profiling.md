@@ -96,35 +96,35 @@ Focus on three sections of an `ncu` report:
 Python and CUDA driver dispatch overhead (~10–25 µs per small kernel) leaves idle gaps on the GPU between kernels.
 </details>
 
-<!-- id: ai-prof-hidden-sync -->
+<!-- id: ai-prof-hidden-sync p1 -->
 <details>
 <summary>Why does calling <code>tensor.item()</code> or <code>if (gpu_tensor &gt; 0):</code> inside a hot GPU loop hurt throughput?</summary>
 
 Forces an implicit host-device synchronization, draining the GPU pipeline and stalling both CPU and GPU.
 </details>
 
-<!-- id: ai-prof-cuda-graph-how -->
+<!-- id: ai-prof-cuda-graph-how p1 -->
 <details>
 <summary>How does a CUDA Graph eliminate CPU kernel-launch overhead?</summary>
 
 Records a fixed sequence of kernel launches once and replays the entire DAG in one ~5 µs CPU call.
 </details>
 
-<!-- id: ai-prof-cuda-graph-limits -->
+<!-- id: ai-prof-cuda-graph-limits p1 -->
 <details>
 <summary>What three runtime changes are forbidden inside a captured CUDA Graph?</summary>
 
 Dynamic memory allocations (`cudaMalloc`), changing tensor shapes/addresses, and host-side data-dependent control flow.
 </details>
 
-<!-- id: ai-prof-vllm-buckets -->
+<!-- id: ai-prof-vllm-buckets p1 -->
 <details>
 <summary>How do vLLM and SGLang use CUDA Graphs when LLM decode batch sizes change every step?</summary>
 
 Pre-capture graphs for fixed bucket sizes (`1, 2, 4, 8, 16, …`) and pad dynamic batches into static input buffers.
 </details>
 
-<!-- id: ai-prof-graph-decode-vs-prefill -->
+<!-- id: ai-prof-graph-decode-vs-prefill p1 -->
 <details>
 <summary>Why do CUDA Graphs deliver huge speedups on low-batch decode but minimal gain on long prefill?</summary>
 
@@ -173,7 +173,7 @@ Warps are stalled waiting on global HBM loads; fix via coalescing, SRAM tiling, 
 Waiting on shared-memory (`LDS`) or local math pipelines—often caused by shared-memory bank conflicts.
 </details>
 
-<!-- id: ai-prof-nvtx p1 -->
+<!-- id: ai-prof-nvtx p2 -->
 <details>
 <summary>Why instrument PyTorch or C++ code with NVTX ranges before capturing an <code>nsys</code> trace?</summary>
 

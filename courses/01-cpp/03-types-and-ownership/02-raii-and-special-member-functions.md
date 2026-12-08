@@ -212,14 +212,14 @@ If `new` throws while building `rhs`, `operator=` never even starts and `a` rema
 
 ## Q&A
 
-<!-- id: cpp-types-default-ctor-suppressed -->
+<!-- id: cpp-types-default-ctor-suppressed p1 -->
 <details>
 <summary>When does the compiler stop auto-generating a class's default constructor <code>T()</code>?</summary>
 
 Whenever you declare any constructor at all.
 </details>
 
-<!-- id: cpp-types-dtor-kills-moves -->
+<!-- id: cpp-types-dtor-kills-moves p1 -->
 <details>
 <summary>A class declares only a custom destructor. What happens to its move operations?</summary>
 
@@ -261,21 +261,21 @@ Zero when members self-manage resources; Five when a class directly owns a raw h
 C++ immediately calls `std::terminate`.
 </details>
 
-<!-- id: cpp-life-self-assignment -->
+<!-- id: cpp-life-self-assignment p1 -->
 <details>
 <summary>Naive <code>operator=</code> runs <code>delete[] data_; data_ = new char[other.size_];</code>. What two cases break it?</summary>
 
 Self-assignment (`a = a`) reads freed memory, and a throwing `new` leaves `data_` dangling.
 </details>
 
-<!-- id: cpp-life-copy-and-swap -->
+<!-- id: cpp-life-copy-and-swap p1 -->
 <details>
 <summary>Why does copy-and-swap (<code>operator=(T rhs) noexcept</code>) guarantee strong exception safety?</summary>
 
 Allocation happens while constructing `rhs` before `swap` runs; if `new` throws, `*this` stays untouched.
 </details>
 
-<!-- id: cpp-life-move-deletes-copy -->
+<!-- id: cpp-life-move-deletes-copy p1 -->
 <details>
 <summary>A class declares only a move constructor. What happens to its implicit copy constructor?</summary>
 
@@ -289,14 +289,14 @@ It is defined as deleted: declaring any move operation suppresses implicit copie
 `~lk()`: stack locals are destroyed in reverse order of construction.
 </details>
 
-<!-- id: cpp-life-rule-zero-fix -->
+<!-- id: cpp-life-rule-zero-fix p1 -->
 <details>
 <summary>What one member change fixes <code>RawBuffer</code>'s shallow-copy double free under the Rule of Zero?</summary>
 
 Replace the raw `char*` with `std::vector<char>`, which deep-copies and frees itself.
 </details>
 
-<!-- id: cpp-life-swap-move-arg p1 -->
+<!-- id: cpp-life-swap-move-arg p2 -->
 <details>
 <summary>With copy-and-swap <code>operator=(T rhs)</code>, what builds <code>rhs</code> for <code>a = std::move(b)</code>?</summary>
 

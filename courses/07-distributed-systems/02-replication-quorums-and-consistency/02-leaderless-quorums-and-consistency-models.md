@@ -174,7 +174,7 @@ Every row up the table costs more coordination, which means more latency always 
 `W + R > N`, guaranteeing at least one read responder saw the latest acknowledged write.
 </details>
 
-<!-- id: ds-quorum-read-repair-vs-antientropy -->
+<!-- id: ds-quorum-read-repair-vs-antientropy p1 -->
 <details>
 <summary>Read repair vs. anti-entropy in a leaderless store?</summary>
 
@@ -223,7 +223,7 @@ Operations appear atomic in real time; once anyone reads a write, all later read
 Real-time ordering—nodes share one global order, but reads may lag behind wall time.
 </details>
 
-<!-- id: ds-cons-causal p1 -->
+<!-- id: ds-cons-causal p2 -->
 <details>
 <summary>Why is causal consistency the strongest model achievable while staying available under partitions?</summary>
 
@@ -272,7 +272,7 @@ Real networks inevitably drop packets, so partitions happen whether a system tol
 Latency vs. consistency: waiting for remote quorum acks adds RTT delay even on healthy links.
 </details>
 
-<!-- id: ds-pacelc-classification p1 -->
+<!-- id: ds-pacelc-classification p2 -->
 <details>
 <summary>How does PACELC classify etcd/Spanner vs. default Cassandra/Dynamo?</summary>
 

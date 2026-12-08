@@ -132,21 +132,21 @@ A balancer is only as good as its picture of the pool: health checks decide who 
 
 ## Q&A
 
-<!-- id: net-drain-steps -->
+<!-- id: net-drain-steps p1 -->
 <details>
 <summary>What is the four-step graceful draining sequence before a server exits?</summary>
 
 Fail readiness, send `GOAWAY`/`Connection: close`, finish in-flight work up to deadline, exit.
 </details>
 
-<!-- id: net-drain-goaway -->
+<!-- id: net-drain-goaway p1 -->
 <details>
 <summary>What does an HTTP/2 <code>GOAWAY</code> frame instruct a connected client to do?</summary>
 
 Open no new streams on this connection while letting in-flight streams finish.
 </details>
 
-<!-- id: net-drain-long-streams p1 -->
+<!-- id: net-drain-long-streams p2 -->
 <details>
 <summary>What sets <code>terminationGracePeriodSeconds</code> for a streaming LLM serving pod?</summary>
 
@@ -188,7 +188,7 @@ Long-lived HTTP/2 connections pin all requests to old pods; use L7 or client-sid
 Least outstanding requests (or P2C on load), steering away from busy backends.
 </details>
 
-<!-- id: net-lb-p2c -->
+<!-- id: net-lb-p2c p1 -->
 <details>
 <summary>How does power-of-two-choices (P2C) load balancing work?</summary>
 
@@ -202,7 +202,7 @@ Samples two random backends and picks the less loaded—near-optimal without glo
 Routes prompts sharing a prefix to the backend holding their warm KV cache.
 </details>
 
-<!-- id: net-lb-active-passive -->
+<!-- id: net-lb-active-passive p1 -->
 <details>
 <summary>Active vs. passive health checks (outlier detection) at a load balancer?</summary>
 
@@ -216,7 +216,7 @@ Active probes `/healthz` periodically; passive ejects backends failing real traf
 A DB blip fails every pod's check simultaneously, ejecting the entire fleet.
 </details>
 
-<!-- id: net-lb-fail-open -->
+<!-- id: net-lb-fail-open p1 -->
 <details>
 <summary>Every backend suddenly fails its health check. What should a balancer do?</summary>
 
@@ -230,7 +230,7 @@ Fail open: route to all of them, since the check itself is likely wrong.
 Remote CPU, both kernels, and copies—NICs read/write remote RAM directly in microseconds.
 </details>
 
-<!-- id: net-gpudirect p1 -->
+<!-- id: net-gpudirect p2 -->
 <details>
 <summary>What extra hop does GPUDirect RDMA bypass for disaggregated LLM serving?</summary>
 

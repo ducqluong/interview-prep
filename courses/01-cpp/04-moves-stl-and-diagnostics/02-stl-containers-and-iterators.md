@@ -146,7 +146,7 @@ for (const auto& [key, value] : cache) {   // binds directly; `auto [k, v]` woul
 One past the last element—never dereferenced; `begin == end` means empty.
 </details>
 
-<!-- id: cpp-stl-random-access-sort -->
+<!-- id: cpp-stl-random-access-sort p1 -->
 <details>
 <summary>Why does <code>std::sort(list.begin(), list.end())</code> fail to compile?</summary>
 
@@ -181,7 +181,7 @@ One past the last element—never dereferenced; `begin == end` means empty.
 `push_back` reallocates only when size hits capacity, dangling `first`; `reserve` or hold an index.
 </details>
 
-<!-- id: cpp-stl-deque-invalidation p1 -->
+<!-- id: cpp-stl-deque-invalidation p2 -->
 <details>
 <summary>What does <code>std::deque::push_back</code> invalidate: iterators, references, or both?</summary>
 
@@ -216,7 +216,7 @@ Iterators are invalidated, but element references and pointers remain valid (nod
 `clear()` destroys the elements but keeps `capacity()` and its buffer.
 </details>
 
-<!-- id: cpp-stl-release-capacity -->
+<!-- id: cpp-stl-release-capacity p1 -->
 <details>
 <summary>How do you make a cleared <code>std::vector</code> give back its buffer?</summary>
 
@@ -230,14 +230,14 @@ Iterators are invalidated, but element references and pointers remain valid (nod
 Algorithms only see iterators; pass its returned iterator to `v.erase(...)`, or use `std::erase_if`.
 </details>
 
-<!-- id: cpp-stl-structured-bindings -->
+<!-- id: cpp-stl-structured-bindings p1 -->
 <details>
 <summary><code>for (auto [k, v] : map)</code> vs. <code>for (const auto&amp; [k, v] : map)</code>?</summary>
 
 `auto [k, v]` copies every map entry; `const auto& [k, v]` binds references with zero copies.
 </details>
 
-<!-- id: cpp-stl-chrono-clocks -->
+<!-- id: cpp-stl-chrono-clocks p1 -->
 <details>
 <summary><code>std::chrono::steady_clock</code> vs. <code>system_clock</code>: which must you use for TTLs and timeouts?</summary>
 

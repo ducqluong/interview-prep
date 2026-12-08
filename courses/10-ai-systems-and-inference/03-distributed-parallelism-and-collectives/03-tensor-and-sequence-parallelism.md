@@ -146,7 +146,7 @@ Shards `W_Q`, `W_K`, `W_V` column-wise by whole heads so attention runs locally,
 KV heads cannot be split further and must be replicated across GPUs, wasting KV-cache HBM.
 </details>
 
-<!-- id: ai-par-tp-nvlink-math -->
+<!-- id: ai-par-tp-nvlink-math p1 -->
 <details>
 <summary>Why does running Tensor Parallelism across 400 Gb/s InfiniBand or Ethernet collapse training utilization?</summary>
 

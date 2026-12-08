@@ -192,7 +192,7 @@ Placing one point per physical host on the ring creates two problems:
 Can return false positives ("maybe present"); never false negatives (any 0 bit proves absence).
 </details>
 
-<!-- id: cpp-prob-bloom-formulas p1 -->
+<!-- id: cpp-prob-bloom-formulas p2 -->
 <details>
 <summary>Optimal hash count <code>k</code> and bit count <code>m</code> for a Bloom filter?</summary>
 
@@ -206,14 +206,14 @@ Can return false positives ("maybe present"); never false negatives (any 0 bit p
 1%: `~9.6` bits/key, `7` hashes. 0.1%: `~14.4` bits/key, `10` hashes.
 </details>
 
-<!-- id: cpp-prob-bloom-two-hashes p1 -->
+<!-- id: cpp-prob-bloom-two-hashes p2 -->
 <details>
 <summary>How does Kirsch-Mitzenmacher derive <code>k</code> Bloom probes from two hashes?</summary>
 
 `h_i = h₁ + i·h₂` behaves like `k` independent hashes.
 </details>
 
-<!-- id: cpp-prob-bloom-delete -->
+<!-- id: cpp-prob-bloom-delete p1 -->
 <details>
 <summary>Why can't a plain Bloom filter delete by clearing a key's bits?</summary>
 
@@ -269,7 +269,7 @@ Sorted array (≤ 4,096 values), plain 8 KB bitmap, or runs—whichever is small
 `mod N` moves ~91% (`10/11`); consistent hashing moves ~9% (`1/11`).
 </details>
 
-<!-- id: cpp-prob-virtual-nodes -->
+<!-- id: cpp-prob-virtual-nodes p1 -->
 <details>
 <summary>What two problems do 100–200 virtual nodes per host solve on a hash ring?</summary>
 

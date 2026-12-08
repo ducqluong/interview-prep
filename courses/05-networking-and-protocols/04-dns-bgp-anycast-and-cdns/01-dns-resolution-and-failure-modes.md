@@ -169,7 +169,7 @@ Every layer caches, which is why DNS is fast and why it heals slowly. Changing a
 
 ## Q&A
 
-<!-- id: net-dns-stub-vs-recursive -->
+<!-- id: net-dns-stub-vs-recursive p1 -->
 <details>
 <summary>OS stub resolver vs. recursive resolver: what work does each do?</summary>
 
@@ -190,7 +190,7 @@ Root server → TLD server (e.g., `.com`) → domain's authoritative server.
 UDP port 53, one datagram per query and per answer.
 </details>
 
-<!-- id: net-dns-tc-bit p1 -->
+<!-- id: net-dns-tc-bit p2 -->
 <details>
 <summary>A DNS answer is too big for UDP. How does the client learn to retry over TCP?</summary>
 
@@ -232,21 +232,21 @@ Both target host and port for a named service.
 Maximum seconds recursive resolvers, OS caches, and runtimes may cache that answer.
 </details>
 
-<!-- id: net-dns-failover-lag -->
+<!-- id: net-dns-failover-lag p1 -->
 <details>
 <summary>Why does traffic still hit a dead IP for 5+ minutes after updating a TTL-300 record?</summary>
 
 Cached entries survive until TTL expiry, and some runtimes (older JVMs) cache past TTL.
 </details>
 
-<!-- id: net-dns-lower-ttl -->
+<!-- id: net-dns-lower-ttl p1 -->
 <details>
 <summary>When must you lower a DNS record's TTL before a planned IP migration?</summary>
 
 At least one old-TTL window beforehand, because already-cached long TTLs govern cutover.
 </details>
 
-<!-- id: net-dns-negative -->
+<!-- id: net-dns-negative p1 -->
 <details>
 <summary>Querying a hostname before creating its record keeps it failing for minutes. Why?</summary>
 

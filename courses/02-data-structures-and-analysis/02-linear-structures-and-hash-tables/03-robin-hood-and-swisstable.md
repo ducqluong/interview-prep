@@ -79,7 +79,7 @@ Because metadata is only 1 byte per slot and 16 slots filter in parallel before 
 
 ## Q&A
 
-<!-- id: cpp-hash-robin-hood -->
+<!-- id: cpp-hash-robin-hood p1 -->
 <details>
 <summary>What swap rule does Robin Hood hashing apply on insert?</summary>
 
@@ -93,7 +93,7 @@ If a slot's resident is closer to home than the newcomer, evict it and probe onw
 Shifts following displaced entries backward by one slot instead of leaving a deleted marker.
 </details>
 
-<!-- id: dsa-hash-robin-early-stop -->
+<!-- id: dsa-hash-robin-early-stop p1 -->
 <details>
 <summary>When can a Robin Hood lookup stop early without hitting an empty slot?</summary>
 
@@ -114,7 +114,7 @@ Compares 16 separate 1-byte control tags (state + 7 hash bits) in parallel.
 Top 57 bits (`H1`) pick the 16-slot group; bottom 7 bits (`H2`) form the 1-byte control tag.
 </details>
 
-<!-- id: dsa-hash-psl p1 -->
+<!-- id: dsa-hash-psl p2 -->
 <details>
 <summary>What is an entry's PSL in Robin Hood hashing?</summary>
 
@@ -128,7 +128,7 @@ Its distance from its home slot: `(slot − home) & mask`.
 It evens them out, cutting the maximum PSL and miss-scan length.
 </details>
 
-<!-- id: dsa-hash-backshift-stop p1 -->
+<!-- id: dsa-hash-backshift-stop p2 -->
 <details>
 <summary>Robin Hood backward-shift deletion: when does the shifting stop?</summary>
 
@@ -156,7 +156,7 @@ High bit 0, with the low 7 bits holding the key's `H2` tag.
 1 in 128, so a group usually needs zero or one full-key comparisons.
 </details>
 
-<!-- id: dsa-hash-swiss-miss p1 -->
+<!-- id: dsa-hash-swiss-miss p2 -->
 <details>
 <summary>A SwissTable group has no <code>H2</code> match. When is the key definitely absent?</summary>
 

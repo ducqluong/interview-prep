@@ -106,7 +106,7 @@ Inspecting hot loops in Compiler Explorer (`godbolt.org`) confirms immediately w
 Holds the next instruction's address for fetch, advancing after decode and execute.
 </details>
 
-<!-- id: arch-cpu-registers p1 -->
+<!-- id: arch-cpu-registers p2 -->
 <details>
 <summary>Why must a value be loaded into a register before the CPU can add it?</summary>
 
@@ -155,7 +155,7 @@ Sorted values make the branch predictable (all false, then all true), eliminatin
 Write it branchless (`total += (x > t) * x;`) or sort first.
 </details>
 
-<!-- id: arch-cpu-simd p1 -->
+<!-- id: arch-cpu-simd p2 -->
 <details>
 <summary>How many 32-bit floats fit in one AVX2 vs. ARM NEON SIMD register?</summary>
 

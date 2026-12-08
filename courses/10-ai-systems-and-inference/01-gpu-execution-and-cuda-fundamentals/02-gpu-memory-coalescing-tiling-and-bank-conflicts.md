@@ -113,14 +113,14 @@ launches **three separate CUDA kernels** (`add`, `gelu`, `layer_norm`). Each ker
 Merging a warp's 32 loads/stores into minimal 32-byte HBM sectors when adjacent lanes access contiguous addresses (`stride = 1`).
 </details>
 
-<!-- id: ai-cuda-strided-waste -->
+<!-- id: ai-cuda-strided-waste p1 -->
 <details>
 <summary>What fraction of HBM bandwidth is wasted when 32 warp lanes read 4-byte floats at stride 32?</summary>
 
 87.5% wasted (only 12.5% useful): pulls 32 separate 32-byte sectors (1,024 B) for 128 B of data.
 </details>
 
-<!-- id: ai-cuda-transpose-fix -->
+<!-- id: ai-cuda-transpose-fix p1 -->
 <details>
 <summary>How does a shared-memory tile speed up a naive CUDA matrix transpose by 5–10×?</summary>
 
@@ -176,7 +176,7 @@ Eliminates intermediate HBM round-trips by keeping values in registers/SRAM betw
 Memory-bound elementwise and reduction ops, where HBM read/write traffic dominates arithmetic time.
 </details>
 
-<!-- id: ai-cuda-triton-role -->
+<!-- id: ai-cuda-triton-role p1 -->
 <details>
 <summary>What abstraction level does Triton expose compared to raw CUDA C++?</summary>
 
@@ -197,7 +197,7 @@ Captures the computation graph and auto-generates fused Triton/C++ kernels to cu
 First ensures tile loads finish before reading; second ensures reads finish before overwriting the tile next iteration.
 </details>
 
-<!-- id: ai-cuda-sector-size -->
+<!-- id: ai-cuda-sector-size p2 -->
 <details>
 <summary>What is the minimum HBM memory transaction granularity (sector size) on modern NVIDIA GPUs?</summary>
 

@@ -268,7 +268,7 @@ Prebuilt code is distributed as libraries—collections of compiled `.o` files�
 
 ## Q&A
 
-<!-- id: cpp-comp-preprocess -->
+<!-- id: cpp-comp-preprocess p1 -->
 <details>
 <summary>What does the C++ preprocessor output before the compiler parses code?</summary>
 
@@ -282,7 +282,7 @@ One expanded text stream with `#include` headers pasted in and macros replaced.
 The compiler only sees one translation unit (`.cpp` + its headers) at a time.
 </details>
 
-<!-- id: cpp-comp-compile-output -->
+<!-- id: cpp-comp-compile-output p1 -->
 <details>
 <summary>What does the compiler emit for a single <code>.cpp</code> translation unit?</summary>
 
@@ -296,7 +296,7 @@ An object file (`.o`) of machine code with unresolved external symbol references
 The linker, matching every external symbol reference to a single definition.
 </details>
 
-<!-- id: cpp-comp-undeclared-stage -->
+<!-- id: cpp-comp-undeclared-stage p1 -->
 <details>
 <summary><code>error: use of undeclared identifier 'x'</code> — which build stage failed?</summary>
 
@@ -331,14 +331,14 @@ Linker fails with `duplicate symbol` (One Definition Rule violation).
 Multiple identical definitions across `.o` files are legal; deduplicate them to one.
 </details>
 
-<!-- id: cpp-comp-header-allowed -->
+<!-- id: cpp-comp-header-allowed p1 -->
 <details>
 <summary>Which definitions may live in a header without writing <code>inline</code>?</summary>
 
 Class-body member functions, `constexpr` functions, and templates (except explicit full specializations).
 </details>
 
-<!-- id: cpp-comp-header-guard-scope -->
+<!-- id: cpp-comp-header-guard-scope p1 -->
 <details>
 <summary>Why doesn't <code>#pragma once</code> prevent ODR duplicate-symbol link errors?</summary>
 
@@ -352,7 +352,7 @@ It only blocks double inclusion inside one `.cpp`, not across separate `.cpp` fi
 Static: copied into the binary at link time. Shared: mapped in at startup.
 </details>
 
-<!-- id: cpp-comp-nm-symbols p1 -->
+<!-- id: cpp-comp-nm-symbols p2 -->
 <details>
 <summary>In <code>nm main.o</code>, what do symbol codes <code>T</code>, <code>t</code>, and <code>U</code> mean?</summary>
 
@@ -366,7 +366,7 @@ Static: copied into the binary at link time. Shared: mapped in at startup.
 To encode parameter and namespace types so overloaded functions get distinct linker symbols.
 </details>
 
-<!-- id: cpp-comp-internal-linkage -->
+<!-- id: cpp-comp-internal-linkage p1 -->
 <details>
 <summary>How do you give a helper function internal linkage private to one <code>.cpp</code> file?</summary>
 
@@ -380,14 +380,14 @@ Place it inside an anonymous `namespace { ... }` (or mark it `static`).
 Disables C++ name mangling so the symbol matches unmangled C libraries and FFI.
 </details>
 
-<!-- id: cpp-comp-using-in-header -->
+<!-- id: cpp-comp-using-in-header p1 -->
 <details>
 <summary>Why is writing <code>using namespace std;</code> inside a header file a bug?</summary>
 
 Preprocessing pastes it into every including `.cpp`, polluting their scopes and causing name collisions.
 </details>
 
-<!-- id: cpp-comp-static-init-fiasco -->
+<!-- id: cpp-comp-static-init-fiasco p1 -->
 <details>
 <summary>Global <code>B</code> in <code>b.cpp</code> reads global <code>A</code> in <code>a.cpp</code> before <code>main()</code>. What bug is this?</summary>
 

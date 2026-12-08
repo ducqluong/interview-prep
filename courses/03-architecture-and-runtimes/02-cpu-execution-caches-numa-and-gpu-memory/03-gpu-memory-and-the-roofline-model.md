@@ -95,14 +95,14 @@ Now compute $I$ for three fundamental kernels (BF16 = 2 bytes, FP32 = 4 bytes):
 CPUs optimize single-thread latency (caches, speculation); GPUs optimize throughput (thousands of SIMT lanes).
 </details>
 
-<!-- id: arch-gpu-warp-divergence -->
+<!-- id: arch-gpu-warp-divergence p1 -->
 <details>
 <summary>Why do divergent <code>if/else</code> branches hurt GPU warp performance?</summary>
 
 All 32 warp threads share one instruction stream, so both branch paths execute sequentially with masked lanes.
 </details>
 
-<!-- id: arch-gpu-hbm-vs-pcie p1 -->
+<!-- id: arch-gpu-hbm-vs-pcie p2 -->
 <details>
 <summary>Approximate unidirectional bandwidths of H100 HBM, NVLink, and PCIe Gen4 x16?</summary>
 
@@ -130,28 +130,28 @@ FLOPs performed per byte moved from memory; low is memory-bound, high is compute
 Peak FLOP/s divided by memory bandwidth: the intensity where kernels become compute-bound.
 </details>
 
-<!-- id: arch-roofline-h100-ridge p1 -->
+<!-- id: arch-roofline-h100-ridge p2 -->
 <details>
 <summary>Roughly what is an NVIDIA H100's dense BF16 roofline ridge point?</summary>
 
 ~300 FLOPs/byte (990 TFLOP/s divided by 3.35 TB/s HBM bandwidth).
 </details>
 
-<!-- id: arch-roofline-gemv-gemm -->
+<!-- id: arch-roofline-gemv-gemm p1 -->
 <details>
 <summary>Why is LLM decode memory-bound while prefill is compute-bound?</summary>
 
 Decode is a GEMV (~1 FLOP/byte); prefill is a GEMM whose intensity scales with matrix size.
 </details>
 
-<!-- id: arch-roofline-batching -->
+<!-- id: arch-roofline-batching p1 -->
 <details>
 <summary>Why does batching concurrent LLM decode requests improve GPU utilization?</summary>
 
 It turns per-request GEMVs into a GEMM, reusing each loaded weight byte across requests.
 </details>
 
-<!-- id: arch-roofline-decode-70b p1 -->
+<!-- id: arch-roofline-decode-70b p2 -->
 <details>
 <summary>70B BF16 model, batch 1, two H100s (6.7 TB/s total HBM): time per decode token?</summary>
 
@@ -165,14 +165,14 @@ About 21 ms: streaming 140 GB of weights dwarfs 0.07 ms of math.
 `min(peak FLOP/s, arithmetic intensity × memory bandwidth)`.
 </details>
 
-<!-- id: arch-roofline-vector-add p1 -->
+<!-- id: arch-roofline-vector-add p2 -->
 <details>
 <summary>Arithmetic intensity of FP32 <code>c = a + b</code>?</summary>
 
 About 0.083 FLOP/byte: one FLOP per 12 bytes moved.
 </details>
 
-<!-- id: arch-roofline-gemm-intensity p1 -->
+<!-- id: arch-roofline-gemm-intensity p2 -->
 <details>
 <summary>Arithmetic intensity of an <code>n × n</code> BF16 GEMM?</summary>
 

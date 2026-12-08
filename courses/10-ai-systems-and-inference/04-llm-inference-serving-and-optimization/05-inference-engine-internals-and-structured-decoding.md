@@ -83,35 +83,35 @@ Modern engines (**XGrammar**, **Outlines**, **llguidance**) reduce mask overhead
 
 ## Q&A
 
-<!-- id: ai-eng-gil-split -->
+<!-- id: ai-eng-gil-split p1 -->
 <details>
 <summary>Why do vLLM V1 and SGLang split HTTP/tokenization out of the EngineCore and GPU worker processes?</summary>
 
 Prevents Python GIL contention from JSON/SSE and BPE string work from starving the GPU scheduling loop.
 </details>
 
-<!-- id: ai-eng-ipc-transport -->
+<!-- id: ai-eng-ipc-transport p2 -->
 <details>
 <summary>How do separated API frontend, EngineCore scheduler, and GPU worker processes exchange payloads with minimal overhead?</summary>
 
 ZeroMQ IPC sockets and POSIX shared memory passing compact token IDs and metadata instead of raw strings.
 </details>
 
-<!-- id: ai-eng-utf8-detok p1 -->
+<!-- id: ai-eng-utf8-detok p2 -->
 <details>
 <summary>Why must streaming LLM detokenizers maintain a small sliding token buffer per request?</summary>
 
 BPE tokens can split multi-byte UTF-8 characters across adjacent tokens; buffering avoids emitting broken UTF-8 bytes.
 </details>
 
-<!-- id: ai-eng-async-sched -->
+<!-- id: ai-eng-async-sched p1 -->
 <details>
 <summary>How does asynchronous (overlapped) scheduling remove the CPU bubble between consecutive GPU decode steps?</summary>
 
 Prepares step `t+1` block tables and inputs on CPU while the GPU executes step `t`, launching `t+1` immediately.
 </details>
 
-<!-- id: ai-eng-gpu-sampling -->
+<!-- id: ai-eng-gpu-sampling p1 -->
 <details>
 <summary>Why run temperature, top-k, and top-p sampling on the GPU instead of copying logits to the CPU?</summary>
 
@@ -146,7 +146,7 @@ Evaluating 128k candidate strings sequentially on CPU burns 20–50 ms/step, slo
 Precomputes cached bitmasks for context-independent tokens (>99% of vocab), dynamically checking only the tiny context-dependent subset.
 </details>
 
-<!-- id: ai-eng-mask-overlap p1 -->
+<!-- id: ai-eng-mask-overlap p2 -->
 <details>
 <summary>How do modern inference engines hide even the remaining ~50 µs of structured-decoding mask computation?</summary>
 
@@ -160,7 +160,7 @@ Run FSM advancement and mask construction on CPU concurrently while the GPU exec
 16 KB (`128,000 bits / 8`), tiny enough to transfer and apply on GPU in microseconds.
 </details>
 
-<!-- id: ai-eng-grammar-cache p1 -->
+<!-- id: ai-eng-grammar-cache p2 -->
 <details>
 <summary>Why cache compiled grammar FSMs keyed by JSON schema hash across requests?</summary>
 

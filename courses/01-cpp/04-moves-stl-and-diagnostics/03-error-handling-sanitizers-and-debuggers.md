@@ -102,14 +102,14 @@ To diagnose a hung service in LLDB: attach (`lldb -p <pid>`), run **`bt all`** t
 
 ## Q&A
 
-<!-- id: cpp-err-optional-expected -->
+<!-- id: cpp-err-optional-expected p1 -->
 <details>
 <summary>When choose <code>std::expected&lt;T, E&gt;</code> over <code>std::optional&lt;T&gt;</code>?</summary>
 
 When failure is expected and the caller needs the error reason (`optional` carries none).
 </details>
 
-<!-- id: cpp-err-nodiscard -->
+<!-- id: cpp-err-nodiscard p1 -->
 <details>
 <summary>What does marking a function or error type <code>[[nodiscard]]</code> enforce?</summary>
 
@@ -123,28 +123,28 @@ Triggers a compiler warning (error under `-Werror`) if a caller ignores the retu
 `std::terminate` is called immediately; the exception never reaches callers.
 </details>
 
-<!-- id: cpp-err-noexcept-where -->
+<!-- id: cpp-err-noexcept-where p1 -->
 <details>
 <summary>Which operations should you routinely mark <code>noexcept</code>?</summary>
 
 Move constructors, move assignment operators, swaps, and destructors.
 </details>
 
-<!-- id: cpp-diag-g-vs-o2 -->
+<!-- id: cpp-diag-g-vs-o2 p1 -->
 <details>
 <summary><code>-O0 -g</code> vs. <code>-O2</code> when stepping in a debugger?</summary>
 
 `-O0 -g` preserves every line and variable; `-O2` inlines code and optimizes variables out.
 </details>
 
-<!-- id: cpp-diag-o2-g -->
+<!-- id: cpp-diag-o2-g p1 -->
 <details>
 <summary>Why build production profiling binaries with both <code>-O2</code> and <code>-g</code>?</summary>
 
 Keeps release optimizations while emitting debug symbols for profilers and stack traces.
 </details>
 
-<!-- id: cpp-diag-werror -->
+<!-- id: cpp-diag-werror p2 -->
 <details>
 <summary>Why combine <code>-Wall -Wextra</code> with <code>-Werror</code>?</summary>
 
@@ -165,7 +165,7 @@ Out-of-bounds accesses, use-after-free, double free, and (on Linux) leaks.
 Surrounds allocations with poisoned redzones and keeps freed blocks poisoned in quarantine.
 </details>
 
-<!-- id: cpp-diag-ubsan-catches -->
+<!-- id: cpp-diag-ubsan-catches p1 -->
 <details>
 <summary>Which bug classes does UndefinedBehaviorSanitizer (UBSan) catch?</summary>
 
@@ -179,14 +179,14 @@ Runtime UB: signed overflow, bad shifts, misaligned accesses, and null dereferen
 Data races: unsynchronized concurrent accesses where at least one writes.
 </details>
 
-<!-- id: cpp-diag-sanitizer-slowdown p1 -->
+<!-- id: cpp-diag-sanitizer-slowdown p2 -->
 <details>
 <summary>Typical runtime slowdown of ASan vs. TSan?</summary>
 
 About 2× for ASan; 5–15× for TSan.
 </details>
 
-<!-- id: cpp-diag-asan-tsan p1 -->
+<!-- id: cpp-diag-asan-tsan p2 -->
 <details>
 <summary>Why must CI run ASan and TSan in separate builds?</summary>
 
@@ -200,7 +200,7 @@ Their runtimes are incompatible inside a single binary.
 Sanitizers only detect bugs along code paths your tests actually execute.
 </details>
 
-<!-- id: cpp-diag-all-thread-bt p1 -->
+<!-- id: cpp-diag-all-thread-bt p2 -->
 <details>
 <summary>Debugger command to dump every thread's stack during a deadlock (GDB vs. LLDB)?</summary>
 

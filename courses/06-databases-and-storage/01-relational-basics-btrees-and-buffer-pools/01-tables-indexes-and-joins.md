@@ -176,35 +176,35 @@ Every query becomes a choice between reading everything and jumping to a contigu
 
 ## Q&A
 
-<!-- id: db-rel-primary-key -->
+<!-- id: db-rel-primary-key p1 -->
 <details>
 <summary>What two constraints does a primary key enforce on every row?</summary>
 
 Uniqueness across the table and non-nullability.
 </details>
 
-<!-- id: db-rel-foreign-key -->
+<!-- id: db-rel-foreign-key p1 -->
 <details>
 <summary>What does a foreign key constraint block on insert and delete?</summary>
 
 Orphan references on insert, and deleting referenced rows unless cascading.
 </details>
 
-<!-- id: db-rel-one-to-many -->
+<!-- id: db-rel-one-to-many p1 -->
 <details>
 <summary>In a one-to-many relationship (users → orders), which table holds the foreign key?</summary>
 
 The "many" side (`orders.user_id` referencing `users.id`).
 </details>
 
-<!-- id: db-rel-many-to-many -->
+<!-- id: db-rel-many-to-many p1 -->
 <details>
 <summary>How do relational schemas model a many-to-many relationship like students and courses?</summary>
 
 A join table holding one row per pair, e.g. `enrollments(student_id, course_id)`.
 </details>
 
-<!-- id: db-rel-normalization -->
+<!-- id: db-rel-normalization p1 -->
 <details>
 <summary>What failure mode does storing each fact once (normalization) prevent?</summary>
 
@@ -246,7 +246,7 @@ Its leaves hold primary keys or row pointers, requiring a bookmark lookup for th
 Rows live in an unordered heap; every index points to a heap row location.
 </details>
 
-<!-- id: db-idx-covering -->
+<!-- id: db-idx-covering p1 -->
 <details>
 <summary>Why does a covering index skip touching the base table entirely?</summary>
 
@@ -260,7 +260,7 @@ Its leaf entries already store every column the query selects and filters.
 Dates are scattered across users; composite indexes only serve leftmost prefixes.
 </details>
 
-<!-- id: db-idx-range-stops -->
+<!-- id: db-idx-range-stops p1 -->
 <details>
 <summary>With index <code>(a, b)</code>, why doesn't <code>a &gt; 5 AND b = 3</code> narrow the search on <code>b</code>?</summary>
 
@@ -281,14 +281,14 @@ Across a range of `a`, `b` values aren't contiguous, stopping index narrowing.
 Every insert, update, and delete must also update all eight index trees.
 </details>
 
-<!-- id: db-join-nested-loop -->
+<!-- id: db-join-nested-loop p1 -->
 <details>
 <summary>When does a nested-loop join outperform hash and sort-merge joins?</summary>
 
 When the outer input is small and the inner join key is indexed.
 </details>
 
-<!-- id: db-join-nested-loop-bad -->
+<!-- id: db-join-nested-loop-bad p1 -->
 <details>
 <summary>What complexity makes an unindexed nested-loop join stall in production?</summary>
 

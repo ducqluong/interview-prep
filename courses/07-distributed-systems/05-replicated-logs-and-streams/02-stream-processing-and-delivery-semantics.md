@@ -176,7 +176,7 @@ Effectively-once is never one feature; it's at-least-once delivery plus a mechan
 Before processing gives at-most-once (crash loses); after processing gives at-least-once (crash duplicates).
 </details>
 
-<!-- id: ds-log-idempotent-producer -->
+<!-- id: ds-log-idempotent-producer p1 -->
 <details>
 <summary>How does Kafka's idempotent producer prevent retried sends from writing duplicates?</summary>
 
@@ -190,7 +190,7 @@ Broker tracks `(PID, per-partition sequence number)` and silently drops already-
 Kafka transactions atomically commit output records and the input consumer offset together.
 </details>
 
-<!-- id: ds-log-effectively-once -->
+<!-- id: ds-log-effectively-once p1 -->
 <details>
 <summary>How do you achieve effectively-once processing when writing Kafka events to an external DB?</summary>
 
@@ -218,14 +218,14 @@ Fixed non-overlapping; fixed overlapping by hop; per-key activity ending after a
 No more events earlier than `t` are expected, signaling windows before `t` can close.
 </details>
 
-<!-- id: ds-stream-watermark-tradeoff p1 -->
+<!-- id: ds-stream-watermark-tradeoff p2 -->
 <details>
 <summary>Tight watermark vs. loose watermark: what is the core trade-off?</summary>
 
 Tight lowers latency with more late events; loose catches stragglers but delays output and buffers state.
 </details>
 
-<!-- id: ds-stream-late-events p1 -->
+<!-- id: ds-stream-late-events p2 -->
 <details>
 <summary>What are the three standard policies for an event arriving after its window watermark?</summary>
 

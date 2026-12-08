@@ -153,7 +153,7 @@ That ~10–25 µs of Python and dispatcher overhead per operation also adds up. 
 
 ## Q&A
 
-<!-- id: ai-py-gil-purpose -->
+<!-- id: ai-py-gil-purpose p1 -->
 <details>
 <summary>Why does CPython have one Global Interpreter Lock instead of per-object locks?</summary>
 
@@ -188,35 +188,35 @@ Every 5 ms (`sys.getswitchinterval()` returns `0.005`).
 The GIL; it is optional, and the default build still has it.
 </details>
 
-<!-- id: ai-py-mp-cost -->
+<!-- id: ai-py-mp-cost p1 -->
 <details>
 <summary>What does <code>multiprocessing</code> pay for running pure-Python work in parallel?</summary>
 
 Pickling and copying data between processes, plus a full interpreter's memory each.
 </details>
 
-<!-- id: ai-py-fork-cuda -->
+<!-- id: ai-py-fork-cuda p1 -->
 <details>
 <summary>A <code>fork</code>ed child process uses CUDA after the parent initialized it. What happens?</summary>
 
 It fails: the CUDA runtime doesn't support forked children; use `spawn`.
 </details>
 
-<!-- id: ai-py-asyncio-thread -->
+<!-- id: ai-py-asyncio-thread p1 -->
 <details>
 <summary>How many threads does an asyncio event loop use to run 2,000 coroutines?</summary>
 
 One: coroutines take turns at each `await`.
 </details>
 
-<!-- id: ai-py-coroutine-call -->
+<!-- id: ai-py-coroutine-call p1 -->
 <details>
 <summary>Calling an <code>async def</code> function without <code>await</code> runs how much of its body?</summary>
 
 None: it returns a coroutine object that runs only when awaited or scheduled.
 </details>
 
-<!-- id: ai-py-gather-time -->
+<!-- id: ai-py-gather-time p1 -->
 <details>
 <summary><code>asyncio.gather</code> of coroutines sleeping 2 s and 1 s with <code>await asyncio.sleep</code>. Total time?</summary>
 
@@ -230,35 +230,35 @@ About 2 s: both sleeps overlap on the one loop.
 Every coroutine on the loop freezes for that second.
 </details>
 
-<!-- id: ai-py-to-thread -->
+<!-- id: ai-py-to-thread p1 -->
 <details>
 <summary>How do you call an unavoidable blocking function from a coroutine without stalling the loop?</summary>
 
 `await asyncio.to_thread(fn, *args)` runs it on a worker thread.
 </details>
 
-<!-- id: ai-py-async-generator -->
+<!-- id: ai-py-async-generator p1 -->
 <details>
 <summary>What Python construct streams SSE tokens, yielding each one as it arrives?</summary>
 
 An async generator: `async def` with `yield`, consumed by `async for`.
 </details>
 
-<!-- id: ai-py-cancel-kv -->
+<!-- id: ai-py-cancel-kv p1 -->
 <details>
 <summary>A streaming client disconnects and the server cancels its coroutine. Why must the coroutine handle <code>CancelledError</code>?</summary>
 
 To abort the engine request, or its KV-cache blocks stay allocated.
 </details>
 
-<!-- id: ai-py-pybind-list-copy p1 -->
+<!-- id: ai-py-pybind-list-copy p2 -->
 <details>
 <summary>A Python list is passed to a pybind11 function taking <code>std::vector&lt;int64_t&gt;</code>. Cost per call?</summary>
 
 An element-by-element conversion into a new vector.
 </details>
 
-<!-- id: ai-py-gil-scoped-release p1 -->
+<!-- id: ai-py-gil-scoped-release p2 -->
 <details>
 <summary>What does <code>py::call_guard&lt;py::gil_scoped_release&gt;()</code> do for a bound C++ function?</summary>
 
@@ -279,21 +279,21 @@ Any Python object, until it reacquires the GIL with `py::gil_scoped_acquire`.
 Once the kernel is queued on the stream, before the GPU runs it.
 </details>
 
-<!-- id: ai-py-timing-sync -->
+<!-- id: ai-py-timing-sync p1 -->
 <details>
 <summary><code>perf_counter()</code> around two 2 ms CUDA matmuls reports ~20 µs. What's missing?</summary>
 
 `torch.cuda.synchronize()` before reading the clock, to wait for the queued kernels.
 </details>
 
-<!-- id: ai-py-item-sync -->
+<!-- id: ai-py-item-sync p1 -->
 <details>
 <summary>Why does calling <code>.item()</code> once per decode step slow a serving loop?</summary>
 
 It stalls the CPU until queued kernels finish, so nothing is queued ahead.
 </details>
 
-<!-- id: ai-py-launch-overhead -->
+<!-- id: ai-py-launch-overhead p1 -->
 <details>
 <summary>A decode step launches hundreds of small 5–15 µs kernels from eager Python (~10–25 µs launch each). What dominates its time?</summary>
 

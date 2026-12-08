@@ -161,7 +161,7 @@ None—it only casts `a` to `T&&`; the receiving move operation steals the resou
 Assign to it, destroy it, or call precondition-free methods like `clear()` (valid, unspecified state).
 </details>
 
-<!-- id: cpp-move-prvalue-elision -->
+<!-- id: cpp-move-prvalue-elision p1 -->
 <details>
 <summary>In C++17, how many copies or moves run in <code>T x = make_t();</code>?</summary>
 
@@ -182,35 +182,35 @@ Blocks NRVO and forces a move; plain `return result;` elides or implicitly moves
 The argument's original value category: moves rvalues and copies lvalues.
 </details>
 
-<!-- id: cpp-move-noexcept-growth -->
+<!-- id: cpp-move-noexcept-growth p1 -->
 <details>
 <summary><code>vector&lt;Order&gt;</code> deep-copies on growth despite a custom move constructor. What is missing?</summary>
 
 `noexcept` on the move constructor, which `vector` requires to move safely during reallocation.
 </details>
 
-<!-- id: cpp-stl-emplace-explicit p1 -->
+<!-- id: cpp-stl-emplace-explicit p2 -->
 <details>
 <summary><code>vector&lt;vector&lt;int&gt;&gt; v; v.emplace_back(1'000'000);</code> compiles. What happens?</summary>
 
 Calls `vector<int>`'s `explicit` size constructor, appending a million zeros (`push_back` rejects it).
 </details>
 
-<!-- id: cpp-move-named-param-lvalue -->
+<!-- id: cpp-move-named-param-lvalue p1 -->
 <details>
 <summary>Inside <code>void wrap(T&amp;&amp; arg)</code>, what value category is the expression <code>arg</code>?</summary>
 
 An lvalue: it has a name, so passing it on copies unless forwarded.
 </details>
 
-<!-- id: cpp-move-implicit-return-move -->
+<!-- id: cpp-move-implicit-return-move p1 -->
 <details>
 <summary><code>return result;</code> names a local and NRVO doesn't apply. Copy or move?</summary>
 
 Move: a returned local is implicitly treated as an rvalue.
 </details>
 
-<!-- id: cpp-move-nothrow-trait p1 -->
+<!-- id: cpp-move-nothrow-trait p2 -->
 <details>
 <summary>Which trait decides whether <code>std::vector</code> moves or copies elements during reallocation?</summary>
 

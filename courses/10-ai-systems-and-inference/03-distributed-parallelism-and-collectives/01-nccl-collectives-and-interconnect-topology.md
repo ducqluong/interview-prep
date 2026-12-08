@@ -120,7 +120,7 @@ When communication time fits underneath backward compute time, scaling across do
 `ReduceScatter` sums and shards a full tensor into `1/N` per GPU; `AllGather` concatenates `1/N` shards into the full tensor.
 </details>
 
-<!-- id: ai-comm-param-server-wall -->
+<!-- id: ai-comm-param-server-wall p1 -->
 <details>
 <summary>Why does a naive single-rank parameter server fail to scale gradient averaging across <code>N</code> GPUs?</summary>
 
@@ -141,7 +141,7 @@ Host CPU and host DRAM bounce copies—NICs DMA directly between remote GPUs' HB
 TP runs two blocking `AllReduce`s per layer on the critical path; NVLink (~900 GB/s bi) is ~10× faster than RDMA.
 </details>
 
-<!-- id: ai-comm-bucket-overlap -->
+<!-- id: ai-comm-bucket-overlap p1 -->
 <details>
 <summary>How does gradient bucketing overlap communication with compute in distributed training?</summary>
 
@@ -169,14 +169,14 @@ Performs hardware in-network reductions directly inside the NVSwitch fabric, hal
 Every GPU sends a distinct personalized slice to every other GPU (used for MoE token dispatch and combine).
 </details>
 
-<!-- id: ai-comm-interconnect-gap -->
+<!-- id: ai-comm-interconnect-gap p1 -->
 <details>
 <summary>Roughly how much faster is H100 intra-node NVLink (~900 GB/s bi) than one 400 Gb/s InfiniBand NIC (~50 GB/s uni)?</summary>
 
 About an order of magnitude (~9× unidirectional, ~18× bidirectional), dictating intra-node vs. inter-node parallelism boundaries.
 </details>
 
-<!-- id: ds-llm-nccl-collectives -->
+<!-- id: ds-llm-nccl-collectives p1 -->
 <details>
 <summary>Which NCCL collective dominates Tensor Parallelism vs. MoE Expert Parallelism?</summary>
 

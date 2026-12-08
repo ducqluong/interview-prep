@@ -110,14 +110,14 @@ In Meta's Llama 3 16,384-H100 training run, hardware interruptions occurred roug
 
 ## Q&A
 
-<!-- id: ai-par-pp-bubble -->
+<!-- id: ai-par-pp-bubble p1 -->
 <details>
 <summary>Formula for the pipeline bubble fraction across <code>p</code> pipeline stages and <code>m</code> microbatches?</summary>
 
 `(p − 1) / (p − 1 + m)`; increasing microbatches `m` shrinks idle bubble time.
 </details>
 
-<!-- id: ai-par-1f1b-vs-gpipe -->
+<!-- id: ai-par-1f1b-vs-gpipe p1 -->
 <details>
 <summary>What major resource does 1F1B pipeline scheduling reduce compared to GPipe?</summary>
 
@@ -194,7 +194,7 @@ TP innermost on NVLink, PP across nodes/rails, and DP/FSDP outermost across the 
 Cluster MTBF drops to hours; async host-RAM snapshots save state in seconds without stalling GPUs on slow object-store writes.
 </details>
 
-<!-- id: ai-par-straggler p2 -->
+<!-- id: ai-par-straggler p1 -->
 <details>
 <summary>Why can a single throttled GPU slow down an entire 10,000-GPU synchronous training run?</summary>
 

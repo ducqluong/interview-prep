@@ -121,7 +121,7 @@ The fast path hits the local cache with zero locks or atomics. Watch out for **c
 The OS allocates whole pages via slow syscalls; the user-space allocator carves them into blocks.
 </details>
 
-<!-- id: arch-alloc-page-size -->
+<!-- id: arch-alloc-page-size p1 -->
 <details>
 <summary>What standard virtual-memory page size does the OS allocate on x86-64 vs. Apple Silicon?</summary>
 
@@ -149,7 +149,7 @@ The OS allocates whole pages via slow syscalls; the user-space allocator carves 
 `mmap`ed large blocks unmap back to the OS immediately; small blocks stay in free lists.
 </details>
 
-<!-- id: arch-alloc-header p1 -->
+<!-- id: arch-alloc-header -->
 <details>
 <summary>How does <code>free(p)</code> know how many bytes to reclaim without a size argument?</summary>
 
@@ -177,14 +177,14 @@ Internal wastes space inside allocated blocks; external splits free memory into 
 Scattered live objects pin mostly-empty pages, preventing the allocator from returning them to the OS.
 </details>
 
-<!-- id: arch-alloc-small-slow -->
+<!-- id: arch-alloc-small-slow p1 -->
 <details>
 <summary>Roughly what CPU latency does a single general-purpose <code>malloc</code> call cost?</summary>
 
 Tens to hundreds of nanoseconds, plus cache misses from scattered blocks and occasional OS stalls.
 </details>
 
-<!-- id: arch-alloc-placement p1 -->
+<!-- id: arch-alloc-placement p2 -->
 <details>
 <summary>First-fit vs. best-fit free-list placement?</summary>
 
@@ -219,21 +219,21 @@ Implicit: O(all blocks); explicit: O(free blocks); segregated size-class lists: 
 Small internal fragmentation from rounding up for O(1) per-class free-list lookup and page packing.
 </details>
 
-<!-- id: arch-alloc-bump -->
+<!-- id: arch-alloc-bump p1 -->
 <details>
 <summary>How does a bump (arena) allocator allocate and reclaim memory?</summary>
 
 Advances a single pointer by the aligned size; no per-object free, only bulk reset.
 </details>
 
-<!-- id: arch-alloc-align-round p1 -->
+<!-- id: arch-alloc-align-round p2 -->
 <details>
 <summary>Bitwise formula to round an arena <code>offset</code> up to a power-of-two <code>align</code>?</summary>
 
 `(offset + align - 1) & ~(align - 1)`
 </details>
 
-<!-- id: arch-alloc-arena-fit -->
+<!-- id: arch-alloc-arena-fit p1 -->
 <details>
 <summary>Which workloads fit an arena allocator best?</summary>
 

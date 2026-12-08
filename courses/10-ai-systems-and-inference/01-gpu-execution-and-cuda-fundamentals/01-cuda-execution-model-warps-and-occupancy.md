@@ -132,7 +132,7 @@ The hardware's lockstep SIMT scheduling unit of 32 consecutive threads sharing o
 An entire block stays on one SM; blocks are independent so hardware can schedule them in any order.
 </details>
 
-<!-- id: ai-cuda-block-multiple -->
+<!-- id: ai-cuda-block-multiple p1 -->
 <details>
 <summary>Why should a CUDA thread block size always be a multiple of 32?</summary>
 
@@ -153,7 +153,7 @@ Hardware allocates full 32-thread warps, so non-multiples leave trailing lanes p
 Switches in zero cycles among dozens of resident warps whose registers stay live in the SM register file.
 </details>
 
-<!-- id: ai-cuda-zero-cycle-switch -->
+<!-- id: ai-cuda-zero-cycle-switch p1 -->
 <details>
 <summary>Why does switching between resident CUDA warps cost zero cycles compared to OS thread context switches?</summary>
 
@@ -174,14 +174,14 @@ Ratio of active resident warps on an SM to the SM's hardware maximum warp count.
 Maximum threads/warps per SM, total register file size, and available shared memory (SRAM).
 </details>
 
-<!-- id: ai-cuda-register-spill -->
+<!-- id: ai-cuda-register-spill p1 -->
 <details>
 <summary>Why can forcing 100% occupancy by capping registers per thread make a CUDA kernel slower?</summary>
 
 Triggers register spilling into local memory backed by slow HBM, destroying performance.
 </details>
 
-<!-- id: ai-cuda-async-launch -->
+<!-- id: ai-cuda-async-launch p1 -->
 <details>
 <summary>Does a CUDA kernel launch block the host CPU until the GPU finishes?</summary>
 
@@ -209,7 +209,7 @@ Synchronizes streams directly on the GPU without stalling the host CPU or breaki
 DMA hardware needs non-pageable physical addresses; pageable memory forces a synchronous CPU bounce-buffer copy.
 </details>
 
-<!-- id: ai-cuda-bounds-guard p1 -->
+<!-- id: ai-cuda-bounds-guard p2 -->
 <details>
 <summary>Why does <code>if (i &lt; n)</code> cost almost nothing in divergence for any large <code>n</code>?</summary>
 

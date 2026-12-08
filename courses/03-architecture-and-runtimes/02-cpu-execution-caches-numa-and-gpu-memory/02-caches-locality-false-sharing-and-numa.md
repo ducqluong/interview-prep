@@ -198,7 +198,7 @@ High bits = tag (line ID), middle bits = set index, low bits = byte offset.
 Addresses sharing index bits map to one set (conflict misses); pad rows to break it.
 </details>
 
-<!-- id: arch-cache-mesi-m-vs-e p1 -->
+<!-- id: arch-cache-mesi-m-vs-e p2 -->
 <details>
 <summary>In MESI cache coherence, how does Modified differ from Exclusive?</summary>
 
@@ -219,7 +219,7 @@ It invalidates all other cores' copies to gain exclusive ownership, transitionin
 Threads writing independent variables on the same cache line, bouncing invalidations between cores.
 </details>
 
-<!-- id: arch-cache-false-sharing-fix -->
+<!-- id: arch-cache-false-sharing-fix p1 -->
 <details>
 <summary>How do you eliminate false sharing between per-thread counters in C++?</summary>
 

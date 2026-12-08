@@ -107,14 +107,14 @@ In an M/M/1 queue, response time is exponentially distributed, so **p99 latency 
 
 ## Q&A
 
-<!-- id: cpp-math-accounting-credits -->
+<!-- id: cpp-math-accounting-credits p1 -->
 <details>
 <summary>In the accounting proof for a doubling array, how many units does each <code>push_back</code> charge?</summary>
 
 `3` units: `1` for its own write and `2` banked to pay for future doubling copies.
 </details>
 
-<!-- id: cpp-math-potential-fn p1 -->
+<!-- id: cpp-math-potential-fn p2 -->
 <details>
 <summary>Potential function <code>Φ</code> for amortized O(1) push in a doubling array?</summary>
 
@@ -149,7 +149,7 @@ Amortized bounds the sequence average, not one call—growth copies `O(n)` at on
 About `1.18 √N` (from `1 − e^(−n²/2N)`).
 </details>
 
-<!-- id: cpp-math-birthday-dedup -->
+<!-- id: cpp-math-birthday-dedup p1 -->
 <details>
 <summary>Roughly how many items trigger a 50% collision chance in 32-bit vs. 64-bit hashes?</summary>
 
@@ -170,21 +170,21 @@ About `2.7 × 10¹⁸` items.
 By Little's Law (`L = λW`), in-flight requests double, risking exhaustion of fixed pools.
 </details>
 
-<!-- id: cpp-math-utilization-def -->
+<!-- id: cpp-math-utilization-def p1 -->
 <details>
 <summary>In queuing theory, how is utilization <code>ρ</code> defined?</summary>
 
 Arrival rate divided by service rate (fraction of time the server is busy).
 </details>
 
-<!-- id: cpp-math-utilization-knee -->
+<!-- id: cpp-math-utilization-knee p1 -->
 <details>
 <summary>An M/M/1 server goes from 80% to 90% utilization. How does mean latency change?</summary>
 
 Doubles from `5S` to `10S`, because mean time in system is `S / (1 − ρ)`.
 </details>
 
-<!-- id: cpp-math-mm1-p99 p1 -->
+<!-- id: cpp-math-mm1-p99 p2 -->
 <details>
 <summary>In an M/M/1 queue, what is the ratio of p99 latency to mean latency?</summary>
 

@@ -195,7 +195,7 @@ Every row has a production failure attached: setup latency on cold connections, 
 Connection handshake, reliable ordered delivery, flow control, and congestion control.
 </details>
 
-<!-- id: net-tcp-header-size p1 -->
+<!-- id: net-tcp-header-size p2 -->
 <details>
 <summary>UDP vs. TCP header size in bytes?</summary>
 
@@ -216,7 +216,7 @@ When late retransmissions hurt (live audio/video, games) or building custom tran
 TCP is an unframed byte stream; only UDP preserves datagram boundaries.
 </details>
 
-<!-- id: net-tcp-rtt-floor -->
+<!-- id: net-tcp-rtt-floor p1 -->
 <details>
 <summary>What physical constant sets the irreducible floor on WAN RTT?</summary>
 
@@ -230,21 +230,21 @@ Light in fiber travels ~200 km/ms, making cross-ocean RTTs tens of milliseconds.
 Bandwidth × RTT: the unacknowledged bytes needed in flight to saturate a link.
 </details>
 
-<!-- id: net-tcp-bdp-example -->
+<!-- id: net-tcp-bdp-example p1 -->
 <details>
 <summary>BDP of a 10 Gb/s path with 50 ms RTT?</summary>
 
 62.5 MB: 1.25 GB/s × 0.05 s.
 </details>
 
-<!-- id: net-tcp-window-cap -->
+<!-- id: net-tcp-window-cap p1 -->
 <details>
 <summary>What caps TCP throughput when the window is smaller than the link's BDP?</summary>
 
 window / RTT, regardless of link speed (e.g., 64 KB / 50 ms ≈ 10 Mb/s).
 </details>
 
-<!-- id: net-tcp-window-scale p1 -->
+<!-- id: net-tcp-window-scale p2 -->
 <details>
 <summary>TCP's window field is 16 bits. How do windows exceed 64 KB?</summary>
 
@@ -272,14 +272,14 @@ One RTT (SYN, SYN-ACK, ACK), plus additional RTTs for TLS.
 Closing is two independent half-closes: each side sends its own FIN and receives ACK.
 </details>
 
-<!-- id: net-tcp-time-wait -->
+<!-- id: net-tcp-time-wait p1 -->
 <details>
 <summary>What two protocol risks does TCP <code>TIME_WAIT</code> prevent?</summary>
 
 Delayed old packets corrupting a reused 5-tuple, and losing the final ACK.
 </details>
 
-<!-- id: net-tcp-time-wait-side -->
+<!-- id: net-tcp-time-wait-side p1 -->
 <details>
 <summary>Which side of a TCP connection enters <code>TIME_WAIT</code>, and for how long on Linux?</summary>
 
@@ -293,7 +293,7 @@ Whichever side closes first holds the 5-tuple for 2×MSL (60 s on Linux).
 Peers closed, but our app never called `close()`—a local file-descriptor leak.
 </details>
 
-<!-- id: net-tcp-syn-sent -->
+<!-- id: net-tcp-syn-sent p1 -->
 <details>
 <summary><code>SYN_SENT</code> sockets are piling up in <code>ss</code>. What is happening?</summary>
 

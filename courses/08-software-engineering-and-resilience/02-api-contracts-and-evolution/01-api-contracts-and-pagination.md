@@ -156,21 +156,21 @@ An API contract is what clients can rely on without reading your code: cursors t
 
 ## Q&A
 
-<!-- id: des-api-cursor-vs-offset -->
+<!-- id: des-api-cursor-vs-offset p1 -->
 <details>
 <summary>Why does <code>OFFSET 100000 LIMIT 50</code> degrade linearly on large tables?</summary>
 
 `OFFSET` scans and discards 100k rows; cursor pagination seeks the last key directly.
 </details>
 
-<!-- id: des-api-offset-drift -->
+<!-- id: des-api-offset-drift p1 -->
 <details>
 <summary>What correctness bug hits <code>OFFSET</code> pagination on a live feed with concurrent inserts?</summary>
 
 New inserts shift row offsets mid-pagination, skipping or duplicating items across pages.
 </details>
 
-<!-- id: des-api-keyset-tiebreak -->
+<!-- id: des-api-keyset-tiebreak p1 -->
 <details>
 <summary>Why does a keyset cursor on <code>created_at</code> also need <code>id</code>?</summary>
 
@@ -198,7 +198,7 @@ Retry idempotent `5xx` server faults; never blindly retry `4xx` caller errors ex
 Require a client-generated `Idempotency-Key` header so the server deduplicates retried writes.
 </details>
 
-<!-- id: des-case-pay-idempotency-tx -->
+<!-- id: des-case-pay-idempotency-tx p1 -->
 <details>
 <summary>How does a ledger guarantee <code>Idempotency-Key</code> stops double charges and payload mismatches?</summary>
 
@@ -212,49 +212,49 @@ Inserts `(idempotency_key, request_hash, tx_id)` with `UNIQUE` in the ledger ACI
 One huge `limit` OOMs the server, and adding a cap later breaks clients.
 </details>
 
-<!-- id: des-api-cursor-opaque -->
+<!-- id: des-api-cursor-opaque p1 -->
 <details>
 <summary>Why make pagination cursors opaque to clients?</summary>
 
 Clients can't construct them, so the server can change what they encode.
 </details>
 
-<!-- id: des-api-keyset-sql -->
+<!-- id: des-api-keyset-sql p2 -->
 <details>
 <summary>Newest-first feed, cursor <code>(t, 981)</code>. What <code>WHERE</code> clause fetches the next page?</summary>
 
 `WHERE (created_at, id) < (t, 981)` with `ORDER BY created_at DESC, id DESC`.
 </details>
 
-<!-- id: des-api-cursor-tradeoff -->
+<!-- id: des-api-cursor-tradeoff p1 -->
 <details>
 <summary>What does cursor pagination give up compared with <code>OFFSET</code>?</summary>
 
 Jumping to an arbitrary page; clients can only move next or previous.
 </details>
 
-<!-- id: des-api-wrong-status -->
+<!-- id: des-api-wrong-status p1 -->
 <details>
 <summary>A server returns <code>500</code> for a validation failure. What do clients do?</summary>
 
 Retry an invalid request forever instead of fixing it.
 </details>
 
-<!-- id: des-api-idem-key-mismatch -->
+<!-- id: des-api-idem-key-mismatch p1 -->
 <details>
 <summary>A client reuses an <code>Idempotency-Key</code> with a different request body. Response?</summary>
 
 `409 Conflict`, detected because the stored request hash doesn't match.
 </details>
 
-<!-- id: des-api-idem-key-ttl p1 -->
+<!-- id: des-api-idem-key-ttl p2 -->
 <details>
 <summary>How long should a server retain idempotency keys?</summary>
 
 Long enough to cover any realistic retry window, commonly 24 hours to a few days.
 </details>
 
-<!-- id: des-api-patch-idempotent p1 -->
+<!-- id: des-api-patch-idempotent p2 -->
 <details>
 <summary>Is HTTP <code>PATCH</code> idempotent?</summary>
 

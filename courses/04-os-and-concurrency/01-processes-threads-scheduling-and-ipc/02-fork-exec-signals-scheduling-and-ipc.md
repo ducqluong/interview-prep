@@ -180,28 +180,28 @@ For moving 1 GB/s between two local processes, a pipe spends 2 GB/s of memory ba
 
 ## Q&A
 
-<!-- id: os-proc-fork-return -->
+<!-- id: os-proc-fork-return p1 -->
 <details>
 <summary>What does <code>fork()</code> return to the parent versus the child?</summary>
 
 The child's PID to the parent, and `0` to the child.
 </details>
 
-<!-- id: os-proc-fork-cow -->
+<!-- id: os-proc-fork-cow p1 -->
 <details>
 <summary>Why is <code>fork()</code> fast even on a multi-gigabyte process?</summary>
 
 It copies the address space lazily via copy-on-write instead of duplicating physical pages upfront.
 </details>
 
-<!-- id: os-proc-exec -->
+<!-- id: os-proc-exec p1 -->
 <details>
 <summary>Does a successful <code>execve()</code> change the process's PID or close open file descriptors?</summary>
 
 No—it replaces the program image without returning, keeping the PID and open descriptors.
 </details>
 
-<!-- id: os-proc-fork-exec-split -->
+<!-- id: os-proc-fork-exec-split p1 -->
 <details>
 <summary>Why does Unix split process creation into <code>fork()</code> and <code>execve()</code>?</summary>
 
@@ -215,14 +215,14 @@ So the child can adjust file descriptors between them, enabling shell redirectio
 An exited child whose parent has not yet called `wait()` to reap its exit status.
 </details>
 
-<!-- id: os-proc-zombie-leak -->
+<!-- id: os-proc-zombie-leak p1 -->
 <details>
 <summary>What finite resource leaks when a parent never reaps zombie children?</summary>
 
 Process table entries and PIDs, until subsequent `fork()` calls fail.
 </details>
 
-<!-- id: os-proc-orphan -->
+<!-- id: os-proc-orphan p1 -->
 <details>
 <summary>What happens to a child process whose parent exits first?</summary>
 
@@ -236,14 +236,14 @@ PID 1 (`init`, `systemd`, or container init) adopts it and reaps it on exit.
 `SIGTERM` can be caught for graceful shutdown; `SIGKILL` cannot be caught or ignored.
 </details>
 
-<!-- id: os-sig-coalesce p1 -->
+<!-- id: os-sig-coalesce p2 -->
 <details>
 <summary>Three children exit while <code>SIGCHLD</code> is blocked. How many times does the handler run?</summary>
 
 Once: pending is a bit, so reap with `waitpid(-1, ..., WNOHANG)` in a loop.
 </details>
 
-<!-- id: os-sig-eintr p1 -->
+<!-- id: os-sig-eintr p2 -->
 <details>
 <summary>A blocking <code>read</code> returns <code>-1</code> with <code>EINTR</code>. What happened?</summary>
 
@@ -257,14 +257,14 @@ A signal handler ran mid-call, and the handler wasn't installed with `SA_RESTART
 The signal may interrupt the main thread while it already holds their internal locks.
 </details>
 
-<!-- id: os-sig-pattern p1 -->
+<!-- id: os-sig-pattern p2 -->
 <details>
 <summary>What is the safe pattern for handling a signal without async-signal-safety bugs?</summary>
 
 Set a `volatile sig_atomic_t` flag, write to a self-pipe, or read from `signalfd`.
 </details>
 
-<!-- id: os-sig-sigpipe -->
+<!-- id: os-sig-sigpipe p1 -->
 <details>
 <summary>Why do network servers explicitly ignore <code>SIGPIPE</code>?</summary>
 
@@ -278,7 +278,7 @@ Writing to a closed socket otherwise kills the process instead of returning `EPI
 A periodic timer interrupt returns control to the kernel when a time slice expires.
 </details>
 
-<!-- id: os-sched-cfs p1 -->
+<!-- id: os-sched-cfs p2 -->
 <details>
 <summary>How did Linux's CFS choose which runnable thread runs next?</summary>
 

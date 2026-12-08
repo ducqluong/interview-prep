@@ -140,7 +140,7 @@ Prefetches and `AllGather`s layer `i`'s weights just before compute, then immedi
 They split Ring `AllReduce` into `ReduceScatter` (grads) + local optimizer step + `AllGather` (updated weights).
 </details>
 
-<!-- id: ai-par-zero-mem-formula -->
+<!-- id: ai-par-zero-mem-formula p1 -->
 <details>
 <summary>Static bytes per parameter per GPU for mixed-precision AdamW under DDP vs. ZeRO-1, ZeRO-2, and FSDP across <code>N</code> GPUs?</summary>
 

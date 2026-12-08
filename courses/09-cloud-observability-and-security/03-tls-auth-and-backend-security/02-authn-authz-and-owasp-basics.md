@@ -103,7 +103,7 @@ Apply two structural principles across every service:
 Sessions revoke instantly in Redis but need a lookup; JWTs verify locally but resist revocation.
 </details>
 
-<!-- id: ops-sec-jwt-revocation -->
+<!-- id: ops-sec-jwt-revocation p1 -->
 <details>
 <summary>How do JWT-based systems limit the blast radius of a stolen token?</summary>
 
@@ -152,7 +152,7 @@ RBAC checks static roles (`admin`/`editor`); ABAC evaluates dynamic subject, res
 Parameterized queries (prepared statements), separating SQL syntax from untrusted data values.
 </details>
 
-<!-- id: ops-sec-idor -->
+<!-- id: ops-sec-idor p1 -->
 <details>
 <summary><code>GET /orders/999</code> checks only for a valid JWT. What OWASP vulnerability is this?</summary>
 
@@ -173,14 +173,14 @@ SSRF (Server-Side Request Forgery), letting attackers read cloud metadata or int
 Allowlist schemes/hosts, resolve DNS first, and block private/link-local IP ranges before connecting.
 </details>
 
-<!-- id: des-case-url-ssrf -->
+<!-- id: des-case-url-ssrf p1 -->
 <details>
 <summary>What security attack must <code>POST /shorten</code> block on user-supplied target URLs?</summary>
 
 SSRF—reject private and link-local IP targets so callers cannot probe internal endpoints.
 </details>
 
-<!-- id: ops-sec-csrf-httponly -->
+<!-- id: ops-sec-csrf-httponly p1 -->
 <details>
 <summary>What does the <code>HttpOnly</code> cookie flag protect against?</summary>
 
@@ -208,7 +208,7 @@ Context-aware output escaping and Content Security Policy (CSP) headers.
 Short-lived credentials from Vault/KMS, CI secret scanning, and scrubbing auth headers from logs.
 </details>
 
-<!-- id: ops-sec-least-privilege -->
+<!-- id: ops-sec-least-privilege p1 -->
 <details>
 <summary>What do least privilege and zero trust mean for internal backend services?</summary>
 

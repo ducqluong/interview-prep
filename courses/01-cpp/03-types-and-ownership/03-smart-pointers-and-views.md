@@ -169,7 +169,7 @@ One combined heap allocation for object and control block instead of two separat
 Object and control block share one allocation, freed only after the last `weak_ptr` dies too.
 </details>
 
-<!-- id: cpp-own-weak-lock -->
+<!-- id: cpp-own-weak-lock p1 -->
 <details>
 <summary>What does <code>weak_ptr::lock()</code> return?</summary>
 
@@ -204,7 +204,7 @@ Non-owning observation when the owner's lifetime clearly outlives the observer.
 A non-owning pointer-plus-length view; it dangles if the owning buffer dies or reallocates.
 </details>
 
-<!-- id: cpp-view-reallocation -->
+<!-- id: cpp-view-reallocation p1 -->
 <details>
 <summary><code>string_view v = host; host.append(64, 'x');</code> — why is reading <code>v</code> UB?</summary>
 

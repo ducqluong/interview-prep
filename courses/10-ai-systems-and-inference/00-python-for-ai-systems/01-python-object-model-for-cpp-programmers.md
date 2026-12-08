@@ -193,14 +193,14 @@ It changes too: assignment copies a reference, so both names share one list.
 CPython caches integers from -5 to 256 as shared objects.
 </details>
 
-<!-- id: ai-py-iadd-list-vs-int -->
+<!-- id: ai-py-iadd-list-vs-int p1 -->
 <details>
 <summary><code>x += 1</code> on an <code>int</code> vs. <code>x += [1]</code> on a <code>list</code>: what does each do to the object?</summary>
 
 The int line rebinds `x` to a new object; the list line extends it in place.
 </details>
 
-<!-- id: ai-py-arg-passing -->
+<!-- id: ai-py-arg-passing p1 -->
 <details>
 <summary>A function runs <code>n += 1</code> on an <code>int</code> argument. Does the caller's variable change?</summary>
 
@@ -214,7 +214,7 @@ No: the parameter is a local name, and rebinding it leaves the caller's object a
 Defaults are evaluated once at `def` time, so every call shares one list.
 </details>
 
-<!-- id: ai-py-list-repeat-alias -->
+<!-- id: ai-py-list-repeat-alias p1 -->
 <details>
 <summary><code>grid = [[0] * 3] * 3; grid[0][0] = 1</code> changes all three rows. Why?</summary>
 
@@ -235,14 +235,14 @@ The element objects: it copies only the outer list; `copy.deepcopy` copies recur
 Immediately, when its reference count drops to zero.
 </details>
 
-<!-- id: ai-py-cycle-gc -->
+<!-- id: ai-py-cycle-gc p1 -->
 <details>
 <summary><code>x.peer = y; y.peer = x</code>, then both names are deleted. What frees them?</summary>
 
 The cycle collector, later, because each still holds the other's count at 1.
 </details>
 
-<!-- id: ai-py-del-unreliable -->
+<!-- id: ai-py-del-unreliable p1 -->
 <details>
 <summary>Why not release a GPU buffer or file in <code>__del__</code>?</summary>
 
@@ -256,28 +256,28 @@ Its timing is unpredictable for cycles, and it may not run at interpreter exit.
 Yes: it runs on every exit, which makes `with` Python's RAII.
 </details>
 
-<!-- id: ai-py-block-scope -->
+<!-- id: ai-py-block-scope p1 -->
 <details>
 <summary>A variable is created inside an <code>if</code> block. When does its name go away?</summary>
 
 When the function returns: Python has function scope, not block scope.
 </details>
 
-<!-- id: ai-py-matmul-dunder p1 -->
+<!-- id: ai-py-matmul-dunder p2 -->
 <details>
 <summary>What does <code>q @ k</code> call on a PyTorch tensor?</summary>
 
 `Tensor.__matmul__`, looked up at runtime, which dispatches to a C++ kernel.
 </details>
 
-<!-- id: ai-py-duck-typing p1 -->
+<!-- id: ai-py-duck-typing p2 -->
 <details>
 <summary>An object lacks <code>__len__</code> and you call <code>len()</code> on it. When does the error surface?</summary>
 
 At runtime as a `TypeError`, on the line that calls it.
 </details>
 
-<!-- id: ai-py-loop-cost -->
+<!-- id: ai-py-loop-cost p1 -->
 <details>
 <summary>Roughly how much slower is a pure-Python loop iteration than the same C++ loop?</summary>
 
@@ -312,7 +312,7 @@ The generator uses constant memory; the list comprehension materializes a billio
 A plain default would be one list shared by every instance.
 </details>
 
-<!-- id: ai-py-type-hints -->
+<!-- id: ai-py-type-hints p1 -->
 <details>
 <summary><code>Request(max_tokens="many")</code> with <code>max_tokens: int</code> annotated. What happens at runtime?</summary>
 

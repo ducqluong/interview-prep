@@ -230,14 +230,14 @@ A plain mutex is the default because its uncontended cost is a single atomic ins
 Waiters burn an entire CPU core looping instead of yielding to the kernel.
 </details>
 
-<!-- id: os-sync-futex -->
+<!-- id: os-sync-futex p1 -->
 <details>
 <summary>How does a Linux futex acquire an uncontended mutex in ~20 ns?</summary>
 
 A single user-space atomic compare-and-swap takes the lock with zero syscalls.
 </details>
 
-<!-- id: os-sync-futex-contended -->
+<!-- id: os-sync-futex-contended p1 -->
 <details>
 <summary>What happens on a futex-based mutex when a second thread finds the lock already held?</summary>
 
@@ -258,7 +258,7 @@ If the lock changed before the syscall, the kernel returns instead of sleeping f
 Adaptive mutexes spin briefly before sleeping; glibc's default `std::mutex` sleeps immediately on contention.
 </details>
 
-<!-- id: os-sync-rwlock -->
+<!-- id: os-sync-rwlock p1 -->
 <details>
 <summary>Under what workload does a <code>std::shared_mutex</code> actually beat a plain mutex?</summary>
 
@@ -272,7 +272,7 @@ Strongly read-dominated workloads with long critical sections; otherwise its boo
 Every reader mutates the lock's shared counter, causing cache-line ping-pong across cores.
 </details>
 
-<!-- id: os-sync-rwlock-writer-starvation -->
+<!-- id: os-sync-rwlock-writer-starvation p1 -->
 <details>
 <summary>Overlapping readers keep arriving on a reader-preferring rwlock. What happens to a waiting writer?</summary>
 
@@ -300,21 +300,21 @@ Mutual exclusion, hold and wait, no preemption, and circular wait.
 Circular wait—if every thread locks in ascending order, no wait cycle can form.
 </details>
 
-<!-- id: os-dead-scoped-lock -->
+<!-- id: os-dead-scoped-lock p1 -->
 <details>
 <summary>Which Coffman condition does <code>std::scoped_lock(a, b)</code> prevent across threads locking in opposite order?</summary>
 
 Hold and wait, using deadlock avoidance to acquire both locks without circular blocking.
 </details>
 
-<!-- id: os-dead-try-lock-coffman p1 -->
+<!-- id: os-dead-try-lock-coffman p2 -->
 <details>
 <summary>Which Coffman condition does releasing held locks after a failed <code>try_lock()</code> break?</summary>
 
 No preemption—threads voluntarily yield locks instead of waiting indefinitely.
 </details>
 
-<!-- id: os-dead-diagnose -->
+<!-- id: os-dead-diagnose p1 -->
 <details>
 <summary>How do you confirm a hung process is deadlocked in GDB or LLDB?</summary>
 
@@ -328,14 +328,14 @@ Dump all thread stacks (`thread apply all bt` / `bt all`) and trace the lock-wai
 Threads stay active reacting to each other (e.g., lockstep retries) yet make zero forward progress.
 </details>
 
-<!-- id: os-dead-livelock-fix -->
+<!-- id: os-dead-livelock-fix p1 -->
 <details>
 <summary>How do you break lockstep retries in a <code>try_lock</code> livelock?</summary>
 
 Add randomized back-off delays so threads stop retrying simultaneously.
 </details>
 
-<!-- id: os-dead-starvation -->
+<!-- id: os-dead-starvation p1 -->
 <details>
 <summary>What trade-off do fair FIFO locks make to eliminate thread starvation?</summary>
 

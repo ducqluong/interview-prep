@@ -148,28 +148,28 @@ Approximately `B` FLOPs/byte (`2·N·B` FLOPs ÷ `2·N` weight bytes), staying m
 Schedules at every token step, swapping in waiting requests the instant any sequence emits `<EOS>`.
 </details>
 
-<!-- id: ds-llm-preemption -->
+<!-- id: ds-llm-preemption p1 -->
 <details>
 <summary>What causes sharp p99 TPOT/TTFT spikes in vLLM when active sequences fill HBM?</summary>
 
 Preempting requests by swapping KV blocks to host RAM or evicting them for later recomputation.
 </details>
 
-<!-- id: des-case-llm-kv-preempt -->
+<!-- id: des-case-llm-kv-preempt p1 -->
 <details>
 <summary>Why offload or shed cold KV prefixes before GPU HBM hits 95%?</summary>
 
 Avoids decode preemption cliffs that trigger costly KV recomputation or host-RAM swaps.
 </details>
 
-<!-- id: ai-srv-swap-vs-recompute -->
+<!-- id: ai-srv-swap-vs-recompute p1 -->
 <details>
 <summary>Under KV preemption, swap-to-host-RAM vs. recompute: what resource does each trade?</summary>
 
 Swap pays two-way PCIe transfer latency; recompute discards KV blocks and pays extra prefill compute later.
 </details>
 
-<!-- id: ds-llm-prefill-stall -->
+<!-- id: ds-llm-prefill-stall p1 -->
 <details>
 <summary>A 32k-token prompt hits a 70B server running at 2 × 10^15 FLOPs/s. How long can it stall colocated decode?</summary>
 

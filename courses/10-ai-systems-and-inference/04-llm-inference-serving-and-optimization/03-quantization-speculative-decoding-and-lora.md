@@ -131,7 +131,7 @@ This lets a single GPU pool serve hundreds of fine-tuned tenants at near-base-mo
 
 ## Q&A
 
-<!-- id: ai-opt-affine-quant -->
+<!-- id: ai-opt-affine-quant p1 -->
 <details>
 <summary>What two parameters define uniform affine quantization mapping floats to integers?</summary>
 
@@ -187,14 +187,14 @@ Mathematically migrates outlier scaling from activations into weights (`(X/s)(sW
 Decode is memory-bandwidth-bound so 4× smaller weights cut HBM reads; prefill is compute-bound.
 </details>
 
-<!-- id: ds-llm-quant-act -->
+<!-- id: ds-llm-quant-act p1 -->
 <details>
 <summary>Why does compute-bound prefill need quantized activations (<code>W8A8</code> / <code>FP8</code>) instead of <code>W4A16</code>?</summary>
 
 Low-precision tensor cores only accelerate GEMM when both weights and activations are quantized.
 </details>
 
-<!-- id: ds-llm-quant-kv -->
+<!-- id: ds-llm-quant-kv p1 -->
 <details>
 <summary>What serving bottleneck does quantizing the KV cache to <code>FP8</code> directly relieve?</summary>
 
@@ -222,7 +222,7 @@ Always if `p >= q`; otherwise accepted with probability `p / q` (resampling from
 Large batches approach the compute roofline, so verifying `K` draft tokens stops being free idle compute.
 </details>
 
-<!-- id: ai-opt-eagle-medusa p1 -->
+<!-- id: ai-opt-eagle-medusa p2 -->
 <details>
 <summary>How do EAGLE and Medusa improve on classic two-model speculative decoding?</summary>
 
@@ -236,14 +236,14 @@ Attach lightweight draft prediction heads directly to the target model's hidden 
 Draft proposes `k` tokens; target verifies all `k` in one pass using lossless rejection sampling.
 </details>
 
-<!-- id: ai-opt-lora-sgmv p1 -->
+<!-- id: ai-opt-lora-sgmv p2 -->
 <details>
 <summary>How does a multi-LoRA engine batch requests belonging to different adapters without fragmenting GPU compute?</summary>
 
 Runs one shared batched GEMM on frozen base weights `W`, then applies heterogeneous adapters via a fused SGMV kernel.
 </details>
 
-<!-- id: ds-llm-lora -->
+<!-- id: ds-llm-lora p1 -->
 <details>
 <summary>How does multi-LoRA serving (Punica / S-LoRA) host 100 fine-tuned models on one GPU?</summary>
 

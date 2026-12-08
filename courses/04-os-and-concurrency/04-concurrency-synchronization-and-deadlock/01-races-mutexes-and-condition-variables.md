@@ -231,7 +231,7 @@ The mutex makes each step atomic, and the condition variable lets a thread sleep
 Concurrency overlaps task progress (even on one core); parallelism runs tasks simultaneously across cores.
 </details>
 
-<!-- id: os-sync-single-core-bugs -->
+<!-- id: os-sync-single-core-bugs p1 -->
 <details>
 <summary>Why can race conditions and deadlocks still occur on a single-core machine?</summary>
 
@@ -259,14 +259,14 @@ It is undefined behavior—the compiler may cache values in registers forever or
 A data race is unsynchronized memory access; a race condition includes locked timing bugs like check-then-act.
 </details>
 
-<!-- id: os-sync-tsan-blindspot -->
+<!-- id: os-sync-tsan-blindspot p1 -->
 <details>
 <summary>What class of concurrency bug will ThreadSanitizer (TSan) miss?</summary>
 
 Logical race conditions in properly locked code, such as checking and withdrawing under separate locks.
 </details>
 
-<!-- id: os-sync-critical-section -->
+<!-- id: os-sync-critical-section p1 -->
 <details>
 <summary>Why should you avoid blocking I/O or unknown callbacks inside a critical section?</summary>
 
@@ -287,7 +287,7 @@ Every write before thread A's unlock is guaranteed visible to thread B after it 
 Its destructor releases the mutex on every scope exit, including exceptions, preventing leaked locks.
 </details>
 
-<!-- id: os-sync-lock-guard-vs-unique -->
+<!-- id: os-sync-lock-guard-vs-unique p1 -->
 <details>
 <summary>Why must <code>cv.wait</code> take a <code>std::unique_lock</code> instead of a <code>std::lock_guard</code>?</summary>
 
@@ -308,7 +308,7 @@ Limiting concurrent users of N interchangeable resources, such as a 10-connectio
 Atomically releases the mutex to sleep, then reacquires it before returning on wakeup.
 </details>
 
-<!-- id: os-sync-cv-while-loop -->
+<!-- id: os-sync-cv-while-loop p1 -->
 <details>
 <summary>What loop does <code>cv.wait(lk, pred)</code> expand to?</summary>
 
@@ -322,14 +322,14 @@ Atomically releases the mutex to sleep, then reacquires it before returning on w
 Spurious wakeups or another thread stealing the item let execution proceed while the queue is empty.
 </details>
 
-<!-- id: os-sync-lost-wakeup -->
+<!-- id: os-sync-lost-wakeup p1 -->
 <details>
 <summary>How does checking a predicate under the mutex prevent a lost wakeup on a condition variable?</summary>
 
 If notify fired early, the predicate already sees the item and skips sleeping.
 </details>
 
-<!-- id: os-sync-close-drain -->
+<!-- id: os-sync-close-drain p1 -->
 <details>
 <summary>How do sleeping consumers learn a bounded queue is shutting down?</summary>
 
