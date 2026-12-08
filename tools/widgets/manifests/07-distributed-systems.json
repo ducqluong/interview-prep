@@ -1,0 +1,158 @@
+[
+  {
+    "file": "courses/07-distributed-systems/01-distributed-basics-clocks-and-rpcs/01-partial-failure-models-and-clocks.md",
+    "section_heading": "1. A Payment That Timed Out",
+    "widget_id": "ds-01-01-timeout",
+    "script": "t07_01_clocks_rpcs.js"
+  },
+  {
+    "file": "courses/07-distributed-systems/01-distributed-basics-clocks-and-rpcs/01-partial-failure-models-and-clocks.md",
+    "section_heading": "Wall Clocks Disagree Across Machines",
+    "widget_id": "ds-01-01-lww",
+    "script": "t07_01_clocks_rpcs.js"
+  },
+  {
+    "file": "courses/07-distributed-systems/01-distributed-basics-clocks-and-rpcs/01-partial-failure-models-and-clocks.md",
+    "section_heading": "Both, Traced",
+    "widget_id": "ds-01-01-vclock",
+    "script": "t07_01_clocks_rpcs.js"
+  },
+  {
+    "file": "courses/07-distributed-systems/01-distributed-basics-clocks-and-rpcs/02-retries-idempotency-and-fencing.md",
+    "section_heading": "Exponential Backoff With Full Jitter",
+    "widget_id": "ds-01-02-jitter",
+    "script": "t07_01_clocks_rpcs.js"
+  },
+  {
+    "file": "courses/07-distributed-systems/01-distributed-basics-clocks-and-rpcs/02-retries-idempotency-and-fencing.md",
+    "section_heading": "Making a Non-Idempotent Call Safe",
+    "widget_id": "ds-01-02-idem",
+    "script": "t07_01_clocks_rpcs.js"
+  },
+  {
+    "file": "courses/07-distributed-systems/01-distributed-basics-clocks-and-rpcs/02-retries-idempotency-and-fencing.md",
+    "section_heading": "4. Locks, Pauses, and Fencing Tokens",
+    "widget_id": "ds-01-02-fence",
+    "script": "t07_01_clocks_rpcs.js"
+  },
+  {
+    "file": "courses/07-distributed-systems/02-replication-quorums-and-consistency/01-leader-replication-and-failover.md",
+    "section_heading": "Lost Writes",
+    "widget_id": "ds-02-01-failover",
+    "script": "t07_02_replication.js"
+  },
+  {
+    "file": "courses/07-distributed-systems/02-replication-quorums-and-consistency/01-leader-replication-and-failover.md",
+    "section_heading": "4. Replication Lag Anomalies",
+    "widget_id": "ds-02-01-lag",
+    "script": "t07_02_replication.js"
+  },
+  {
+    "file": "courses/07-distributed-systems/02-replication-quorums-and-consistency/02-leaderless-quorums-and-consistency-models.md",
+    "section_heading": "2. Why the Overlap Works",
+    "widget_id": "ds-02-02-quorum",
+    "script": "t07_02_replication.js"
+  },
+  {
+    "file": "courses/07-distributed-systems/02-replication-quorums-and-consistency/02-leaderless-quorums-and-consistency-models.md",
+    "section_heading": "4. Consistency Models",
+    "widget_id": "ds-02-02-models",
+    "script": "t07_02_replication.js"
+  },
+  {
+    "file": "courses/07-distributed-systems/03-consensus-and-coordination/01-raft-leader-election-and-replication.md",
+    "section_heading": "Randomized Timeouts",
+    "widget_id": "ds-03-01-election",
+    "script": "t07_03_raft.js"
+  },
+  {
+    "file": "courses/07-distributed-systems/03-consensus-and-coordination/01-raft-leader-election-and-replication.md",
+    "section_heading": "`RequestVote`",
+    "widget_id": "ds-03-01-vote",
+    "script": "t07_03_raft.js"
+  },
+  {
+    "file": "courses/07-distributed-systems/03-consensus-and-coordination/01-raft-leader-election-and-replication.md",
+    "section_heading": "Repairing a Divergent Follower, Traced",
+    "widget_id": "ds-03-01-repair",
+    "script": "t07_03_raft.js"
+  },
+  {
+    "file": "courses/07-distributed-systems/03-consensus-and-coordination/02-raft-safety-compaction-and-coordination.md",
+    "section_heading": "The Rule",
+    "widget_id": "ds-03-02-fig8",
+    "script": "t07_03_raft.js"
+  },
+  {
+    "file": "courses/07-distributed-systems/03-consensus-and-coordination/02-raft-safety-compaction-and-coordination.md",
+    "section_heading": "3. Linearizable Reads",
+    "widget_id": "ds-03-02-reads",
+    "script": "t07_03_raft.js"
+  },
+  {
+    "file": "courses/07-distributed-systems/04-partitioning-and-distributed-transactions/01-sharding-rebalancing-and-hot-keys.md",
+    "section_heading": "4. Rebalancing",
+    "widget_id": "ds-04-01-rebalance",
+    "script": "t07_04_partitioning.js"
+  },
+  {
+    "file": "courses/07-distributed-systems/04-partitioning-and-distributed-transactions/01-sharding-rebalancing-and-hot-keys.md",
+    "section_heading": "Write-Hot Keys: Salting",
+    "widget_id": "ds-04-01-salt",
+    "script": "t07_04_partitioning.js"
+  },
+  {
+    "file": "courses/07-distributed-systems/04-partitioning-and-distributed-transactions/02-distributed-transactions-sagas-and-outbox.md",
+    "section_heading": "Where 2PC Blocks",
+    "widget_id": "ds-04-02-2pc",
+    "script": "t07_04_partitioning.js"
+  },
+  {
+    "file": "courses/07-distributed-systems/04-partitioning-and-distributed-transactions/02-distributed-transactions-sagas-and-outbox.md",
+    "section_heading": "4. Sagas",
+    "widget_id": "ds-04-02-saga",
+    "script": "t07_04_partitioning.js"
+  },
+  {
+    "file": "courses/07-distributed-systems/04-partitioning-and-distributed-transactions/02-distributed-transactions-sagas-and-outbox.md",
+    "section_heading": "The Transactional Outbox",
+    "widget_id": "ds-04-02-outbox",
+    "script": "t07_04_partitioning.js"
+  },
+  {
+    "file": "courses/07-distributed-systems/05-replicated-logs-and-streams/01-kafka-and-replicated-logs.md",
+    "section_heading": "4. Consumer Groups",
+    "widget_id": "ds-05-01-groups",
+    "script": "t07_05_logs_streams.js"
+  },
+  {
+    "file": "courses/07-distributed-systems/05-replicated-logs-and-streams/01-kafka-and-replicated-logs.md",
+    "section_heading": "`acks`: When Is a Write Acknowledged?",
+    "widget_id": "ds-05-01-acks",
+    "script": "t07_05_logs_streams.js"
+  },
+  {
+    "file": "courses/07-distributed-systems/05-replicated-logs-and-streams/02-stream-processing-and-delivery-semantics.md",
+    "section_heading": "2. At-Most-Once, At-Least-Once, Effectively-Once",
+    "widget_id": "ds-05-02-delivery",
+    "script": "t07_05_logs_streams.js"
+  },
+  {
+    "file": "courses/07-distributed-systems/05-replicated-logs-and-streams/02-stream-processing-and-delivery-semantics.md",
+    "section_heading": "4. Watermarks",
+    "widget_id": "ds-05-02-watermark",
+    "script": "t07_05_logs_streams.js"
+  },
+  {
+    "file": "courses/07-distributed-systems/06-canonical-system-teardowns/01-classic-infra-teardowns.md",
+    "section_heading": "2. GFS: One Master, Bytes Off the Master",
+    "widget_id": "ds-06-01-gfs-append",
+    "script": "t07_06_teardowns.js"
+  },
+  {
+    "file": "courses/07-distributed-systems/06-canonical-system-teardowns/01-classic-infra-teardowns.md",
+    "section_heading": "Commit-Wait, Traced",
+    "widget_id": "ds-06-01-commit-wait",
+    "script": "t07_06_teardowns.js"
+  }
+]
