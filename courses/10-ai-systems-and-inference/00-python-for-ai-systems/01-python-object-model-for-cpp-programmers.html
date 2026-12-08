@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python&#x27;s Object Model for C++ Programmers — Interview Prep</title>
+  <script>
+    (function () {
+      if (localStorage.getItem("ip-theme") === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+      if (localStorage.getItem("ip-focus") === "1") {
+        document.documentElement.classList.add("is-focus");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <link rel="stylesheet" href="../../../assets/widgets/widgets.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+</head>
+<body class="page-doc" data-page-id="courses/10-ai-systems-and-inference/00-python-for-ai-systems/01-python-object-model-for-cpp-programmers.html" data-page-meta="{&quot;id&quot;: &quot;courses/10-ai-systems-and-inference/00-python-for-ai-systems/01-python-object-model-for-cpp-programmers.html&quot;, &quot;title&quot;: &quot;10.00.01 \u00b7 Python&#x27;s Object Model for C++ Programmers&quot;, &quot;running&quot;: &quot;Track 10 \u00b7 AI Systems and Inference \u00b7 Python for AI systems&quot;, &quot;isLesson&quot;: true}" data-search-index="../../../assets/search-index.json" data-root-prefix="../../../">
+  <a class="skip-link" href="#main-content">Skip to reading column</a>
+
+  <header class="top-bar">
+    <div class="top-left">
+      <button type="button" class="icon-btn rail-toggle" data-toggle-rail aria-label="Toggle curriculum rail" aria-expanded="false">
+        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 3.5h12M2 8h12M2 12.5h12"/></svg>
+      </button>
+      <a class="edition-mark" href="../../../index.html">
+        <svg class="reg-mark" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
+          <circle cx="8" cy="8" r="4.2"/>
+          <path d="M8 1v14M1 8h14"/>
+        </svg>
+        <span>INTERVIEW PREP</span>
+      </a>
+    </div>
+
+    <div class="top-center">
+      <span class="running-head">Track 10 · AI Systems and Inference · Python for AI systems</span>
+    </div>
+
+    <div class="top-right">
+      <button type="button" class="bar-btn" data-open-search aria-label="Search curriculum">
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14"/></svg>
+        <span>Index</span>
+        <kbd>/</kbd>
+      </button>
+      <button type="button" class="bar-btn" data-toggle-focus aria-pressed="false" title="Hide side rails for uninterrupted reading">
+        <span>Focus</span>
+      </button>
+      <button type="button" class="bar-btn" data-toggle-theme aria-label="Toggle light and dark theme">
+        <span data-theme-label>Night</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="frame-grid">
+    <aside class="left-rail" id="left-rail">
+      <div class="rail-inner">
+        <nav class="rail-nav" aria-label="Curriculum">
+<div class="rail-section-label">Foundations · 10 Tracks</div>
+<details class="nav-track" data-track="01">
+<summary class="nav-track-head"><span class="nav-key">01</span><span class="nav-track-name">C++</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+<div class="nav-track-body">
+<a class="nav-overview" href="../../01-cpp/README.html" data-page-id="courses/01-cpp/README.html">Track overview</a>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">01</span><span>Compilation, memory, and pointers</span></div>
+<a class="nav-lesson" href="../../01-cpp/01-compilation-memory-and-pointers/01-compilation-and-linking.html" data-page-id="courses/01-cpp/01-compilation-memory-and-pointers/01-compilation-and-linking.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Compilation and Linking</span></a>
+<a class="nav-lesson" href="../../01-cpp/01-compilation-memory-and-pointers/02-memory-pointers-and-references.html" data-page-id="courses/01-cpp/01-compilation-memory-and-pointers/02-memory-pointers-and-references.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Memory, Pointers, and References</span></a>
+<a class="nav-lesson" href="../../01-cpp/01-compilation-memory-and-pointers/03-stack-and-heap.html" data-page-id="courses/01-cpp/01-compilation-memory-and-pointers/03-stack-and-heap.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">03</span><span class="nav-lesson-title">The Stack and the Heap</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">02</span><span>Classes, polymorphism, and templates</span></div>
+<a class="nav-lesson" href="../../01-cpp/02-classes-polymorphism-and-templates/01-classes-constructors-and-destructors.html" data-page-id="courses/01-cpp/02-classes-polymorphism-and-templates/01-classes-constructors-and-destructors.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Classes, Constructors, and Destructors</span></a>
+<a class="nav-lesson" href="../../01-cpp/02-classes-polymorphism-and-templates/02-inheritance-virtual-functions-and-vtables.html" data-page-id="courses/01-cpp/02-classes-polymorphism-and-templates/02-inheritance-virtual-functions-and-vtables.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Inheritance, Virtual Functions, and Vtables</span></a>
+<a class="nav-lesson" href="../../01-cpp/02-classes-polymorphism-and-templates/03-templates-and-lambdas.html" data-page-id="courses/01-cpp/02-classes-polymorphism-and-templates/03-templates-and-lambdas.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">03</span><span class="nav-lesson-title">Templates and Lambdas</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">03</span><span>Types and ownership</span></div>
+<a class="nav-lesson" href="../../01-cpp/03-types-and-ownership/01-undefined-behavior-and-conversions.html" data-page-id="courses/01-cpp/03-types-and-ownership/01-undefined-behavior-and-conversions.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Undefined Behavior and Implicit Conversions</span></a>
+<a class="nav-lesson" href="../../01-cpp/03-types-and-ownership/02-raii-and-special-member-functions.html" data-page-id="courses/01-cpp/03-types-and-ownership/02-raii-and-special-member-functions.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">RAII and the Special Member Functions</span></a>
+<a class="nav-lesson" href="../../01-cpp/03-types-and-ownership/03-smart-pointers-and-views.html" data-page-id="courses/01-cpp/03-types-and-ownership/03-smart-pointers-and-views.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">03</span><span class="nav-lesson-title">Smart Pointers and Non-Owning Views</span></a>
+<a class="nav-lesson" href="../../01-cpp/03-types-and-ownership/04-manual-object-lifetime-and-placement-new.html" data-page-id="courses/01-cpp/03-types-and-ownership/04-manual-object-lifetime-and-placement-new.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">04</span><span class="nav-lesson-title">Manual Object Lifetime and Placement new</span></a>
+<a class="nav-lesson" href="../../01-cpp/03-types-and-ownership/05-casts-constexpr-and-variants.html" data-page-id="courses/01-cpp/03-types-and-ownership/05-casts-constexpr-and-variants.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">05</span><span class="nav-lesson-title">C++ Casts, Compile-Time Evaluation, and std::variant</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">04</span><span>Moves, the STL, and diagnostics</span></div>
+<a class="nav-lesson" href="../../01-cpp/04-moves-stl-and-diagnostics/01-move-semantics-and-forwarding.html" data-page-id="courses/01-cpp/04-moves-stl-and-diagnostics/01-move-semantics-and-forwarding.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Move Semantics and Perfect Forwarding</span></a>
+<a class="nav-lesson" href="../../01-cpp/04-moves-stl-and-diagnostics/02-stl-containers-and-iterators.html" data-page-id="courses/01-cpp/04-moves-stl-and-diagnostics/02-stl-containers-and-iterators.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">STL Containers and Iterators</span></a>
+<a class="nav-lesson" href="../../01-cpp/04-moves-stl-and-diagnostics/03-error-handling-sanitizers-and-debuggers.html" data-page-id="courses/01-cpp/04-moves-stl-and-diagnostics/03-error-handling-sanitizers-and-debuggers.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">03</span><span class="nav-lesson-title">Error Handling, Sanitizers, and Debuggers</span></a>
+</div>
+</div></details>
+<details class="nav-track" data-track="02">
+<summary class="nav-track-head"><span class="nav-key">02</span><span class="nav-track-name">Data Structures and Analysis</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+<div class="nav-track-body">
+<a class="nav-overview" href="../../02-data-structures-and-analysis/README.html" data-page-id="courses/02-data-structures-and-analysis/README.html">Track overview</a>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">01</span><span>Proofs, amortized analysis, and queuing math</span></div>
+<a class="nav-lesson" href="../../02-data-structures-and-analysis/01-proofs-amortized-and-queuing-math/01-powers-logs-and-asymptotics.html" data-page-id="courses/02-data-structures-and-analysis/01-proofs-amortized-and-queuing-math/01-powers-logs-and-asymptotics.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Powers of Two, Logarithms, and Asymptotics</span></a>
+<a class="nav-lesson" href="../../02-data-structures-and-analysis/01-proofs-amortized-and-queuing-math/02-proofs-invariants-and-recurrences.html" data-page-id="courses/02-data-structures-and-analysis/01-proofs-amortized-and-queuing-math/02-proofs-invariants-and-recurrences.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Proofs, Loop Invariants, and Recurrences</span></a>
+<a class="nav-lesson" href="../../02-data-structures-and-analysis/01-proofs-amortized-and-queuing-math/03-amortized-cost-birthday-and-queuing.html" data-page-id="courses/02-data-structures-and-analysis/01-proofs-amortized-and-queuing-math/03-amortized-cost-birthday-and-queuing.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">03</span><span class="nav-lesson-title">Amortized Analysis, Birthday Collisions, and Queuing Math</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">02</span><span>Linear structures and hash tables</span></div>
+<a class="nav-lesson" href="../../02-data-structures-and-analysis/02-linear-structures-and-hash-tables/01-arrays-lists-queues-ring-buffers-and-lru.html" data-page-id="courses/02-data-structures-and-analysis/02-linear-structures-and-hash-tables/01-arrays-lists-queues-ring-buffers-and-lru.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Arrays, Lists, Queues, Ring Buffers, and LRU Caches</span></a>
+<a class="nav-lesson" href="../../02-data-structures-and-analysis/02-linear-structures-and-hash-tables/02-hashing-chaining-and-open-addressing.html" data-page-id="courses/02-data-structures-and-analysis/02-linear-structures-and-hash-tables/02-hashing-chaining-and-open-addressing.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Hashing, Chaining, and Open Addressing</span></a>
+<a class="nav-lesson" href="../../02-data-structures-and-analysis/02-linear-structures-and-hash-tables/03-robin-hood-and-swisstable.html" data-page-id="courses/02-data-structures-and-analysis/02-linear-structures-and-hash-tables/03-robin-hood-and-swisstable.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">03</span><span class="nav-lesson-title">Robin Hood Hashing and SwissTable</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">03</span><span>Trees, heaps, graphs, and probabilistic structures</span></div>
+<a class="nav-lesson" href="../../02-data-structures-and-analysis/03-trees-heaps-graphs-and-probabilistic-structures/01-trees-bsts-balanced-trees-and-heaps.html" data-page-id="courses/02-data-structures-and-analysis/03-trees-heaps-graphs-and-probabilistic-structures/01-trees-bsts-balanced-trees-and-heaps.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Trees, BSTs, Balanced Trees, and Heaps</span></a>
+<a class="nav-lesson" href="../../02-data-structures-and-analysis/03-trees-heaps-graphs-and-probabilistic-structures/02-graphs-tries-and-union-find.html" data-page-id="courses/02-data-structures-and-analysis/03-trees-heaps-graphs-and-probabilistic-structures/02-graphs-tries-and-union-find.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Graphs, Tries, and Union-Find</span></a>
+<a class="nav-lesson" href="../../02-data-structures-and-analysis/03-trees-heaps-graphs-and-probabilistic-structures/03-probabilistic-structures-and-consistent-hashing.html" data-page-id="courses/02-data-structures-and-analysis/03-trees-heaps-graphs-and-probabilistic-structures/03-probabilistic-structures-and-consistent-hashing.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">03</span><span class="nav-lesson-title">Probabilistic Structures and Consistent Hashing</span></a>
+</div>
+</div></details>
+<details class="nav-track" data-track="03">
+<summary class="nav-track-head"><span class="nav-key">03</span><span class="nav-track-name">Architecture and Runtimes</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+<div class="nav-track-body">
+<a class="nav-overview" href="../../03-architecture-and-runtimes/README.html" data-page-id="courses/03-architecture-and-runtimes/README.html">Track overview</a>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">01</span><span>Data representation and memory layout</span></div>
+<a class="nav-lesson" href="../../03-architecture-and-runtimes/01-data-representation-and-memory-layout/01-binary-hex-endianness-and-utf8.html" data-page-id="courses/03-architecture-and-runtimes/01-data-representation-and-memory-layout/01-binary-hex-endianness-and-utf8.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Binary, Hex, Endianness, and UTF-8</span></a>
+<a class="nav-lesson" href="../../03-architecture-and-runtimes/01-data-representation-and-memory-layout/02-twos-complement-and-ieee754.html" data-page-id="courses/03-architecture-and-runtimes/01-data-representation-and-memory-layout/02-twos-complement-and-ieee754.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Two&#x27;s Complement, IEEE 754, and ML Floats</span></a>
+<a class="nav-lesson" href="../../03-architecture-and-runtimes/01-data-representation-and-memory-layout/03-alignment-and-struct-padding.html" data-page-id="courses/03-architecture-and-runtimes/01-data-representation-and-memory-layout/03-alignment-and-struct-padding.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">03</span><span class="nav-lesson-title">Alignment and Struct Padding</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">02</span><span>CPU execution, caches, NUMA, and GPU memory</span></div>
+<a class="nav-lesson" href="../../03-architecture-and-runtimes/02-cpu-execution-caches-numa-and-gpu-memory/01-cpu-pipelines-branch-prediction-and-simd.html" data-page-id="courses/03-architecture-and-runtimes/02-cpu-execution-caches-numa-and-gpu-memory/01-cpu-pipelines-branch-prediction-and-simd.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">CPU Pipelines, Branch Prediction, and SIMD</span></a>
+<a class="nav-lesson" href="../../03-architecture-and-runtimes/02-cpu-execution-caches-numa-and-gpu-memory/02-caches-locality-false-sharing-and-numa.html" data-page-id="courses/03-architecture-and-runtimes/02-cpu-execution-caches-numa-and-gpu-memory/02-caches-locality-false-sharing-and-numa.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Caches, Locality, False Sharing, and NUMA</span></a>
+<a class="nav-lesson" href="../../03-architecture-and-runtimes/02-cpu-execution-caches-numa-and-gpu-memory/03-gpu-memory-and-the-roofline-model.html" data-page-id="courses/03-architecture-and-runtimes/02-cpu-execution-caches-numa-and-gpu-memory/03-gpu-memory-and-the-roofline-model.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">03</span><span class="nav-lesson-title">GPU Memory and the Roofline Model</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">03</span><span>Allocators and memory management</span></div>
+<a class="nav-lesson" href="../../03-architecture-and-runtimes/03-allocators-and-memory-management/01-allocators-arenas-and-slabs.html" data-page-id="courses/03-architecture-and-runtimes/03-allocators-and-memory-management/01-allocators-arenas-and-slabs.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Allocators, Arenas, and Slabs</span></a>
+<a class="nav-lesson" href="../../03-architecture-and-runtimes/03-allocators-and-memory-management/02-garbage-collection.html" data-page-id="courses/03-architecture-and-runtimes/03-allocators-and-memory-management/02-garbage-collection.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Garbage Collection</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">04</span><span>Latency measurement and profiling</span></div>
+<a class="nav-lesson" href="../../03-architecture-and-runtimes/04-latency-measurement-and-profiling/01-percentiles-coordinated-omission-and-benchmarking.html" data-page-id="courses/03-architecture-and-runtimes/04-latency-measurement-and-profiling/01-percentiles-coordinated-omission-and-benchmarking.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Percentiles, Coordinated Omission, and Benchmarking</span></a>
+<a class="nav-lesson" href="../../03-architecture-and-runtimes/04-latency-measurement-and-profiling/02-profiling-and-the-use-method.html" data-page-id="courses/03-architecture-and-runtimes/04-latency-measurement-and-profiling/02-profiling-and-the-use-method.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Profiling, Flame Graphs, and the USE Method</span></a>
+</div>
+</div></details>
+<details class="nav-track" data-track="04">
+<summary class="nav-track-head"><span class="nav-key">04</span><span class="nav-track-name">OS and Concurrency</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+<div class="nav-track-body">
+<a class="nav-overview" href="../../04-os-and-concurrency/README.html" data-page-id="courses/04-os-and-concurrency/README.html">Track overview</a>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">01</span><span>Processes, threads, scheduling, and IPC</span></div>
+<a class="nav-lesson" href="../../04-os-and-concurrency/01-processes-threads-scheduling-and-ipc/01-kernel-syscalls-processes-and-threads.html" data-page-id="courses/04-os-and-concurrency/01-processes-threads-scheduling-and-ipc/01-kernel-syscalls-processes-and-threads.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">The Kernel, System Calls, Processes, and Threads</span></a>
+<a class="nav-lesson" href="../../04-os-and-concurrency/01-processes-threads-scheduling-and-ipc/02-fork-exec-signals-scheduling-and-ipc.html" data-page-id="courses/04-os-and-concurrency/01-processes-threads-scheduling-and-ipc/02-fork-exec-signals-scheduling-and-ipc.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">fork, exec, Signals, Scheduling, and IPC</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">02</span><span>Virtual memory and paging</span></div>
+<a class="nav-lesson" href="../../04-os-and-concurrency/02-virtual-memory-and-paging/01-address-translation-and-page-tables.html" data-page-id="courses/04-os-and-concurrency/02-virtual-memory-and-paging/01-address-translation-and-page-tables.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Address Translation and Page Tables</span></a>
+<a class="nav-lesson" href="../../04-os-and-concurrency/02-virtual-memory-and-paging/02-page-faults-cow-mmap-and-oom.html" data-page-id="courses/04-os-and-concurrency/02-virtual-memory-and-paging/02-page-faults-cow-mmap-and-oom.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Page Faults, Copy-on-Write, mmap, and the OOM Killer</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">03</span><span>Filesystems, the page cache, and durability</span></div>
+<a class="nav-lesson" href="../../04-os-and-concurrency/03-filesystems-page-cache-and-durability/01-files-inodes-fds-and-page-cache.html" data-page-id="courses/04-os-and-concurrency/03-filesystems-page-cache-and-durability/01-files-inodes-fds-and-page-cache.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Files, Inodes, File Descriptors, and the Page Cache</span></a>
+<a class="nav-lesson" href="../../04-os-and-concurrency/03-filesystems-page-cache-and-durability/02-fsync-journaling-and-torn-writes.html" data-page-id="courses/04-os-and-concurrency/03-filesystems-page-cache-and-durability/02-fsync-journaling-and-torn-writes.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">fsync, Journaling, and Torn Writes</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">04</span><span>Concurrency, synchronization, and deadlock</span></div>
+<a class="nav-lesson" href="../../04-os-and-concurrency/04-concurrency-synchronization-and-deadlock/01-races-mutexes-and-condition-variables.html" data-page-id="courses/04-os-and-concurrency/04-concurrency-synchronization-and-deadlock/01-races-mutexes-and-condition-variables.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Races, Mutexes, and Condition Variables</span></a>
+<a class="nav-lesson" href="../../04-os-and-concurrency/04-concurrency-synchronization-and-deadlock/02-futexes-rwlocks-deadlock-and-starvation.html" data-page-id="courses/04-os-and-concurrency/04-concurrency-synchronization-and-deadlock/02-futexes-rwlocks-deadlock-and-starvation.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Futexes, Reader-Writer Locks, Deadlock, and Starvation</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">05</span><span>Atomics, memory models, and lock-free code</span></div>
+<a class="nav-lesson" href="../../04-os-and-concurrency/05-atomics-memory-models-and-lock-free/01-atomics-reordering-and-memory-orders.html" data-page-id="courses/04-os-and-concurrency/05-atomics-memory-models-and-lock-free/01-atomics-reordering-and-memory-orders.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Atomics, Reordering, and Memory Orders</span></a>
+<a class="nav-lesson" href="../../04-os-and-concurrency/05-atomics-memory-models-and-lock-free/02-cas-aba-and-lock-free-reclamation.html" data-page-id="courses/04-os-and-concurrency/05-atomics-memory-models-and-lock-free/02-cas-aba-and-lock-free-reclamation.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Compare-and-Swap, ABA, and Lock-Free Memory Reclamation</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">06</span><span>I/O concurrency and Linux isolation</span></div>
+<a class="nav-lesson" href="../../04-os-and-concurrency/06-io-concurrency-and-linux-isolation/01-event-loops-epoll-and-io-uring.html" data-page-id="courses/04-os-and-concurrency/06-io-concurrency-and-linux-isolation/01-event-loops-epoll-and-io-uring.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Event Loops, epoll, and io_uring</span></a>
+<a class="nav-lesson" href="../../04-os-and-concurrency/06-io-concurrency-and-linux-isolation/02-thread-pools-backpressure-and-isolation.html" data-page-id="courses/04-os-and-concurrency/06-io-concurrency-and-linux-isolation/02-thread-pools-backpressure-and-isolation.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Thread Pools, Backpressure, Coroutines, and Linux Isolation</span></a>
+</div>
+</div></details>
+<details class="nav-track" data-track="05">
+<summary class="nav-track-head"><span class="nav-key">05</span><span class="nav-track-name">Networking and Protocols</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+<div class="nav-track-body">
+<a class="nav-overview" href="../../05-networking-and-protocols/README.html" data-page-id="courses/05-networking-and-protocols/README.html">Track overview</a>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">01</span><span>Network layers, IP routing, and NAT</span></div>
+<a class="nav-lesson" href="../../05-networking-and-protocols/01-network-layers-ip-routing-and-nat/01-packets-layers-arp-and-cidr.html" data-page-id="courses/05-networking-and-protocols/01-network-layers-ip-routing-and-nat/01-packets-layers-arp-and-cidr.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Packets, Layers, ARP, and CIDR</span></a>
+<a class="nav-lesson" href="../../05-networking-and-protocols/01-network-layers-ip-routing-and-nat/02-nat-port-exhaustion-and-mtu.html" data-page-id="courses/05-networking-and-protocols/01-network-layers-ip-routing-and-nat/02-nat-port-exhaustion-and-mtu.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">NAT, Port Exhaustion, and MTU</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">02</span><span>UDP, TCP mechanics, and congestion</span></div>
+<a class="nav-lesson" href="../../05-networking-and-protocols/02-udp-tcp-mechanics-and-congestion/01-udp-tcp-handshake-and-state-machine.html" data-page-id="courses/05-networking-and-protocols/02-udp-tcp-mechanics-and-congestion/01-udp-tcp-handshake-and-state-machine.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">UDP, TCP, the Handshake, and the State Machine</span></a>
+<a class="nav-lesson" href="../../05-networking-and-protocols/02-udp-tcp-mechanics-and-congestion/02-reliability-flow-and-congestion-control.html" data-page-id="courses/05-networking-and-protocols/02-udp-tcp-mechanics-and-congestion/02-reliability-flow-and-congestion-control.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Reliability, Flow Control, and Congestion Control</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">03</span><span>Sockets, partial I/O, and failures</span></div>
+<a class="nav-lesson" href="../../05-networking-and-protocols/03-sockets-partial-io-and-failures/01-socket-lifecycle-partial-io-and-framing.html" data-page-id="courses/05-networking-and-protocols/03-sockets-partial-io-and-failures/01-socket-lifecycle-partial-io-and-framing.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">The Socket Lifecycle, Partial I/O, and Framing</span></a>
+<a class="nav-lesson" href="../../05-networking-and-protocols/03-sockets-partial-io-and-failures/02-failures-timeouts-and-cli-diagnostics.html" data-page-id="courses/05-networking-and-protocols/03-sockets-partial-io-and-failures/02-failures-timeouts-and-cli-diagnostics.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Connection Failures, Timeouts, and CLI Diagnostics</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">04</span><span>DNS, BGP, anycast, and CDNs</span></div>
+<a class="nav-lesson" href="../../05-networking-and-protocols/04-dns-bgp-anycast-and-cdns/01-dns-resolution-and-failure-modes.html" data-page-id="courses/05-networking-and-protocols/04-dns-bgp-anycast-and-cdns/01-dns-resolution-and-failure-modes.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">DNS Resolution and Its Failure Modes</span></a>
+<a class="nav-lesson" href="../../05-networking-and-protocols/04-dns-bgp-anycast-and-cdns/02-bgp-anycast-and-cdns.html" data-page-id="courses/05-networking-and-protocols/04-dns-bgp-anycast-and-cdns/02-bgp-anycast-and-cdns.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">BGP, Anycast, and CDNs</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">05</span><span>HTTP, QUIC, RPC, streaming, and load balancing</span></div>
+<a class="nav-lesson" href="../../05-networking-and-protocols/05-http-quic-rpc-streaming-and-load-balancing/01-http-evolution-grpc-and-streaming.html" data-page-id="courses/05-networking-and-protocols/05-http-quic-rpc-streaming-and-load-balancing/01-http-evolution-grpc-and-streaming.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">HTTP, Its Versions, gRPC, and Streaming</span></a>
+<a class="nav-lesson" href="../../05-networking-and-protocols/05-http-quic-rpc-streaming-and-load-balancing/02-load-balancing-draining-and-rdma.html" data-page-id="courses/05-networking-and-protocols/05-http-quic-rpc-streaming-and-load-balancing/02-load-balancing-draining-and-rdma.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Load Balancing, Graceful Draining, and RDMA</span></a>
+</div>
+</div></details>
+<details class="nav-track" data-track="06">
+<summary class="nav-track-head"><span class="nav-key">06</span><span class="nav-track-name">Databases and Storage</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+<div class="nav-track-body">
+<a class="nav-overview" href="../../06-databases-and-storage/README.html" data-page-id="courses/06-databases-and-storage/README.html">Track overview</a>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">01</span><span>Relational basics, B-trees, and buffer pools</span></div>
+<a class="nav-lesson" href="../../06-databases-and-storage/01-relational-basics-btrees-and-buffer-pools/01-tables-indexes-and-joins.html" data-page-id="courses/06-databases-and-storage/01-relational-basics-btrees-and-buffer-pools/01-tables-indexes-and-joins.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Tables, Indexes, and Joins</span></a>
+<a class="nav-lesson" href="../../06-databases-and-storage/01-relational-basics-btrees-and-buffer-pools/02-slotted-pages-buffer-pools-and-btrees.html" data-page-id="courses/06-databases-and-storage/01-relational-basics-btrees-and-buffer-pools/02-slotted-pages-buffer-pools-and-btrees.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Slotted Pages, Buffer Pools, and B+ Trees</span></a>
+<a class="nav-lesson" href="../../06-databases-and-storage/01-relational-basics-btrees-and-buffer-pools/03-sql-patterns-and-explain-analyze.html" data-page-id="courses/06-databases-and-storage/01-relational-basics-btrees-and-buffer-pools/03-sql-patterns-and-explain-analyze.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">03</span><span class="nav-lesson-title">SQL Patterns and EXPLAIN ANALYZE</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">02</span><span>Transactions, isolation, locking, and MVCC</span></div>
+<a class="nav-lesson" href="../../06-databases-and-storage/02-transactions-isolation-locking-and-mvcc/01-acid-anomalies-and-isolation-levels.html" data-page-id="courses/06-databases-and-storage/02-transactions-isolation-locking-and-mvcc/01-acid-anomalies-and-isolation-levels.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">ACID, Anomalies, and Isolation Levels</span></a>
+<a class="nav-lesson" href="../../06-databases-and-storage/02-transactions-isolation-locking-and-mvcc/02-locking-occ-and-mvcc.html" data-page-id="courses/06-databases-and-storage/02-transactions-isolation-locking-and-mvcc/02-locking-occ-and-mvcc.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Locking, Optimistic Concurrency, and MVCC</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">03</span><span>LSM trees, the WAL, and crash recovery</span></div>
+<a class="nav-lesson" href="../../06-databases-and-storage/03-lsm-trees-wal-and-crash-recovery/01-lsm-trees-compaction-and-amplification.html" data-page-id="courses/06-databases-and-storage/03-lsm-trees-wal-and-crash-recovery/01-lsm-trees-compaction-and-amplification.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">LSM Trees, Compaction, and Amplification</span></a>
+<a class="nav-lesson" href="../../06-databases-and-storage/03-lsm-trees-wal-and-crash-recovery/02-wal-and-crash-recovery.html" data-page-id="courses/06-databases-and-storage/03-lsm-trees-wal-and-crash-recovery/02-wal-and-crash-recovery.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">The Write-Ahead Log and Crash Recovery</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">04</span><span>Object storage, columnar formats, and caching</span></div>
+<a class="nav-lesson" href="../../06-databases-and-storage/04-object-storage-columnar-formats-and-caching/01-storage-types-and-columnar-formats.html" data-page-id="courses/06-databases-and-storage/04-object-storage-columnar-formats-and-caching/01-storage-types-and-columnar-formats.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Storage Types, Columnar Formats, and Specialized Indexes</span></a>
+<a class="nav-lesson" href="../../06-databases-and-storage/04-object-storage-columnar-formats-and-caching/02-caching-patterns-and-stampedes.html" data-page-id="courses/06-databases-and-storage/04-object-storage-columnar-formats-and-caching/02-caching-patterns-and-stampedes.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Caching Patterns, Eviction, and Stampedes</span></a>
+</div>
+</div></details>
+<details class="nav-track" data-track="07">
+<summary class="nav-track-head"><span class="nav-key">07</span><span class="nav-track-name">Distributed Systems</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+<div class="nav-track-body">
+<a class="nav-overview" href="../../07-distributed-systems/README.html" data-page-id="courses/07-distributed-systems/README.html">Track overview</a>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">01</span><span>Distributed basics, clocks, and RPCs</span></div>
+<a class="nav-lesson" href="../../07-distributed-systems/01-distributed-basics-clocks-and-rpcs/01-partial-failure-models-and-clocks.html" data-page-id="courses/07-distributed-systems/01-distributed-basics-clocks-and-rpcs/01-partial-failure-models-and-clocks.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Partial Failure, Failure Models, and Clocks</span></a>
+<a class="nav-lesson" href="../../07-distributed-systems/01-distributed-basics-clocks-and-rpcs/02-retries-idempotency-and-fencing.html" data-page-id="courses/07-distributed-systems/01-distributed-basics-clocks-and-rpcs/02-retries-idempotency-and-fencing.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Retries, Idempotency, and Fencing</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">02</span><span>Replication, quorums, and consistency</span></div>
+<a class="nav-lesson" href="../../07-distributed-systems/02-replication-quorums-and-consistency/01-leader-replication-and-failover.html" data-page-id="courses/07-distributed-systems/02-replication-quorums-and-consistency/01-leader-replication-and-failover.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Leader Replication and Failover</span></a>
+<a class="nav-lesson" href="../../07-distributed-systems/02-replication-quorums-and-consistency/02-leaderless-quorums-and-consistency-models.html" data-page-id="courses/07-distributed-systems/02-replication-quorums-and-consistency/02-leaderless-quorums-and-consistency-models.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Leaderless Quorums and Consistency Models</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">03</span><span>Consensus and coordination</span></div>
+<a class="nav-lesson" href="../../07-distributed-systems/03-consensus-and-coordination/01-raft-leader-election-and-replication.html" data-page-id="courses/07-distributed-systems/03-consensus-and-coordination/01-raft-leader-election-and-replication.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Raft: Leader Election and Log Replication</span></a>
+<a class="nav-lesson" href="../../07-distributed-systems/03-consensus-and-coordination/02-raft-safety-compaction-and-coordination.html" data-page-id="courses/07-distributed-systems/03-consensus-and-coordination/02-raft-safety-compaction-and-coordination.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Raft Safety, Log Compaction, Linearizable Reads, and Coordination</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">04</span><span>Partitioning and distributed transactions</span></div>
+<a class="nav-lesson" href="../../07-distributed-systems/04-partitioning-and-distributed-transactions/01-sharding-rebalancing-and-hot-keys.html" data-page-id="courses/07-distributed-systems/04-partitioning-and-distributed-transactions/01-sharding-rebalancing-and-hot-keys.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Sharding, Rebalancing, and Hot Keys</span></a>
+<a class="nav-lesson" href="../../07-distributed-systems/04-partitioning-and-distributed-transactions/02-distributed-transactions-sagas-and-outbox.html" data-page-id="courses/07-distributed-systems/04-partitioning-and-distributed-transactions/02-distributed-transactions-sagas-and-outbox.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Distributed Transactions, Sagas, and the Outbox</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">05</span><span>Replicated logs and streams</span></div>
+<a class="nav-lesson" href="../../07-distributed-systems/05-replicated-logs-and-streams/01-kafka-and-replicated-logs.html" data-page-id="courses/07-distributed-systems/05-replicated-logs-and-streams/01-kafka-and-replicated-logs.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Kafka and Replicated Logs</span></a>
+<a class="nav-lesson" href="../../07-distributed-systems/05-replicated-logs-and-streams/02-stream-processing-and-delivery-semantics.html" data-page-id="courses/07-distributed-systems/05-replicated-logs-and-streams/02-stream-processing-and-delivery-semantics.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Stream Processing and Delivery Semantics</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">06</span><span>Canonical system teardowns</span></div>
+<a class="nav-lesson" href="../../07-distributed-systems/06-canonical-system-teardowns/01-classic-infra-teardowns.html" data-page-id="courses/07-distributed-systems/06-canonical-system-teardowns/01-classic-infra-teardowns.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Classic Infrastructure Teardowns</span></a>
+</div>
+</div></details>
+<details class="nav-track" data-track="08">
+<summary class="nav-track-head"><span class="nav-key">08</span><span class="nav-track-name">Software Engineering and Resilience</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+<div class="nav-track-body">
+<a class="nav-overview" href="../../08-software-engineering-and-resilience/README.html" data-page-id="courses/08-software-engineering-and-resilience/README.html">Track overview</a>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">01</span><span>Software design and modularity</span></div>
+<a class="nav-lesson" href="../../08-software-engineering-and-resilience/01-software-design-and-modularity/01-deep-modules-and-abstraction.html" data-page-id="courses/08-software-engineering-and-resilience/01-software-design-and-modularity/01-deep-modules-and-abstraction.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Deep Modules and Abstraction</span></a>
+<a class="nav-lesson" href="../../08-software-engineering-and-resilience/01-software-design-and-modularity/02-state-machines-and-error-design.html" data-page-id="courses/08-software-engineering-and-resilience/01-software-design-and-modularity/02-state-machines-and-error-design.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">State Machines, Error Design, and Domain Invariants</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">02</span><span>API contracts and evolution</span></div>
+<a class="nav-lesson" href="../../08-software-engineering-and-resilience/02-api-contracts-and-evolution/01-api-contracts-and-pagination.html" data-page-id="courses/08-software-engineering-and-resilience/02-api-contracts-and-evolution/01-api-contracts-and-pagination.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">API Contracts, Idempotent Mutations, and Pagination</span></a>
+<a class="nav-lesson" href="../../08-software-engineering-and-resilience/02-api-contracts-and-evolution/02-compatibility-and-migrations.html" data-page-id="courses/08-software-engineering-and-resilience/02-api-contracts-and-evolution/02-compatibility-and-migrations.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Compatibility and Zero-Downtime Migrations</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">03</span><span>Testing, verification, and debugging</span></div>
+<a class="nav-lesson" href="../../08-software-engineering-and-resilience/03-testing-verification-and-debugging/01-testing-fakes-and-simulation.html" data-page-id="courses/08-software-engineering-and-resilience/03-testing-verification-and-debugging/01-testing-fakes-and-simulation.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Testing, Fakes, and Deterministic Simulation</span></a>
+<a class="nav-lesson" href="../../08-software-engineering-and-resilience/03-testing-verification-and-debugging/02-debugging-code-review-and-rfcs.html" data-page-id="courses/08-software-engineering-and-resilience/03-testing-verification-and-debugging/02-debugging-code-review-and-rfcs.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Debugging, Code Review, and Design Docs</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">04</span><span>Overload physics and resilience</span></div>
+<a class="nav-lesson" href="../../08-software-engineering-and-resilience/04-overload-physics-and-resilience/01-tail-amplification-and-cascading-failures.html" data-page-id="courses/08-software-engineering-and-resilience/04-overload-physics-and-resilience/01-tail-amplification-and-cascading-failures.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Tail Amplification, Capacity Math, and Cascading Failures</span></a>
+<a class="nav-lesson" href="../../08-software-engineering-and-resilience/04-overload-physics-and-resilience/02-backpressure-shedding-and-rate-limiting.html" data-page-id="courses/08-software-engineering-and-resilience/04-overload-physics-and-resilience/02-backpressure-shedding-and-rate-limiting.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Backpressure, Load Shedding, Rate Limiting, and Circuit Breakers</span></a>
+</div>
+</div></details>
+<details class="nav-track" data-track="09">
+<summary class="nav-track-head"><span class="nav-key">09</span><span class="nav-track-name">Cloud, Observability, and Security</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+<div class="nav-track-body">
+<a class="nav-overview" href="../../09-cloud-observability-and-security/README.html" data-page-id="courses/09-cloud-observability-and-security/README.html">Track overview</a>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">01</span><span>Linux ops, containers, and Kubernetes</span></div>
+<a class="nav-lesson" href="../../09-cloud-observability-and-security/01-linux-ops-containers-and-kubernetes/01-linux-troubleshooting-and-containers.html" data-page-id="courses/09-cloud-observability-and-security/01-linux-ops-containers-and-kubernetes/01-linux-troubleshooting-and-containers.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Linux Troubleshooting and Containers</span></a>
+<a class="nav-lesson" href="../../09-cloud-observability-and-security/01-linux-ops-containers-and-kubernetes/02-kubernetes-probes-and-gpu-scheduling.html" data-page-id="courses/09-cloud-observability-and-security/01-linux-ops-containers-and-kubernetes/02-kubernetes-probes-and-gpu-scheduling.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Kubernetes, Probes, and GPU Scheduling</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">02</span><span>Observability, SLOs, and delivery</span></div>
+<a class="nav-lesson" href="../../09-cloud-observability-and-security/02-observability-slos-and-delivery/01-metrics-logs-traces-and-slos.html" data-page-id="courses/09-cloud-observability-and-security/02-observability-slos-and-delivery/01-metrics-logs-traces-and-slos.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Metrics, Logs, Traces, and SLOs</span></a>
+<a class="nav-lesson" href="../../09-cloud-observability-and-security/02-observability-slos-and-delivery/02-cicd-rollouts-and-postmortems.html" data-page-id="courses/09-cloud-observability-and-security/02-observability-slos-and-delivery/02-cicd-rollouts-and-postmortems.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">CI/CD, Progressive Rollouts, and Postmortems</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">03</span><span>TLS, auth, and backend security</span></div>
+<a class="nav-lesson" href="../../09-cloud-observability-and-security/03-tls-auth-and-backend-security/01-crypto-primitives-tls13-and-mtls.html" data-page-id="courses/09-cloud-observability-and-security/03-tls-auth-and-backend-security/01-crypto-primitives-tls13-and-mtls.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Cryptography Primitives, TLS 1.3, and mTLS</span></a>
+<a class="nav-lesson" href="../../09-cloud-observability-and-security/03-tls-auth-and-backend-security/02-authn-authz-and-owasp-basics.html" data-page-id="courses/09-cloud-observability-and-security/03-tls-auth-and-backend-security/02-authn-authz-and-owasp-basics.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">AuthN, AuthZ, and OWASP Backend Essentials</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">04</span><span>Cloud networking, IAM, and IaC</span></div>
+<a class="nav-lesson" href="../../09-cloud-observability-and-security/04-cloud-networking-iam-and-iac/01-vpc-subnets-routing-and-security.html" data-page-id="courses/09-cloud-observability-and-security/04-cloud-networking-iam-and-iac/01-vpc-subnets-routing-and-security.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">VPC Networking, Subnets, Routing, and Security</span></a>
+<a class="nav-lesson" href="../../09-cloud-observability-and-security/04-cloud-networking-iam-and-iac/02-iam-and-terraform.html" data-page-id="courses/09-cloud-observability-and-security/04-cloud-networking-iam-and-iac/02-iam-and-terraform.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">IAM and Infrastructure as Code (Terraform)</span></a>
+</div>
+</div></details>
+<details class="nav-track" open data-track="10">
+<summary class="nav-track-head is-current-track"><span class="nav-key">10</span><span class="nav-track-name">AI Systems and Inference</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+<div class="nav-track-body">
+<a class="nav-overview" href="../README.html" data-page-id="courses/10-ai-systems-and-inference/README.html">Track overview</a>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">00</span><span>Python for AI systems</span></div>
+<a class="nav-lesson is-active" href="01-python-object-model-for-cpp-programmers.html" data-page-id="courses/10-ai-systems-and-inference/00-python-for-ai-systems/01-python-object-model-for-cpp-programmers.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Python&#x27;s Object Model for C++ Programmers</span></a>
+<a class="nav-lesson" href="02-gil-asyncio-and-the-cpp-boundary.html" data-page-id="courses/10-ai-systems-and-inference/00-python-for-ai-systems/02-gil-asyncio-and-the-cpp-boundary.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">The GIL, asyncio, and the C++ Boundary</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">01</span><span>GPU execution and CUDA fundamentals</span></div>
+<a class="nav-lesson" href="../01-gpu-execution-and-cuda-fundamentals/01-cuda-execution-model-warps-and-occupancy.html" data-page-id="courses/10-ai-systems-and-inference/01-gpu-execution-and-cuda-fundamentals/01-cuda-execution-model-warps-and-occupancy.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">CUDA Execution Model, Warps, and Occupancy</span></a>
+<a class="nav-lesson" href="../01-gpu-execution-and-cuda-fundamentals/02-gpu-memory-coalescing-tiling-and-bank-conflicts.html" data-page-id="courses/10-ai-systems-and-inference/01-gpu-execution-and-cuda-fundamentals/02-gpu-memory-coalescing-tiling-and-bank-conflicts.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">GPU Memory Coalescing, Tiling, and Bank Conflicts</span></a>
+<a class="nav-lesson" href="../01-gpu-execution-and-cuda-fundamentals/03-cuda-graphs-and-gpu-profiling.html" data-page-id="courses/10-ai-systems-and-inference/01-gpu-execution-and-cuda-fundamentals/03-cuda-graphs-and-gpu-profiling.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">03</span><span class="nav-lesson-title">CUDA Graphs and GPU Profiling (nsys and ncu)</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">02</span><span>Transformer mechanics, memory, and attention</span></div>
+<a class="nav-lesson" href="../02-transformer-mechanics-memory-and-attention/01-math-for-ai-systems-tensors-softmax-and-perplexity.html" data-page-id="courses/10-ai-systems-and-inference/02-transformer-mechanics-memory-and-attention/01-math-for-ai-systems-tensors-softmax-and-perplexity.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Math for AI Systems: Tensors, Matmuls, Softmax, and Perplexity</span></a>
+<a class="nav-lesson" href="../02-transformer-mechanics-memory-and-attention/02-transformer-tensors-training-memory-and-checkpointing.html" data-page-id="courses/10-ai-systems-and-inference/02-transformer-mechanics-memory-and-attention/02-transformer-tensors-training-memory-and-checkpointing.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Transformer Tensors, Training Memory, and Checkpointing</span></a>
+<a class="nav-lesson" href="../02-transformer-mechanics-memory-and-attention/03-flashattention-and-kv-cache-internals.html" data-page-id="courses/10-ai-systems-and-inference/02-transformer-mechanics-memory-and-attention/03-flashattention-and-kv-cache-internals.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">03</span><span class="nav-lesson-title">FlashAttention and KV-Cache Internals</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">03</span><span>Distributed parallelism and collectives</span></div>
+<a class="nav-lesson" href="../03-distributed-parallelism-and-collectives/01-nccl-collectives-and-interconnect-topology.html" data-page-id="courses/10-ai-systems-and-inference/03-distributed-parallelism-and-collectives/01-nccl-collectives-and-interconnect-topology.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">NCCL Collectives and Interconnect Topology</span></a>
+<a class="nav-lesson" href="../03-distributed-parallelism-and-collectives/02-data-parallelism-ddp-zero-and-fsdp.html" data-page-id="courses/10-ai-systems-and-inference/03-distributed-parallelism-and-collectives/02-data-parallelism-ddp-zero-and-fsdp.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Data Parallelism: DDP, ZeRO, and FSDP</span></a>
+<a class="nav-lesson" href="../03-distributed-parallelism-and-collectives/03-tensor-and-sequence-parallelism.html" data-page-id="courses/10-ai-systems-and-inference/03-distributed-parallelism-and-collectives/03-tensor-and-sequence-parallelism.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">03</span><span class="nav-lesson-title">Tensor Parallelism and Sequence Parallelism</span></a>
+<a class="nav-lesson" href="../03-distributed-parallelism-and-collectives/04-pipeline-context-and-expert-parallelism.html" data-page-id="courses/10-ai-systems-and-inference/03-distributed-parallelism-and-collectives/04-pipeline-context-and-expert-parallelism.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">04</span><span class="nav-lesson-title">Pipeline, Context, and Expert Parallelism at 10,000-GPU Scale</span></a>
+<a class="nav-lesson" href="../03-distributed-parallelism-and-collectives/05-gpu-cluster-ops-xids-and-nccl-debugging.html" data-page-id="courses/10-ai-systems-and-inference/03-distributed-parallelism-and-collectives/05-gpu-cluster-ops-xids-and-nccl-debugging.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">05</span><span class="nav-lesson-title">GPU Cluster Operations, Xid Errors, and NCCL Debugging</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">04</span><span>LLM inference serving and optimization</span></div>
+<a class="nav-lesson" href="../04-llm-inference-serving-and-optimization/01-prefill-decode-roofline-and-continuous-batching.html" data-page-id="courses/10-ai-systems-and-inference/04-llm-inference-serving-and-optimization/01-prefill-decode-roofline-and-continuous-batching.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Prefill, Decode, Continuous Batching, and Chunked Prefill</span></a>
+<a class="nav-lesson" href="../04-llm-inference-serving-and-optimization/02-disaggregated-serving-and-goodput.html" data-page-id="courses/10-ai-systems-and-inference/04-llm-inference-serving-and-optimization/02-disaggregated-serving-and-goodput.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Disaggregated Serving, P:D Pool Sizing, and Goodput</span></a>
+<a class="nav-lesson" href="../04-llm-inference-serving-and-optimization/03-quantization-speculative-decoding-and-lora.html" data-page-id="courses/10-ai-systems-and-inference/04-llm-inference-serving-and-optimization/03-quantization-speculative-decoding-and-lora.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">03</span><span class="nav-lesson-title">Quantization, Speculative Decoding, and Multi-LoRA Serving</span></a>
+<a class="nav-lesson" href="../04-llm-inference-serving-and-optimization/04-distributed-serving-kv-routing-and-dynamo.html" data-page-id="courses/10-ai-systems-and-inference/04-llm-inference-serving-and-optimization/04-distributed-serving-kv-routing-and-dynamo.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">04</span><span class="nav-lesson-title">Distributed LLM Serving, KV-Aware Routing, and NVIDIA Dynamo</span></a>
+<a class="nav-lesson" href="../04-llm-inference-serving-and-optimization/05-inference-engine-internals-and-structured-decoding.html" data-page-id="courses/10-ai-systems-and-inference/04-llm-inference-serving-and-optimization/05-inference-engine-internals-and-structured-decoding.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">05</span><span class="nav-lesson-title">Inference Engine Runtime Internals and Structured Decoding</span></a>
+</div>
+</div></details>
+<div class="rail-section-label rail-section-spaced">Practice Arenas</div>
+<details class="nav-track">
+<summary class="nav-track-head"><span class="nav-key">A1</span><span class="nav-track-name">Algorithms</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+<div class="nav-track-body">
+<a class="nav-overview" href="../../algorithms/README.html" data-page-id="courses/algorithms/README.html">Arena guide</a>
+<a class="nav-lesson" href="../../algorithms/backtracking/GUIDE.html" data-page-id="courses/algorithms/backtracking/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Backtracking — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/backtracking/PRACTICE.html" data-page-id="courses/algorithms/backtracking/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Backtracking — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/binary-search/GUIDE.html" data-page-id="courses/algorithms/binary-search/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Binary Search — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/binary-search/PRACTICE.html" data-page-id="courses/algorithms/binary-search/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Binary Search — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/bits/GUIDE.html" data-page-id="courses/algorithms/bits/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Bits — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/bits/PRACTICE.html" data-page-id="courses/algorithms/bits/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Bits — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/cyclic-sort/GUIDE.html" data-page-id="courses/algorithms/cyclic-sort/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Cyclic Sort — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/cyclic-sort/PRACTICE.html" data-page-id="courses/algorithms/cyclic-sort/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Cyclic Sort — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/divide-and-conquer/GUIDE.html" data-page-id="courses/algorithms/divide-and-conquer/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Divide And Conquer — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/divide-and-conquer/PRACTICE.html" data-page-id="courses/algorithms/divide-and-conquer/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Divide And Conquer — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/dynamic-programming/README.html" data-page-id="courses/algorithms/dynamic-programming/README.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming</span></a>
+<a class="nav-lesson" href="../../algorithms/dynamic-programming/bitmask/GUIDE.html" data-page-id="courses/algorithms/dynamic-programming/bitmask/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming / Bitmask — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/dynamic-programming/bitmask/PRACTICE.html" data-page-id="courses/algorithms/dynamic-programming/bitmask/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming / Bitmask — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/dynamic-programming/grid/GUIDE.html" data-page-id="courses/algorithms/dynamic-programming/grid/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming / Grid — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/dynamic-programming/grid/PRACTICE.html" data-page-id="courses/algorithms/dynamic-programming/grid/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming / Grid — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/dynamic-programming/interval/GUIDE.html" data-page-id="courses/algorithms/dynamic-programming/interval/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming / Interval — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/dynamic-programming/interval/PRACTICE.html" data-page-id="courses/algorithms/dynamic-programming/interval/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming / Interval — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/dynamic-programming/knapsack/GUIDE.html" data-page-id="courses/algorithms/dynamic-programming/knapsack/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming / Knapsack — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/dynamic-programming/knapsack/PRACTICE.html" data-page-id="courses/algorithms/dynamic-programming/knapsack/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming / Knapsack — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/dynamic-programming/linear/GUIDE.html" data-page-id="courses/algorithms/dynamic-programming/linear/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming / Linear — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/dynamic-programming/linear/PRACTICE.html" data-page-id="courses/algorithms/dynamic-programming/linear/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming / Linear — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/dynamic-programming/state-machine/GUIDE.html" data-page-id="courses/algorithms/dynamic-programming/state-machine/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming / State Machine — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/dynamic-programming/state-machine/PRACTICE.html" data-page-id="courses/algorithms/dynamic-programming/state-machine/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming / State Machine — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/dynamic-programming/two-sequences/GUIDE.html" data-page-id="courses/algorithms/dynamic-programming/two-sequences/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming / Two Sequences — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/dynamic-programming/two-sequences/PRACTICE.html" data-page-id="courses/algorithms/dynamic-programming/two-sequences/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming / Two Sequences — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/graphs/README.html" data-page-id="courses/algorithms/graphs/README.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Graphs</span></a>
+<a class="nav-lesson" href="../../algorithms/graphs/bfs/GUIDE.html" data-page-id="courses/algorithms/graphs/bfs/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Graphs / Bfs — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/graphs/bfs/PRACTICE.html" data-page-id="courses/algorithms/graphs/bfs/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Graphs / Bfs — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/graphs/dfs/GUIDE.html" data-page-id="courses/algorithms/graphs/dfs/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Graphs / Dfs — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/graphs/dfs/PRACTICE.html" data-page-id="courses/algorithms/graphs/dfs/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Graphs / Dfs — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/graphs/euler-path/GUIDE.html" data-page-id="courses/algorithms/graphs/euler-path/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Graphs / Euler Path — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/graphs/euler-path/PRACTICE.html" data-page-id="courses/algorithms/graphs/euler-path/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Graphs / Euler Path — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/graphs/shortest-paths/GUIDE.html" data-page-id="courses/algorithms/graphs/shortest-paths/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Graphs / Shortest Paths — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/graphs/shortest-paths/PRACTICE.html" data-page-id="courses/algorithms/graphs/shortest-paths/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Graphs / Shortest Paths — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/graphs/topological-sort/GUIDE.html" data-page-id="courses/algorithms/graphs/topological-sort/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Graphs / Topological Sort — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/graphs/topological-sort/PRACTICE.html" data-page-id="courses/algorithms/graphs/topological-sort/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Graphs / Topological Sort — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/graphs/union-find/GUIDE.html" data-page-id="courses/algorithms/graphs/union-find/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Graphs / Union Find — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/graphs/union-find/PRACTICE.html" data-page-id="courses/algorithms/graphs/union-find/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Graphs / Union Find — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/greedy/GUIDE.html" data-page-id="courses/algorithms/greedy/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Greedy — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/greedy/PRACTICE.html" data-page-id="courses/algorithms/greedy/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Greedy — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/hashing/GUIDE.html" data-page-id="courses/algorithms/hashing/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Hashing — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/hashing/PRACTICE.html" data-page-id="courses/algorithms/hashing/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Hashing — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/heaps/README.html" data-page-id="courses/algorithms/heaps/README.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Heaps</span></a>
+<a class="nav-lesson" href="../../algorithms/heaps/top-k/GUIDE.html" data-page-id="courses/algorithms/heaps/top-k/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Heaps / Top K — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/heaps/top-k/PRACTICE.html" data-page-id="courses/algorithms/heaps/top-k/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Heaps / Top K — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/heaps/two-heaps/GUIDE.html" data-page-id="courses/algorithms/heaps/two-heaps/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Heaps / Two Heaps — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/heaps/two-heaps/PRACTICE.html" data-page-id="courses/algorithms/heaps/two-heaps/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Heaps / Two Heaps — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/intervals/GUIDE.html" data-page-id="courses/algorithms/intervals/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Intervals — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/intervals/PRACTICE.html" data-page-id="courses/algorithms/intervals/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Intervals — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/linked-lists/README.html" data-page-id="courses/algorithms/linked-lists/README.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Linked Lists</span></a>
+<a class="nav-lesson" href="../../algorithms/linked-lists/fast-slow/GUIDE.html" data-page-id="courses/algorithms/linked-lists/fast-slow/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Linked Lists / Fast Slow — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/linked-lists/fast-slow/PRACTICE.html" data-page-id="courses/algorithms/linked-lists/fast-slow/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Linked Lists / Fast Slow — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/linked-lists/rewiring/GUIDE.html" data-page-id="courses/algorithms/linked-lists/rewiring/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Linked Lists / Rewiring — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/linked-lists/rewiring/PRACTICE.html" data-page-id="courses/algorithms/linked-lists/rewiring/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Linked Lists / Rewiring — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/math/GUIDE.html" data-page-id="courses/algorithms/math/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Math — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/math/PRACTICE.html" data-page-id="courses/algorithms/math/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Math — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/matrix/GUIDE.html" data-page-id="courses/algorithms/matrix/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Matrix — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/matrix/PRACTICE.html" data-page-id="courses/algorithms/matrix/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Matrix — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/prefix-sums/GUIDE.html" data-page-id="courses/algorithms/prefix-sums/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Prefix Sums — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/prefix-sums/PRACTICE.html" data-page-id="courses/algorithms/prefix-sums/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Prefix Sums — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/range-queries/GUIDE.html" data-page-id="courses/algorithms/range-queries/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Range Queries — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/range-queries/PRACTICE.html" data-page-id="courses/algorithms/range-queries/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Range Queries — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/sliding-window/GUIDE.html" data-page-id="courses/algorithms/sliding-window/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Sliding Window — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/sliding-window/PRACTICE.html" data-page-id="courses/algorithms/sliding-window/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Sliding Window — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/sorting/GUIDE.html" data-page-id="courses/algorithms/sorting/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Sorting — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/sorting/PRACTICE.html" data-page-id="courses/algorithms/sorting/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Sorting — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/stack/README.html" data-page-id="courses/algorithms/stack/README.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Stack</span></a>
+<a class="nav-lesson" href="../../algorithms/stack/matching/GUIDE.html" data-page-id="courses/algorithms/stack/matching/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Stack / Matching — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/stack/matching/PRACTICE.html" data-page-id="courses/algorithms/stack/matching/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Stack / Matching — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/stack/monotonic/GUIDE.html" data-page-id="courses/algorithms/stack/monotonic/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Stack / Monotonic — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/stack/monotonic/PRACTICE.html" data-page-id="courses/algorithms/stack/monotonic/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Stack / Monotonic — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/trees/README.html" data-page-id="courses/algorithms/trees/README.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Trees</span></a>
+<a class="nav-lesson" href="../../algorithms/trees/level-order/GUIDE.html" data-page-id="courses/algorithms/trees/level-order/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Trees / Level Order — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/trees/level-order/PRACTICE.html" data-page-id="courses/algorithms/trees/level-order/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Trees / Level Order — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/trees/recursion/GUIDE.html" data-page-id="courses/algorithms/trees/recursion/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Trees / Recursion — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/trees/recursion/PRACTICE.html" data-page-id="courses/algorithms/trees/recursion/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Trees / Recursion — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/trie/GUIDE.html" data-page-id="courses/algorithms/trie/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Trie — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/trie/PRACTICE.html" data-page-id="courses/algorithms/trie/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Trie — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/two-pointers/README.html" data-page-id="courses/algorithms/two-pointers/README.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Two Pointers</span></a>
+<a class="nav-lesson" href="../../algorithms/two-pointers/opposite-ends/GUIDE.html" data-page-id="courses/algorithms/two-pointers/opposite-ends/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Two Pointers / Opposite Ends — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/two-pointers/opposite-ends/PRACTICE.html" data-page-id="courses/algorithms/two-pointers/opposite-ends/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Two Pointers / Opposite Ends — Practice</span></a>
+<a class="nav-lesson" href="../../algorithms/two-pointers/read-write/GUIDE.html" data-page-id="courses/algorithms/two-pointers/read-write/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Two Pointers / Read Write — Guide</span></a>
+<a class="nav-lesson" href="../../algorithms/two-pointers/read-write/PRACTICE.html" data-page-id="courses/algorithms/two-pointers/read-write/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Two Pointers / Read Write — Practice</span></a>
+</div></details>
+<details class="nav-track">
+<summary class="nav-track-head"><span class="nav-key">A2</span><span class="nav-track-name">Practical Coding &amp; LLD</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+<div class="nav-track-body">
+<a class="nav-overview" href="../../practical-coding/README.html" data-page-id="courses/practical-coding/README.html">Arena guide</a>
+<a class="nav-lesson" href="../../practical-coding/PRACTICE.html" data-page-id="courses/practical-coding/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Practical Coding Practice</span></a>
+<a class="nav-lesson" href="../../practical-coding/patterns/01-state-machines-and-invariants.html" data-page-id="courses/practical-coding/patterns/01-state-machines-and-invariants.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">State Machines and Invariants</span></a>
+<a class="nav-lesson" href="../../practical-coding/patterns/02-concurrency-and-thread-safe-classes.html" data-page-id="courses/practical-coding/patterns/02-concurrency-and-thread-safe-classes.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Concurrency and Thread-Safe Classes</span></a>
+<a class="nav-lesson" href="../../practical-coding/patterns/03-extensibility-and-pragmatic-patterns.html" data-page-id="courses/practical-coding/patterns/03-extensibility-and-pragmatic-patterns.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Extensibility and Pragmatic Patterns</span></a>
+<a class="nav-lesson" href="../../practical-coding/patterns/04-time-expiry-and-scheduling.html" data-page-id="courses/practical-coding/patterns/04-time-expiry-and-scheduling.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Time, Expiry, and Scheduling</span></a>
+<a class="nav-lesson" href="../../practical-coding/patterns/05-in-memory-indexing-and-transactions.html" data-page-id="courses/practical-coding/patterns/05-in-memory-indexing-and-transactions.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">In-Memory Indexing and Transactions</span></a>
+<a class="nav-lesson" href="../../practical-coding/patterns/06-debugging-and-refactoring-playbook.html" data-page-id="courses/practical-coding/patterns/06-debugging-and-refactoring-playbook.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Debugging and Refactoring Playbook</span></a>
+<a class="nav-lesson" href="../../practical-coding/problems/01-in-memory-kv-transactions.html" data-page-id="courses/practical-coding/problems/01-in-memory-kv-transactions.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">In-Memory Key-Value Store With Transactions and TTL</span></a>
+<a class="nav-lesson" href="../../practical-coding/problems/02-in-memory-filesystem.html" data-page-id="courses/practical-coding/problems/02-in-memory-filesystem.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">In-Memory Filesystem</span></a>
+<a class="nav-lesson" href="../../practical-coding/problems/03-thread-safe-task-scheduler.html" data-page-id="courses/practical-coding/problems/03-thread-safe-task-scheduler.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Thread-Safe Task Scheduler</span></a>
+<a class="nav-lesson" href="../../practical-coding/problems/04-in-memory-pubsub-broker.html" data-page-id="courses/practical-coding/problems/04-in-memory-pubsub-broker.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">In-Memory Pub-Sub Broker</span></a>
+<a class="nav-lesson" href="../../practical-coding/problems/05-rate-limiter-library.html" data-page-id="courses/practical-coding/problems/05-rate-limiter-library.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Rate Limiter Library</span></a>
+<a class="nav-lesson" href="../../practical-coding/problems/06-spreadsheet-engine.html" data-page-id="courses/practical-coding/problems/06-spreadsheet-engine.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Spreadsheet Engine</span></a>
+<a class="nav-lesson" href="../../practical-coding/problems/07-parking-lot-and-booking-engine.html" data-page-id="courses/practical-coding/problems/07-parking-lot-and-booking-engine.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Parking Lot and Booking Engine</span></a>
+<a class="nav-lesson" href="../../practical-coding/problems/08-lru-lfu-cache-engine.html" data-page-id="courses/practical-coding/problems/08-lru-lfu-cache-engine.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">LRU and LFU Cache Engine</span></a>
+</div></details>
+<details class="nav-track">
+<summary class="nav-track-head"><span class="nav-key">A3</span><span class="nav-track-name">System Design</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+<div class="nav-track-body">
+<a class="nav-overview" href="../../system-design/README.html" data-page-id="courses/system-design/README.html">Arena guide</a>
+<a class="nav-lesson" href="../../system-design/PRACTICE.html" data-page-id="courses/system-design/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">System Design Practice</span></a>
+<a class="nav-lesson" href="../../system-design/patterns/01-scaling-reads.html" data-page-id="courses/system-design/patterns/01-scaling-reads.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Scaling Reads</span></a>
+<a class="nav-lesson" href="../../system-design/patterns/02-scaling-writes.html" data-page-id="courses/system-design/patterns/02-scaling-writes.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Scaling Writes</span></a>
+<a class="nav-lesson" href="../../system-design/patterns/03-handling-contention.html" data-page-id="courses/system-design/patterns/03-handling-contention.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Handling Contention</span></a>
+<a class="nav-lesson" href="../../system-design/patterns/04-real-time-updates.html" data-page-id="courses/system-design/patterns/04-real-time-updates.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Real-Time Updates</span></a>
+<a class="nav-lesson" href="../../system-design/patterns/05-large-blobs-and-media.html" data-page-id="courses/system-design/patterns/05-large-blobs-and-media.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Large Blobs and Media</span></a>
+<a class="nav-lesson" href="../../system-design/patterns/06-async-workflows-and-jobs.html" data-page-id="courses/system-design/patterns/06-async-workflows-and-jobs.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Async Workflows and Jobs</span></a>
+<a class="nav-lesson" href="../../system-design/patterns/07-high-fanout-feeds.html" data-page-id="courses/system-design/patterns/07-high-fanout-feeds.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">High-Fanout Feeds</span></a>
+<a class="nav-lesson" href="../../system-design/patterns/08-search-typeahead-and-geo.html" data-page-id="courses/system-design/patterns/08-search-typeahead-and-geo.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Search, Typeahead, and Geo</span></a>
+<a class="nav-lesson" href="../../system-design/patterns/09-llm-serving-and-rag.html" data-page-id="courses/system-design/patterns/09-llm-serving-and-rag.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">LLM Serving and RAG</span></a>
+<a class="nav-lesson" href="../../system-design/problems/01-url-shortener.html" data-page-id="courses/system-design/problems/01-url-shortener.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">URL Shortener</span></a>
+<a class="nav-lesson" href="../../system-design/problems/02-rate-limiter.html" data-page-id="courses/system-design/problems/02-rate-limiter.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Distributed Rate Limiter</span></a>
+<a class="nav-lesson" href="../../system-design/problems/03-payments-ledger.html" data-page-id="courses/system-design/problems/03-payments-ledger.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Payments Double-Entry Ledger</span></a>
+<a class="nav-lesson" href="../../system-design/problems/04-llm-inference-serving.html" data-page-id="courses/system-design/problems/04-llm-inference-serving.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Multi-Node LLM Inference Serving</span></a>
+<a class="nav-lesson" href="../../system-design/problems/05-distributed-scheduler.html" data-page-id="courses/system-design/problems/05-distributed-scheduler.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Distributed Task and Cron Scheduler</span></a>
+<a class="nav-lesson" href="../../system-design/problems/06-active-active-payments.html" data-page-id="courses/system-design/problems/06-active-active-payments.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Multi-Region Active-Active Payment Authorization</span></a>
+<a class="nav-lesson" href="../../system-design/problems/07-enterprise-rag.html" data-page-id="courses/system-design/problems/07-enterprise-rag.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Enterprise RAG and Semantic Search</span></a>
+<a class="nav-lesson" href="../../system-design/problems/08-model-weight-distribution.html" data-page-id="courses/system-design/problems/08-model-weight-distribution.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Model-Weight and Artifact Distribution</span></a>
+<a class="nav-lesson" href="../../system-design/problems/09-news-feed.html" data-page-id="courses/system-design/problems/09-news-feed.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">News Feed</span></a>
+<a class="nav-lesson" href="../../system-design/problems/10-chat-system.html" data-page-id="courses/system-design/problems/10-chat-system.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Chat System</span></a>
+<a class="nav-lesson" href="../../system-design/problems/11-ticket-booking.html" data-page-id="courses/system-design/problems/11-ticket-booking.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Ticket Booking</span></a>
+<a class="nav-lesson" href="../../system-design/problems/12-search-autocomplete.html" data-page-id="courses/system-design/problems/12-search-autocomplete.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Search Autocomplete</span></a>
+<a class="nav-lesson" href="../../system-design/technologies.html" data-page-id="courses/system-design/technologies.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Technologies</span></a>
+</div></details>
+<div class="rail-section-label rail-section-spaced">Reference</div>
+<a class="nav-ref-link" href="../../../roadmap.html">Roadmap</a>
+<a class="nav-ref-link" href="../../../resources/README.html">Books & Resources</a>
+</nav>
+      </div>
+    </aside>
+
+    <main class="reading-column" id="main-content" tabindex="-1">
+      <div class="reading-inner">
+        <header class="doc-header"><h1>Python&#x27;s Object Model for C++ Programmers</h1><div class="rubric-divider" aria-hidden="true"><span class="rubric-rule"></span><svg class="rubric-cross" viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M7 1v12M1 7h12"/><circle cx="7" cy="7" r="1.6" fill="currentColor" stroke="none"/></svg><span class="rubric-rule"></span></div><div class="doc-colophon">Lesson 10.00.01 · 21 Q&A cards · Interactive apparatus</div></header><article class="prose"><p>PyTorch, vLLM, SGLang, and Dynamo's front ends are Python. Their syntax reads easily, but a C++ programmer misreads their meaning in predictable places: assignment copies nothing, objects die by reference count instead of at a closing brace, and <code>a @ b</code> is a method call chosen at runtime. This lesson rebuilds those semantics from the memory up.</p>
+<h2 id="1-assignment-copies-a-reference-never-an-object">1. Assignment Copies a Reference, Never an Object</h2>
+<p>Start with four lines whose C++ twin behaves differently:</p>
+<div class="code-frame" data-lang="python"><div class="code-bar"><span class="code-lang">python</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-python">a = [1, 2, 3]
+b = a
+b.append(4)
+print(a)        # [1, 2, 3, 4]</code></pre></div>
+<p>In C++, <code>std::vector&lt;int&gt; b = a;</code> copies three integers into a second buffer. In Python, every value lives in a heap object, and a variable is only a <strong>name</strong> bound to a pointer to that object. <code>b = a</code> copies the pointer. Both names now reach the same list, so a change through <code>b</code> shows up through <code>a</code>.</p>
+<figure class="mermaid-plate"><figcaption class="plate-caption">Diagram</figcaption><div class="mermaid-host" data-mermaid-src="flowchart LR
+    a[&quot;name a&quot;] --&gt; L[&quot;list object&lt;br/&gt;refcount 2&lt;br/&gt;[1, 2, 3, 4]&quot;]
+    b[&quot;name b&quot;] --&gt; L"><pre class="mermaid-fallback">flowchart LR
+    a[&quot;name a&quot;] --&gt; L[&quot;list object&lt;br/&gt;refcount 2&lt;br/&gt;[1, 2, 3, 4]&quot;]
+    b[&quot;name b&quot;] --&gt; L</pre></div></figure>
+<p>Every object carries three things: an identity (its address, <code>id(x)</code>), a type, and a reference count. Two operators read different parts:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Compares</th>
+<th><code>a = [1]; b = [1]</code></th>
+<th><code>a = [1]; b = a</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a == b</code></td>
+<td>Values, via <code>__eq__</code></td>
+<td><code>True</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>a is b</code></td>
+<td>Identity, the addresses</td>
+<td><code>False</code></td>
+<td><code>True</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Integers are objects too. CPython caches the small ones (<code>-5</code> to <code>256</code>), so <code>x is y</code> can be <code>True</code> for <code>100</code> and <code>False</code> for <code>1000</code> holding equal values. Use <code>is</code> only for singletons such as <code>None</code>.</p>
+<h2 id="2-mutation-versus-rebinding">2. Mutation Versus Rebinding</h2>
+<p>An object is <strong>mutable</strong> if it can change in place (<code>list</code>, <code>dict</code>, <code>set</code>, a tensor) and <strong>immutable</strong> if it can't (<code>int</code>, <code>float</code>, <code>str</code>, <code>tuple</code>). The distinction decides what a line does:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Line</th>
+<th><code>x</code> is an <code>int</code></th>
+<th><code>x</code> is a <code>list</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x += 1</code> / <code>x += [1]</code></td>
+<td>Builds a new <code>int</code> and rebinds <code>x</code></td>
+<td>Calls <code>__iadd__</code>, which extends the same list</td>
+</tr>
+<tr>
+<td><code>x = x + 1</code> / <code>x = x + [1]</code></td>
+<td>Builds a new object, rebinds <code>x</code></td>
+<td>Builds a new list, rebinds <code>x</code>; other names keep the old one</td>
+</tr>
+</tbody>
+</table></div>
+<p>Function arguments follow the same rule: the parameter is a new name bound to the caller's object. Mutating through it changes the caller's object, and rebinding it changes only the local name.</p>
+<div class="code-frame" data-lang="python"><div class="code-bar"><span class="code-lang">python</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-python">def extend(xs):
+    xs += [4]       # mutates the caller&#x27;s list
+
+def bump(n):
+    n += 1          # rebinds the local name only
+
+nums, count = [1, 2, 3], 7
+extend(nums)        # nums is now [1, 2, 3, 4]
+bump(count)         # count is still 7</code></pre></div>
+<p>Two aliasing traps follow directly.</p>
+<p><strong>Default arguments are evaluated once</strong>, when <code>def</code> runs, not on each call. A mutable default is one shared object:</p>
+<div class="code-frame" data-lang="python"><div class="code-bar"><span class="code-lang">python</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-python">def add(item, acc=[]):
+    acc.append(item)
+    return acc
+
+add(1)   # [1]
+add(2)   # [1, 2]: the same list as the first call</code></pre></div>
+<p>The fix is <code>acc=None</code> and <code>if acc is None: acc = []</code> inside the body.</p>
+<p><strong>Repeating a list repeats references.</strong> <code>grid = [[0] * 3] * 3</code> builds one inner list and three pointers to it, so <code>grid[0][0] = 1</code> changes all three rows. <code>[[0] * 3 for _ in range(3)]</code> builds three lists.</p>
+<p>When you do want a copy, say which depth: <code>list(a)</code>, <code>a[:]</code>, and <code>copy.copy(a)</code> copy only the outer container (the elements are still shared), and <code>copy.deepcopy(a)</code> copies recursively.</p>
+
+<section class="lab-mount" data-widget="ai-00-01-alias" aria-label="Interactive apparatus"></section>
+<h2 id="3-lifetime-reference-counts-the-cycle-collector-and-with">3. Lifetime: Reference Counts, the Cycle Collector, and <code>with</code></h2>
+<p>CPython frees an object the moment its reference count reaches zero, much like the last <code>shared_ptr</code> going away:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Line</th>
+<th>Refcount of the list</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>a = [0] * 1_000_000</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>b = a</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>del a</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>b = None</code></td>
+<td>0: freed immediately</td>
+</tr>
+</tbody>
+</table></div>
+<p>Reference counting can't free a <strong>cycle</strong>: if <code>x.peer = y</code> and <code>y.peer = x</code>, each keeps the other's count at 1 after every outside name is gone. A separate <strong>cycle collector</strong> (the <code>gc</code> module) runs from time to time, finds groups of objects reachable only from each other, and frees them. That means a cyclic object's <code>__del__</code> runs at an unpredictable later time, and <code>__del__</code> is not guaranteed to run at interpreter exit.</p>
+<p>So Python has no destructor you can rely on for cleanup, and no closing brace either: a variable created inside an <code>if</code> or <code>for</code> stays alive until the function returns. The deterministic cleanup tool is the <code>with</code> statement:</p>
+<div class="code-frame" data-lang="python"><div class="code-bar"><span class="code-lang">python</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-python">with open(&quot;weights.bin&quot;, &quot;rb&quot;) as f:
+    header = f.read(64)
+# f.__exit__ has run here, even if read() raised</code></pre></div>
+<p><code>with</code> calls the object's <code>__enter__</code> at the start and its <code>__exit__</code> at the end of the block, on normal exit and on an exception alike. It is Python's RAII, and it shows up throughout ML code as a scoped mode switch: <code>with torch.no_grad():</code> turns off gradient recording, and <code>with torch.cuda.stream(s):</code> sends the block's kernels to stream <code>s</code>; both restore the previous state on exit.</p>
+
+<section class="lab-mount" data-widget="ai-00-01-refcount" aria-label="Interactive apparatus"></section>
+<h2 id="4-operators-are-method-calls-found-at-runtime">4. Operators Are Method Calls Found at Runtime</h2>
+<p>Python's syntax maps onto special "dunder" (double-underscore) methods on the object's type:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>You write</th>
+<th>Python calls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>len(x)</code></td>
+<td><code>type(x).__len__(x)</code></td>
+</tr>
+<tr>
+<td><code>x[i]</code></td>
+<td><code>type(x).__getitem__(x, i)</code></td>
+</tr>
+<tr>
+<td><code>a + b</code></td>
+<td><code>type(a).__add__(a, b)</code></td>
+</tr>
+<tr>
+<td><code>a @ b</code></td>
+<td><code>type(a).__matmul__(a, b)</code></td>
+</tr>
+<tr>
+<td><code>for v in x</code></td>
+<td><code>type(x).__iter__(x)</code></td>
+</tr>
+<tr>
+<td><code>f(3)</code></td>
+<td><code>type(f).__call__(f, 3)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>It resembles C++ operator overloading, but nothing is resolved at compile time. Any object that has the right method works (<strong>duck typing</strong>), and a missing method is a <code>TypeError</code> when the line runs, not a compile error. <code>q @ k.transpose(-2, -1)</code> in attention code is <code>Tensor.__matmul__</code>, which hands the work to a C++ kernel. An <code>nn.Module</code> is callable because it defines <code>__call__</code>, which runs hooks and then your <code>forward</code>.</p>
+<p>Finding a method is itself work. <code>obj.attr</code> looks in the instance's <code>__dict__</code>, then walks the class and its base classes (the <strong>method resolution order</strong>). Each step of a Python loop also decodes bytecode and boxes and unboxes number objects. A pure-Python loop iteration costs tens of nanoseconds, against about a nanosecond for the same C++ loop, a 30–100× gap. That gap is why every hot path in an inference engine is a call into C++ or CUDA, and the Python around it only decides what to call.</p>
+<h2 id="5-iterators-and-generators-paused-functions">5. Iterators and Generators: Paused Functions</h2>
+<p>A <code>for</code> loop calls <code>iter(x)</code> once to get an iterator, then calls <code>next()</code> on it until it raises <code>StopIteration</code>. A function containing <code>yield</code> is a <strong>generator function</strong>: calling it runs no code and returns a generator object, a paused function frame that implements <code>next()</code>.</p>
+<div class="code-frame" data-lang="python"><div class="code-bar"><span class="code-lang">python</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-python">def tokens(ids):
+    for t in ids:
+        yield f&quot;&lt;{t}&gt;&quot;
+
+g = tokens([7, 9])</code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>What runs</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>g = tokens([7, 9])</code></td>
+<td>Nothing; the frame is created paused</td>
+<td>A generator object</td>
+</tr>
+<tr>
+<td><code>next(g)</code></td>
+<td>Up to the first <code>yield</code>; <code>t = 7</code> stays alive in the frame</td>
+<td><code>"&lt;7&gt;"</code></td>
+</tr>
+<tr>
+<td><code>next(g)</code></td>
+<td>Resumes after <code>yield</code>, loops, stops at <code>yield</code> again</td>
+<td><code>"&lt;9&gt;"</code></td>
+</tr>
+<tr>
+<td><code>next(g)</code></td>
+<td>Loop ends, function returns</td>
+<td>Raises <code>StopIteration</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A generator produces one value at a time, so <code>sum(x * x for x in range(10**9))</code> needs constant memory while <code>sum([x * x for x in range(10**9)])</code> first builds a billion-element list. Streaming output is the same shape: a server yields each token as it is decoded instead of returning the finished string.</p>
+
+<section class="lab-mount" data-widget="ai-00-01-generator" aria-label="Interactive apparatus"></section>
+<h2 id="6-decorators-functions-that-replace-functions">6. Decorators: Functions That Replace Functions</h2>
+<p>Functions are objects you can pass and return, and an inner function keeps the variables of the function it was defined in (a <strong>closure</strong>). A decorator uses both:</p>
+<div class="code-frame" data-lang="python"><div class="code-bar"><span class="code-lang">python</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-python">@timed
+def step(batch): ...</code></pre></div>
+<p>is exactly <code>step = timed(step)</code>. The name <code>step</code> now refers to whatever <code>timed</code> returned, usually a wrapper that does extra work around the original. A decorator with arguments, such as <code>@functools.lru_cache(maxsize=128)</code>, is a call that returns the decorator. In ML code you will read <code>@torch.no_grad()</code> (the whole function runs without gradient recording), <code>@torch.compile</code> (the function is traced and compiled on its first call), and <code>@dataclass</code>.</p>
+<h2 id="7-dataclasses-and-type-hints">7. Dataclasses and Type Hints</h2>
+<p><code>@dataclass</code> reads a class's annotated fields and writes <code>__init__</code>, <code>__repr__</code>, and <code>__eq__</code> for you, which is why request and config objects in serving code are short:</p>
+<div class="code-frame" data-lang="python"><div class="code-bar"><span class="code-lang">python</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-python">from dataclasses import dataclass, field
+
+@dataclass
+class Request:
+    request_id: str
+    max_tokens: int = 16
+    output_ids: list[int] = field(default_factory=list)</code></pre></div>
+<p><code>field(default_factory=list)</code> exists because of the default-argument rule from section 2: a plain <code>= []</code> would share one list between all requests, so <code>dataclass</code> rejects it, and the factory builds a fresh list per instance. <code>@dataclass(frozen=True)</code> makes assignment to fields raise an error, and <code>slots=True</code> (Python 3.10+) stores fields in fixed slots instead of a per-instance <code>__dict__</code>, saving memory across millions of objects.</p>
+<p>The annotations (<code>max_tokens: int</code>) are <strong>type hints</strong>, and the interpreter doesn't enforce them: <code>Request(request_id=5, max_tokens="many")</code> runs without complaint. Static checkers such as mypy and pyright read the hints before the code runs. Read them as documentation the tooling checks, not as C++ types.</p>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://docs.python.org/3/reference/datamodel.html" target="_blank" rel="noopener">Python Language Reference: Data model</a>, sections 3.1 "Objects, values and types" and 3.3 "Special method names".</li>
+<li><a href="https://docs.python.org/3/faq/programming.html" target="_blank" rel="noopener">Python Programming FAQ</a>: "Why are default values shared between objects?" and "How do I create a multidimensional list?".</li>
+<li><a href="https://docs.python.org/3/library/gc.html" target="_blank" rel="noopener"><code>gc</code>: Garbage Collector interface</a>.</li>
+<li><a href="https://docs.python.org/3/howto/functional.html" target="_blank" rel="noopener">Functional Programming HOWTO</a>: "Iterators" and "Generators".</li>
+<li><a href="https://docs.python.org/3/library/dataclasses.html" target="_blank" rel="noopener"><code>dataclasses</code>: Data Classes</a>.</li>
+</ul>
+<h2 id="qa">Q&amp;A</h2>
+<div class="qa-toolbar" data-qa-toolbar><div class="qa-filters" role="group" aria-label="Filter flashcards by priority"><button type="button" class="detent-btn is-active" data-filter="all">All</button><button type="button" class="detent-btn" data-filter="p0">P0</button><button type="button" class="detent-btn" data-filter="p1">P1</button><button type="button" class="detent-btn" data-filter="p2">P2</button></div><div class="qa-actions"><button type="button" class="detent-btn" data-qa-action="study">Drill Mode</button><button type="button" class="detent-btn" data-qa-action="reveal">Reveal All</button><button type="button" class="detent-btn" data-qa-action="hide">Hide All</button><button type="button" class="detent-btn" data-qa-action="shuffle">Shuffle</button></div><div class="qa-tally" data-qa-tally aria-live="polite"></div></div>
+<details class="qa-card" data-card-id="ai-py-assign-alias" data-prio="p0"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question"><code>b = a; b.append(4)</code> on a list. What happens to <code>a</code>?</span><span class="prio-badge prio-p0">P0</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>It changes too: assignment copies a reference, so both names share one list.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="ai-py-is-vs-eq" data-prio="p0"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question"><code>a == b</code> vs. <code>a is b</code>: what does each compare?</span><span class="prio-badge prio-p0">P0</span></summary><div class="qa-answer"><div class="qa-answer-body"><p><code>==</code> compares values through <code>__eq__</code>; <code>is</code> compares object identity.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="ai-py-small-int-cache" data-prio="p2"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question">Why can <code>x is y</code> be <code>True</code> for two variables holding <code>100</code> but <code>False</code> for <code>1000</code>?</span><span class="prio-badge prio-p2">P2</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>CPython caches integers from -5 to 256 as shared objects.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="ai-py-iadd-list-vs-int" data-prio="p1"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question"><code>x += 1</code> on an <code>int</code> vs. <code>x += [1]</code> on a <code>list</code>: what does each do to the object?</span><span class="prio-badge prio-p1">P1</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>The int line rebinds <code>x</code> to a new object; the list line extends it in place.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="ai-py-arg-passing" data-prio="p1"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question">A function runs <code>n += 1</code> on an <code>int</code> argument. Does the caller's variable change?</span><span class="prio-badge prio-p1">P1</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>No: the parameter is a local name, and rebinding it leaves the caller's object alone.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="ai-py-mutable-default" data-prio="p0"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question"><code>def add(x, acc=[])</code> returns <code>[1]</code>, then <code>[1, 2]</code> on the next call. Why?</span><span class="prio-badge prio-p0">P0</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>Defaults are evaluated once at <code>def</code> time, so every call shares one list.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="ai-py-list-repeat-alias" data-prio="p1"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question"><code>grid = [[0] * 3] * 3; grid[0][0] = 1</code> changes all three rows. Why?</span><span class="prio-badge prio-p1">P1</span></summary><div class="qa-answer"><div class="qa-answer-body"><p><code>* 3</code> repeats a reference, so all three rows are one inner list.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="ai-py-shallow-copy" data-prio="p0"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question">What does <code>list(a)</code> or <code>a[:]</code> share with <code>a</code>?</span><span class="prio-badge prio-p0">P0</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>The element objects: it copies only the outer list; <code>copy.deepcopy</code> copies recursively.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="ai-py-refcount-free" data-prio="p0"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question">When does CPython free an object that isn't part of a reference cycle?</span><span class="prio-badge prio-p0">P0</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>Immediately, when its reference count drops to zero.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="ai-py-cycle-gc" data-prio="p1"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question"><code>x.peer = y; y.peer = x</code>, then both names are deleted. What frees them?</span><span class="prio-badge prio-p1">P1</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>The cycle collector, later, because each still holds the other's count at 1.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="ai-py-del-unreliable" data-prio="p1"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question">Why not release a GPU buffer or file in <code>__del__</code>?</span><span class="prio-badge prio-p1">P1</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>Its timing is unpredictable for cycles, and it may not run at interpreter exit.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="ai-py-with-exit" data-prio="p0"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question">An exception is raised inside a <code>with</code> block. Does <code>__exit__</code> run?</span><span class="prio-badge prio-p0">P0</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>Yes: it runs on every exit, which makes <code>with</code> Python's RAII.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="ai-py-block-scope" data-prio="p1"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question">A variable is created inside an <code>if</code> block. When does its name go away?</span><span class="prio-badge prio-p1">P1</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>When the function returns: Python has function scope, not block scope.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="ai-py-matmul-dunder" data-prio="p2"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question">What does <code>q @ k</code> call on a PyTorch tensor?</span><span class="prio-badge prio-p2">P2</span></summary><div class="qa-answer"><div class="qa-answer-body"><p><code>Tensor.__matmul__</code>, looked up at runtime, which dispatches to a C++ kernel.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="ai-py-duck-typing" data-prio="p2"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question">An object lacks <code>__len__</code> and you call <code>len()</code> on it. When does the error surface?</span><span class="prio-badge prio-p2">P2</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>At runtime as a <code>TypeError</code>, on the line that calls it.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="ai-py-loop-cost" data-prio="p1"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question">Roughly how much slower is a pure-Python loop iteration than the same C++ loop?</span><span class="prio-badge prio-p1">P1</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>About 30–100×: tens of nanoseconds against about one.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="ai-py-generator-call" data-prio="p1"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question">Calling a function that contains <code>yield</code> runs how much of its body?</span><span class="prio-badge prio-p1">P1</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>None: it returns a paused generator; each <code>next()</code> runs to the next <code>yield</code>.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="ai-py-generator-memory" data-prio="p1"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question"><code>sum(x*x for x in range(10**9))</code> vs. <code>sum([x*x for x in range(10**9)])</code>: memory?</span><span class="prio-badge prio-p1">P1</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>The generator uses constant memory; the list comprehension materializes a billion elements first.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="ai-py-decorator-desugar" data-prio="p1"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question"><code>@timed</code> above <code>def step(...)</code> is shorthand for what?</span><span class="prio-badge prio-p1">P1</span></summary><div class="qa-answer"><div class="qa-answer-body"><p><code>step = timed(step)</code>: the name is rebound to whatever <code>timed</code> returns.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="ai-py-dataclass-factory" data-prio="p1"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question">Why does a dataclass need <code>field(default_factory=list)</code> instead of <code>= []</code>?</span><span class="prio-badge prio-p1">P1</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>A plain default would be one list shared by every instance.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="ai-py-type-hints" data-prio="p1"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question"><code>Request(max_tokens="many")</code> with <code>max_tokens: int</code> annotated. What happens at runtime?</span><span class="prio-badge prio-p1">P1</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>Nothing: hints aren't enforced; only static checkers like mypy flag it.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details></article>
+        <nav class="folio-nav" aria-label="Lesson navigation"><a class="folio-nav-link folio-prev" href="../../09-cloud-observability-and-security/04-cloud-networking-iam-and-iac/02-iam-and-terraform.html" data-prev-link><span class="folio-dir">Previous · <kbd>[</kbd></span><span class="folio-title">IAM and Infrastructure as Code (Terraform)</span></a><a class="folio-nav-link folio-next" href="02-gil-asyncio-and-the-cpp-boundary.html" data-next-link><span class="folio-dir">Next · <kbd>]</kbd></span><span class="folio-title">The GIL, asyncio, and the C++ Boundary</span></a></nav>
+      </div>
+    </main>
+
+    <aside class="right-rail" aria-label="Page outline">
+      <div class="right-inner">
+        <div class="rail-section-label">Margin Keys</div>
+        <nav class="toc-list" aria-label="On this page">
+<a class="toc-link" href="#1-assignment-copies-a-reference-never-an-object" data-toc-target="1-assignment-copies-a-reference-never-an-object"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">1. Assignment Copies a Reference, Never an Object</span></a>
+<a class="toc-link" href="#2-mutation-versus-rebinding" data-toc-target="2-mutation-versus-rebinding"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">2. Mutation Versus Rebinding</span></a>
+<a class="toc-link" href="#3-lifetime-reference-counts-the-cycle-collector-and-with" data-toc-target="3-lifetime-reference-counts-the-cycle-collector-and-with"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">3. Lifetime: Reference Counts, the Cycle Collector, and with</span></a>
+<a class="toc-link" href="#4-operators-are-method-calls-found-at-runtime" data-toc-target="4-operators-are-method-calls-found-at-runtime"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">4. Operators Are Method Calls Found at Runtime</span></a>
+<a class="toc-link" href="#5-iterators-and-generators-paused-functions" data-toc-target="5-iterators-and-generators-paused-functions"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">5. Iterators and Generators: Paused Functions</span></a>
+<a class="toc-link" href="#6-decorators-functions-that-replace-functions" data-toc-target="6-decorators-functions-that-replace-functions"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">6. Decorators: Functions That Replace Functions</span></a>
+<a class="toc-link" href="#7-dataclasses-and-type-hints" data-toc-target="7-dataclasses-and-type-hints"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">7. Dataclasses and Type Hints</span></a>
+<a class="toc-link" href="#further-reading" data-toc-target="further-reading"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">Further Reading</span></a>
+<a class="toc-link" href="#qa" data-toc-target="qa"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">Q&amp;A</span></a>
+</nav>
+        <div class="folio-status" data-folio-status hidden>
+          <button type="button" class="detent-btn" data-mark-read>Mark lesson read</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="search-drawer" id="search-drawer" hidden>
+    <div class="search-backdrop" data-close-search></div>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search curriculum">
+      <div class="search-head">
+        <input type="search" class="search-input" id="search-input" placeholder="Search 108 lessons, tracks, and practice arenas…" autocomplete="off" spellcheck="false">
+        <button type="button" class="bar-btn" data-close-search>Esc</button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/core.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/cpp.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/c.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/python.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/bash.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/sql.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/yaml.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/json.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/go.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/x86asm.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js" crossorigin="anonymous"></script>
+  <script defer src="../../../assets/app.js"></script>
+  <script type="module" src="../../../assets/widgets/widget_core.js"></script><script type="module" src="../../../assets/widgets/t10_00_python_runtime.js"></script>
+</body>
+</html>

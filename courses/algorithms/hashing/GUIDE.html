@@ -1,0 +1,1634 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hashing: Remember What You&#x27;ve Seen — Interview Prep</title>
+  <script>
+    (function () {
+      if (localStorage.getItem("ip-theme") === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+      if (localStorage.getItem("ip-focus") === "1") {
+        document.documentElement.classList.add("is-focus");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../../../assets/style.css">
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+</head>
+<body class="page-doc" data-page-id="courses/algorithms/hashing/GUIDE.html" data-page-meta="{&quot;id&quot;: &quot;courses/algorithms/hashing/GUIDE.html&quot;, &quot;title&quot;: &quot;Hashing: Remember What You&#x27;ve Seen&quot;, &quot;running&quot;: &quot;Algorithms&quot;, &quot;isLesson&quot;: false}" data-search-index="../../../assets/search-index.json" data-root-prefix="../../../">
+  <a class="skip-link" href="#main-content">Skip to reading column</a>
+
+  <header class="top-bar">
+    <div class="top-left">
+      <button type="button" class="icon-btn rail-toggle" data-toggle-rail aria-label="Toggle curriculum rail" aria-expanded="false">
+        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 3.5h12M2 8h12M2 12.5h12"/></svg>
+      </button>
+      <a class="edition-mark" href="../../../index.html">
+        <svg class="reg-mark" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
+          <circle cx="8" cy="8" r="4.2"/>
+          <path d="M8 1v14M1 8h14"/>
+        </svg>
+        <span>INTERVIEW PREP</span>
+      </a>
+    </div>
+
+    <div class="top-center">
+      <span class="running-head">Algorithms</span>
+    </div>
+
+    <div class="top-right">
+      <button type="button" class="bar-btn" data-open-search aria-label="Search curriculum">
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14"/></svg>
+        <span>Index</span>
+        <kbd>/</kbd>
+      </button>
+      <button type="button" class="bar-btn" data-toggle-focus aria-pressed="false" title="Hide side rails for uninterrupted reading">
+        <span>Focus</span>
+      </button>
+      <button type="button" class="bar-btn" data-toggle-theme aria-label="Toggle light and dark theme">
+        <span data-theme-label>Night</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="frame-grid">
+    <aside class="left-rail" id="left-rail">
+      <div class="rail-inner">
+        <nav class="rail-nav" aria-label="Curriculum">
+<div class="rail-section-label">Foundations · 10 Tracks</div>
+<details class="nav-track" data-track="01">
+<summary class="nav-track-head"><span class="nav-key">01</span><span class="nav-track-name">C++</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+<div class="nav-track-body">
+<a class="nav-overview" href="../../01-cpp/README.html" data-page-id="courses/01-cpp/README.html">Track overview</a>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">01</span><span>Compilation, memory, and pointers</span></div>
+<a class="nav-lesson" href="../../01-cpp/01-compilation-memory-and-pointers/01-compilation-and-linking.html" data-page-id="courses/01-cpp/01-compilation-memory-and-pointers/01-compilation-and-linking.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Compilation and Linking</span></a>
+<a class="nav-lesson" href="../../01-cpp/01-compilation-memory-and-pointers/02-memory-pointers-and-references.html" data-page-id="courses/01-cpp/01-compilation-memory-and-pointers/02-memory-pointers-and-references.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Memory, Pointers, and References</span></a>
+<a class="nav-lesson" href="../../01-cpp/01-compilation-memory-and-pointers/03-stack-and-heap.html" data-page-id="courses/01-cpp/01-compilation-memory-and-pointers/03-stack-and-heap.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">03</span><span class="nav-lesson-title">The Stack and the Heap</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">02</span><span>Classes, polymorphism, and templates</span></div>
+<a class="nav-lesson" href="../../01-cpp/02-classes-polymorphism-and-templates/01-classes-constructors-and-destructors.html" data-page-id="courses/01-cpp/02-classes-polymorphism-and-templates/01-classes-constructors-and-destructors.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Classes, Constructors, and Destructors</span></a>
+<a class="nav-lesson" href="../../01-cpp/02-classes-polymorphism-and-templates/02-inheritance-virtual-functions-and-vtables.html" data-page-id="courses/01-cpp/02-classes-polymorphism-and-templates/02-inheritance-virtual-functions-and-vtables.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Inheritance, Virtual Functions, and Vtables</span></a>
+<a class="nav-lesson" href="../../01-cpp/02-classes-polymorphism-and-templates/03-templates-and-lambdas.html" data-page-id="courses/01-cpp/02-classes-polymorphism-and-templates/03-templates-and-lambdas.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">03</span><span class="nav-lesson-title">Templates and Lambdas</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">03</span><span>Types and ownership</span></div>
+<a class="nav-lesson" href="../../01-cpp/03-types-and-ownership/01-undefined-behavior-and-conversions.html" data-page-id="courses/01-cpp/03-types-and-ownership/01-undefined-behavior-and-conversions.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Undefined Behavior and Implicit Conversions</span></a>
+<a class="nav-lesson" href="../../01-cpp/03-types-and-ownership/02-raii-and-special-member-functions.html" data-page-id="courses/01-cpp/03-types-and-ownership/02-raii-and-special-member-functions.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">RAII and the Special Member Functions</span></a>
+<a class="nav-lesson" href="../../01-cpp/03-types-and-ownership/03-smart-pointers-and-views.html" data-page-id="courses/01-cpp/03-types-and-ownership/03-smart-pointers-and-views.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">03</span><span class="nav-lesson-title">Smart Pointers and Non-Owning Views</span></a>
+<a class="nav-lesson" href="../../01-cpp/03-types-and-ownership/04-manual-object-lifetime-and-placement-new.html" data-page-id="courses/01-cpp/03-types-and-ownership/04-manual-object-lifetime-and-placement-new.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">04</span><span class="nav-lesson-title">Manual Object Lifetime and Placement new</span></a>
+<a class="nav-lesson" href="../../01-cpp/03-types-and-ownership/05-casts-constexpr-and-variants.html" data-page-id="courses/01-cpp/03-types-and-ownership/05-casts-constexpr-and-variants.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">05</span><span class="nav-lesson-title">C++ Casts, Compile-Time Evaluation, and std::variant</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">04</span><span>Moves, the STL, and diagnostics</span></div>
+<a class="nav-lesson" href="../../01-cpp/04-moves-stl-and-diagnostics/01-move-semantics-and-forwarding.html" data-page-id="courses/01-cpp/04-moves-stl-and-diagnostics/01-move-semantics-and-forwarding.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Move Semantics and Perfect Forwarding</span></a>
+<a class="nav-lesson" href="../../01-cpp/04-moves-stl-and-diagnostics/02-stl-containers-and-iterators.html" data-page-id="courses/01-cpp/04-moves-stl-and-diagnostics/02-stl-containers-and-iterators.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">STL Containers and Iterators</span></a>
+<a class="nav-lesson" href="../../01-cpp/04-moves-stl-and-diagnostics/03-error-handling-sanitizers-and-debuggers.html" data-page-id="courses/01-cpp/04-moves-stl-and-diagnostics/03-error-handling-sanitizers-and-debuggers.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">03</span><span class="nav-lesson-title">Error Handling, Sanitizers, and Debuggers</span></a>
+</div>
+</div></details>
+<details class="nav-track" data-track="02">
+<summary class="nav-track-head"><span class="nav-key">02</span><span class="nav-track-name">Data Structures and Analysis</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+<div class="nav-track-body">
+<a class="nav-overview" href="../../02-data-structures-and-analysis/README.html" data-page-id="courses/02-data-structures-and-analysis/README.html">Track overview</a>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">01</span><span>Proofs, amortized analysis, and queuing math</span></div>
+<a class="nav-lesson" href="../../02-data-structures-and-analysis/01-proofs-amortized-and-queuing-math/01-powers-logs-and-asymptotics.html" data-page-id="courses/02-data-structures-and-analysis/01-proofs-amortized-and-queuing-math/01-powers-logs-and-asymptotics.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Powers of Two, Logarithms, and Asymptotics</span></a>
+<a class="nav-lesson" href="../../02-data-structures-and-analysis/01-proofs-amortized-and-queuing-math/02-proofs-invariants-and-recurrences.html" data-page-id="courses/02-data-structures-and-analysis/01-proofs-amortized-and-queuing-math/02-proofs-invariants-and-recurrences.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Proofs, Loop Invariants, and Recurrences</span></a>
+<a class="nav-lesson" href="../../02-data-structures-and-analysis/01-proofs-amortized-and-queuing-math/03-amortized-cost-birthday-and-queuing.html" data-page-id="courses/02-data-structures-and-analysis/01-proofs-amortized-and-queuing-math/03-amortized-cost-birthday-and-queuing.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">03</span><span class="nav-lesson-title">Amortized Analysis, Birthday Collisions, and Queuing Math</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">02</span><span>Linear structures and hash tables</span></div>
+<a class="nav-lesson" href="../../02-data-structures-and-analysis/02-linear-structures-and-hash-tables/01-arrays-lists-queues-ring-buffers-and-lru.html" data-page-id="courses/02-data-structures-and-analysis/02-linear-structures-and-hash-tables/01-arrays-lists-queues-ring-buffers-and-lru.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Arrays, Lists, Queues, Ring Buffers, and LRU Caches</span></a>
+<a class="nav-lesson" href="../../02-data-structures-and-analysis/02-linear-structures-and-hash-tables/02-hashing-chaining-and-open-addressing.html" data-page-id="courses/02-data-structures-and-analysis/02-linear-structures-and-hash-tables/02-hashing-chaining-and-open-addressing.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Hashing, Chaining, and Open Addressing</span></a>
+<a class="nav-lesson" href="../../02-data-structures-and-analysis/02-linear-structures-and-hash-tables/03-robin-hood-and-swisstable.html" data-page-id="courses/02-data-structures-and-analysis/02-linear-structures-and-hash-tables/03-robin-hood-and-swisstable.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">03</span><span class="nav-lesson-title">Robin Hood Hashing and SwissTable</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">03</span><span>Trees, heaps, graphs, and probabilistic structures</span></div>
+<a class="nav-lesson" href="../../02-data-structures-and-analysis/03-trees-heaps-graphs-and-probabilistic-structures/01-trees-bsts-balanced-trees-and-heaps.html" data-page-id="courses/02-data-structures-and-analysis/03-trees-heaps-graphs-and-probabilistic-structures/01-trees-bsts-balanced-trees-and-heaps.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Trees, BSTs, Balanced Trees, and Heaps</span></a>
+<a class="nav-lesson" href="../../02-data-structures-and-analysis/03-trees-heaps-graphs-and-probabilistic-structures/02-graphs-tries-and-union-find.html" data-page-id="courses/02-data-structures-and-analysis/03-trees-heaps-graphs-and-probabilistic-structures/02-graphs-tries-and-union-find.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Graphs, Tries, and Union-Find</span></a>
+<a class="nav-lesson" href="../../02-data-structures-and-analysis/03-trees-heaps-graphs-and-probabilistic-structures/03-probabilistic-structures-and-consistent-hashing.html" data-page-id="courses/02-data-structures-and-analysis/03-trees-heaps-graphs-and-probabilistic-structures/03-probabilistic-structures-and-consistent-hashing.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">03</span><span class="nav-lesson-title">Probabilistic Structures and Consistent Hashing</span></a>
+</div>
+</div></details>
+<details class="nav-track" data-track="03">
+<summary class="nav-track-head"><span class="nav-key">03</span><span class="nav-track-name">Architecture and Runtimes</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+<div class="nav-track-body">
+<a class="nav-overview" href="../../03-architecture-and-runtimes/README.html" data-page-id="courses/03-architecture-and-runtimes/README.html">Track overview</a>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">01</span><span>Data representation and memory layout</span></div>
+<a class="nav-lesson" href="../../03-architecture-and-runtimes/01-data-representation-and-memory-layout/01-binary-hex-endianness-and-utf8.html" data-page-id="courses/03-architecture-and-runtimes/01-data-representation-and-memory-layout/01-binary-hex-endianness-and-utf8.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Binary, Hex, Endianness, and UTF-8</span></a>
+<a class="nav-lesson" href="../../03-architecture-and-runtimes/01-data-representation-and-memory-layout/02-twos-complement-and-ieee754.html" data-page-id="courses/03-architecture-and-runtimes/01-data-representation-and-memory-layout/02-twos-complement-and-ieee754.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Two&#x27;s Complement, IEEE 754, and ML Floats</span></a>
+<a class="nav-lesson" href="../../03-architecture-and-runtimes/01-data-representation-and-memory-layout/03-alignment-and-struct-padding.html" data-page-id="courses/03-architecture-and-runtimes/01-data-representation-and-memory-layout/03-alignment-and-struct-padding.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">03</span><span class="nav-lesson-title">Alignment and Struct Padding</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">02</span><span>CPU execution, caches, NUMA, and GPU memory</span></div>
+<a class="nav-lesson" href="../../03-architecture-and-runtimes/02-cpu-execution-caches-numa-and-gpu-memory/01-cpu-pipelines-branch-prediction-and-simd.html" data-page-id="courses/03-architecture-and-runtimes/02-cpu-execution-caches-numa-and-gpu-memory/01-cpu-pipelines-branch-prediction-and-simd.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">CPU Pipelines, Branch Prediction, and SIMD</span></a>
+<a class="nav-lesson" href="../../03-architecture-and-runtimes/02-cpu-execution-caches-numa-and-gpu-memory/02-caches-locality-false-sharing-and-numa.html" data-page-id="courses/03-architecture-and-runtimes/02-cpu-execution-caches-numa-and-gpu-memory/02-caches-locality-false-sharing-and-numa.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Caches, Locality, False Sharing, and NUMA</span></a>
+<a class="nav-lesson" href="../../03-architecture-and-runtimes/02-cpu-execution-caches-numa-and-gpu-memory/03-gpu-memory-and-the-roofline-model.html" data-page-id="courses/03-architecture-and-runtimes/02-cpu-execution-caches-numa-and-gpu-memory/03-gpu-memory-and-the-roofline-model.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">03</span><span class="nav-lesson-title">GPU Memory and the Roofline Model</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">03</span><span>Allocators and memory management</span></div>
+<a class="nav-lesson" href="../../03-architecture-and-runtimes/03-allocators-and-memory-management/01-allocators-arenas-and-slabs.html" data-page-id="courses/03-architecture-and-runtimes/03-allocators-and-memory-management/01-allocators-arenas-and-slabs.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Allocators, Arenas, and Slabs</span></a>
+<a class="nav-lesson" href="../../03-architecture-and-runtimes/03-allocators-and-memory-management/02-garbage-collection.html" data-page-id="courses/03-architecture-and-runtimes/03-allocators-and-memory-management/02-garbage-collection.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Garbage Collection</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">04</span><span>Latency measurement and profiling</span></div>
+<a class="nav-lesson" href="../../03-architecture-and-runtimes/04-latency-measurement-and-profiling/01-percentiles-coordinated-omission-and-benchmarking.html" data-page-id="courses/03-architecture-and-runtimes/04-latency-measurement-and-profiling/01-percentiles-coordinated-omission-and-benchmarking.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Percentiles, Coordinated Omission, and Benchmarking</span></a>
+<a class="nav-lesson" href="../../03-architecture-and-runtimes/04-latency-measurement-and-profiling/02-profiling-and-the-use-method.html" data-page-id="courses/03-architecture-and-runtimes/04-latency-measurement-and-profiling/02-profiling-and-the-use-method.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Profiling, Flame Graphs, and the USE Method</span></a>
+</div>
+</div></details>
+<details class="nav-track" data-track="04">
+<summary class="nav-track-head"><span class="nav-key">04</span><span class="nav-track-name">OS and Concurrency</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+<div class="nav-track-body">
+<a class="nav-overview" href="../../04-os-and-concurrency/README.html" data-page-id="courses/04-os-and-concurrency/README.html">Track overview</a>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">01</span><span>Processes, threads, scheduling, and IPC</span></div>
+<a class="nav-lesson" href="../../04-os-and-concurrency/01-processes-threads-scheduling-and-ipc/01-kernel-syscalls-processes-and-threads.html" data-page-id="courses/04-os-and-concurrency/01-processes-threads-scheduling-and-ipc/01-kernel-syscalls-processes-and-threads.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">The Kernel, System Calls, Processes, and Threads</span></a>
+<a class="nav-lesson" href="../../04-os-and-concurrency/01-processes-threads-scheduling-and-ipc/02-fork-exec-signals-scheduling-and-ipc.html" data-page-id="courses/04-os-and-concurrency/01-processes-threads-scheduling-and-ipc/02-fork-exec-signals-scheduling-and-ipc.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">fork, exec, Signals, Scheduling, and IPC</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">02</span><span>Virtual memory and paging</span></div>
+<a class="nav-lesson" href="../../04-os-and-concurrency/02-virtual-memory-and-paging/01-address-translation-and-page-tables.html" data-page-id="courses/04-os-and-concurrency/02-virtual-memory-and-paging/01-address-translation-and-page-tables.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Address Translation and Page Tables</span></a>
+<a class="nav-lesson" href="../../04-os-and-concurrency/02-virtual-memory-and-paging/02-page-faults-cow-mmap-and-oom.html" data-page-id="courses/04-os-and-concurrency/02-virtual-memory-and-paging/02-page-faults-cow-mmap-and-oom.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Page Faults, Copy-on-Write, mmap, and the OOM Killer</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">03</span><span>Filesystems, the page cache, and durability</span></div>
+<a class="nav-lesson" href="../../04-os-and-concurrency/03-filesystems-page-cache-and-durability/01-files-inodes-fds-and-page-cache.html" data-page-id="courses/04-os-and-concurrency/03-filesystems-page-cache-and-durability/01-files-inodes-fds-and-page-cache.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Files, Inodes, File Descriptors, and the Page Cache</span></a>
+<a class="nav-lesson" href="../../04-os-and-concurrency/03-filesystems-page-cache-and-durability/02-fsync-journaling-and-torn-writes.html" data-page-id="courses/04-os-and-concurrency/03-filesystems-page-cache-and-durability/02-fsync-journaling-and-torn-writes.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">fsync, Journaling, and Torn Writes</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">04</span><span>Concurrency, synchronization, and deadlock</span></div>
+<a class="nav-lesson" href="../../04-os-and-concurrency/04-concurrency-synchronization-and-deadlock/01-races-mutexes-and-condition-variables.html" data-page-id="courses/04-os-and-concurrency/04-concurrency-synchronization-and-deadlock/01-races-mutexes-and-condition-variables.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Races, Mutexes, and Condition Variables</span></a>
+<a class="nav-lesson" href="../../04-os-and-concurrency/04-concurrency-synchronization-and-deadlock/02-futexes-rwlocks-deadlock-and-starvation.html" data-page-id="courses/04-os-and-concurrency/04-concurrency-synchronization-and-deadlock/02-futexes-rwlocks-deadlock-and-starvation.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Futexes, Reader-Writer Locks, Deadlock, and Starvation</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">05</span><span>Atomics, memory models, and lock-free code</span></div>
+<a class="nav-lesson" href="../../04-os-and-concurrency/05-atomics-memory-models-and-lock-free/01-atomics-reordering-and-memory-orders.html" data-page-id="courses/04-os-and-concurrency/05-atomics-memory-models-and-lock-free/01-atomics-reordering-and-memory-orders.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Atomics, Reordering, and Memory Orders</span></a>
+<a class="nav-lesson" href="../../04-os-and-concurrency/05-atomics-memory-models-and-lock-free/02-cas-aba-and-lock-free-reclamation.html" data-page-id="courses/04-os-and-concurrency/05-atomics-memory-models-and-lock-free/02-cas-aba-and-lock-free-reclamation.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Compare-and-Swap, ABA, and Lock-Free Memory Reclamation</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">06</span><span>I/O concurrency and Linux isolation</span></div>
+<a class="nav-lesson" href="../../04-os-and-concurrency/06-io-concurrency-and-linux-isolation/01-event-loops-epoll-and-io-uring.html" data-page-id="courses/04-os-and-concurrency/06-io-concurrency-and-linux-isolation/01-event-loops-epoll-and-io-uring.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Event Loops, epoll, and io_uring</span></a>
+<a class="nav-lesson" href="../../04-os-and-concurrency/06-io-concurrency-and-linux-isolation/02-thread-pools-backpressure-and-isolation.html" data-page-id="courses/04-os-and-concurrency/06-io-concurrency-and-linux-isolation/02-thread-pools-backpressure-and-isolation.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Thread Pools, Backpressure, Coroutines, and Linux Isolation</span></a>
+</div>
+</div></details>
+<details class="nav-track" data-track="05">
+<summary class="nav-track-head"><span class="nav-key">05</span><span class="nav-track-name">Networking and Protocols</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+<div class="nav-track-body">
+<a class="nav-overview" href="../../05-networking-and-protocols/README.html" data-page-id="courses/05-networking-and-protocols/README.html">Track overview</a>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">01</span><span>Network layers, IP routing, and NAT</span></div>
+<a class="nav-lesson" href="../../05-networking-and-protocols/01-network-layers-ip-routing-and-nat/01-packets-layers-arp-and-cidr.html" data-page-id="courses/05-networking-and-protocols/01-network-layers-ip-routing-and-nat/01-packets-layers-arp-and-cidr.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Packets, Layers, ARP, and CIDR</span></a>
+<a class="nav-lesson" href="../../05-networking-and-protocols/01-network-layers-ip-routing-and-nat/02-nat-port-exhaustion-and-mtu.html" data-page-id="courses/05-networking-and-protocols/01-network-layers-ip-routing-and-nat/02-nat-port-exhaustion-and-mtu.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">NAT, Port Exhaustion, and MTU</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">02</span><span>UDP, TCP mechanics, and congestion</span></div>
+<a class="nav-lesson" href="../../05-networking-and-protocols/02-udp-tcp-mechanics-and-congestion/01-udp-tcp-handshake-and-state-machine.html" data-page-id="courses/05-networking-and-protocols/02-udp-tcp-mechanics-and-congestion/01-udp-tcp-handshake-and-state-machine.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">UDP, TCP, the Handshake, and the State Machine</span></a>
+<a class="nav-lesson" href="../../05-networking-and-protocols/02-udp-tcp-mechanics-and-congestion/02-reliability-flow-and-congestion-control.html" data-page-id="courses/05-networking-and-protocols/02-udp-tcp-mechanics-and-congestion/02-reliability-flow-and-congestion-control.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Reliability, Flow Control, and Congestion Control</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">03</span><span>Sockets, partial I/O, and failures</span></div>
+<a class="nav-lesson" href="../../05-networking-and-protocols/03-sockets-partial-io-and-failures/01-socket-lifecycle-partial-io-and-framing.html" data-page-id="courses/05-networking-and-protocols/03-sockets-partial-io-and-failures/01-socket-lifecycle-partial-io-and-framing.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">The Socket Lifecycle, Partial I/O, and Framing</span></a>
+<a class="nav-lesson" href="../../05-networking-and-protocols/03-sockets-partial-io-and-failures/02-failures-timeouts-and-cli-diagnostics.html" data-page-id="courses/05-networking-and-protocols/03-sockets-partial-io-and-failures/02-failures-timeouts-and-cli-diagnostics.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Connection Failures, Timeouts, and CLI Diagnostics</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">04</span><span>DNS, BGP, anycast, and CDNs</span></div>
+<a class="nav-lesson" href="../../05-networking-and-protocols/04-dns-bgp-anycast-and-cdns/01-dns-resolution-and-failure-modes.html" data-page-id="courses/05-networking-and-protocols/04-dns-bgp-anycast-and-cdns/01-dns-resolution-and-failure-modes.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">DNS Resolution and Its Failure Modes</span></a>
+<a class="nav-lesson" href="../../05-networking-and-protocols/04-dns-bgp-anycast-and-cdns/02-bgp-anycast-and-cdns.html" data-page-id="courses/05-networking-and-protocols/04-dns-bgp-anycast-and-cdns/02-bgp-anycast-and-cdns.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">BGP, Anycast, and CDNs</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">05</span><span>HTTP, QUIC, RPC, streaming, and load balancing</span></div>
+<a class="nav-lesson" href="../../05-networking-and-protocols/05-http-quic-rpc-streaming-and-load-balancing/01-http-evolution-grpc-and-streaming.html" data-page-id="courses/05-networking-and-protocols/05-http-quic-rpc-streaming-and-load-balancing/01-http-evolution-grpc-and-streaming.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">HTTP, Its Versions, gRPC, and Streaming</span></a>
+<a class="nav-lesson" href="../../05-networking-and-protocols/05-http-quic-rpc-streaming-and-load-balancing/02-load-balancing-draining-and-rdma.html" data-page-id="courses/05-networking-and-protocols/05-http-quic-rpc-streaming-and-load-balancing/02-load-balancing-draining-and-rdma.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Load Balancing, Graceful Draining, and RDMA</span></a>
+</div>
+</div></details>
+<details class="nav-track" data-track="06">
+<summary class="nav-track-head"><span class="nav-key">06</span><span class="nav-track-name">Databases and Storage</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+<div class="nav-track-body">
+<a class="nav-overview" href="../../06-databases-and-storage/README.html" data-page-id="courses/06-databases-and-storage/README.html">Track overview</a>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">01</span><span>Relational basics, B-trees, and buffer pools</span></div>
+<a class="nav-lesson" href="../../06-databases-and-storage/01-relational-basics-btrees-and-buffer-pools/01-tables-indexes-and-joins.html" data-page-id="courses/06-databases-and-storage/01-relational-basics-btrees-and-buffer-pools/01-tables-indexes-and-joins.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Tables, Indexes, and Joins</span></a>
+<a class="nav-lesson" href="../../06-databases-and-storage/01-relational-basics-btrees-and-buffer-pools/02-slotted-pages-buffer-pools-and-btrees.html" data-page-id="courses/06-databases-and-storage/01-relational-basics-btrees-and-buffer-pools/02-slotted-pages-buffer-pools-and-btrees.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Slotted Pages, Buffer Pools, and B+ Trees</span></a>
+<a class="nav-lesson" href="../../06-databases-and-storage/01-relational-basics-btrees-and-buffer-pools/03-sql-patterns-and-explain-analyze.html" data-page-id="courses/06-databases-and-storage/01-relational-basics-btrees-and-buffer-pools/03-sql-patterns-and-explain-analyze.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">03</span><span class="nav-lesson-title">SQL Patterns and EXPLAIN ANALYZE</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">02</span><span>Transactions, isolation, locking, and MVCC</span></div>
+<a class="nav-lesson" href="../../06-databases-and-storage/02-transactions-isolation-locking-and-mvcc/01-acid-anomalies-and-isolation-levels.html" data-page-id="courses/06-databases-and-storage/02-transactions-isolation-locking-and-mvcc/01-acid-anomalies-and-isolation-levels.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">ACID, Anomalies, and Isolation Levels</span></a>
+<a class="nav-lesson" href="../../06-databases-and-storage/02-transactions-isolation-locking-and-mvcc/02-locking-occ-and-mvcc.html" data-page-id="courses/06-databases-and-storage/02-transactions-isolation-locking-and-mvcc/02-locking-occ-and-mvcc.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Locking, Optimistic Concurrency, and MVCC</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">03</span><span>LSM trees, the WAL, and crash recovery</span></div>
+<a class="nav-lesson" href="../../06-databases-and-storage/03-lsm-trees-wal-and-crash-recovery/01-lsm-trees-compaction-and-amplification.html" data-page-id="courses/06-databases-and-storage/03-lsm-trees-wal-and-crash-recovery/01-lsm-trees-compaction-and-amplification.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">LSM Trees, Compaction, and Amplification</span></a>
+<a class="nav-lesson" href="../../06-databases-and-storage/03-lsm-trees-wal-and-crash-recovery/02-wal-and-crash-recovery.html" data-page-id="courses/06-databases-and-storage/03-lsm-trees-wal-and-crash-recovery/02-wal-and-crash-recovery.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">The Write-Ahead Log and Crash Recovery</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">04</span><span>Object storage, columnar formats, and caching</span></div>
+<a class="nav-lesson" href="../../06-databases-and-storage/04-object-storage-columnar-formats-and-caching/01-storage-types-and-columnar-formats.html" data-page-id="courses/06-databases-and-storage/04-object-storage-columnar-formats-and-caching/01-storage-types-and-columnar-formats.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Storage Types, Columnar Formats, and Specialized Indexes</span></a>
+<a class="nav-lesson" href="../../06-databases-and-storage/04-object-storage-columnar-formats-and-caching/02-caching-patterns-and-stampedes.html" data-page-id="courses/06-databases-and-storage/04-object-storage-columnar-formats-and-caching/02-caching-patterns-and-stampedes.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Caching Patterns, Eviction, and Stampedes</span></a>
+</div>
+</div></details>
+<details class="nav-track" data-track="07">
+<summary class="nav-track-head"><span class="nav-key">07</span><span class="nav-track-name">Distributed Systems</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+<div class="nav-track-body">
+<a class="nav-overview" href="../../07-distributed-systems/README.html" data-page-id="courses/07-distributed-systems/README.html">Track overview</a>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">01</span><span>Distributed basics, clocks, and RPCs</span></div>
+<a class="nav-lesson" href="../../07-distributed-systems/01-distributed-basics-clocks-and-rpcs/01-partial-failure-models-and-clocks.html" data-page-id="courses/07-distributed-systems/01-distributed-basics-clocks-and-rpcs/01-partial-failure-models-and-clocks.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Partial Failure, Failure Models, and Clocks</span></a>
+<a class="nav-lesson" href="../../07-distributed-systems/01-distributed-basics-clocks-and-rpcs/02-retries-idempotency-and-fencing.html" data-page-id="courses/07-distributed-systems/01-distributed-basics-clocks-and-rpcs/02-retries-idempotency-and-fencing.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Retries, Idempotency, and Fencing</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">02</span><span>Replication, quorums, and consistency</span></div>
+<a class="nav-lesson" href="../../07-distributed-systems/02-replication-quorums-and-consistency/01-leader-replication-and-failover.html" data-page-id="courses/07-distributed-systems/02-replication-quorums-and-consistency/01-leader-replication-and-failover.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Leader Replication and Failover</span></a>
+<a class="nav-lesson" href="../../07-distributed-systems/02-replication-quorums-and-consistency/02-leaderless-quorums-and-consistency-models.html" data-page-id="courses/07-distributed-systems/02-replication-quorums-and-consistency/02-leaderless-quorums-and-consistency-models.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Leaderless Quorums and Consistency Models</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">03</span><span>Consensus and coordination</span></div>
+<a class="nav-lesson" href="../../07-distributed-systems/03-consensus-and-coordination/01-raft-leader-election-and-replication.html" data-page-id="courses/07-distributed-systems/03-consensus-and-coordination/01-raft-leader-election-and-replication.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Raft: Leader Election and Log Replication</span></a>
+<a class="nav-lesson" href="../../07-distributed-systems/03-consensus-and-coordination/02-raft-safety-compaction-and-coordination.html" data-page-id="courses/07-distributed-systems/03-consensus-and-coordination/02-raft-safety-compaction-and-coordination.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Raft Safety, Log Compaction, Linearizable Reads, and Coordination</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">04</span><span>Partitioning and distributed transactions</span></div>
+<a class="nav-lesson" href="../../07-distributed-systems/04-partitioning-and-distributed-transactions/01-sharding-rebalancing-and-hot-keys.html" data-page-id="courses/07-distributed-systems/04-partitioning-and-distributed-transactions/01-sharding-rebalancing-and-hot-keys.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Sharding, Rebalancing, and Hot Keys</span></a>
+<a class="nav-lesson" href="../../07-distributed-systems/04-partitioning-and-distributed-transactions/02-distributed-transactions-sagas-and-outbox.html" data-page-id="courses/07-distributed-systems/04-partitioning-and-distributed-transactions/02-distributed-transactions-sagas-and-outbox.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Distributed Transactions, Sagas, and the Outbox</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">05</span><span>Replicated logs and streams</span></div>
+<a class="nav-lesson" href="../../07-distributed-systems/05-replicated-logs-and-streams/01-kafka-and-replicated-logs.html" data-page-id="courses/07-distributed-systems/05-replicated-logs-and-streams/01-kafka-and-replicated-logs.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Kafka and Replicated Logs</span></a>
+<a class="nav-lesson" href="../../07-distributed-systems/05-replicated-logs-and-streams/02-stream-processing-and-delivery-semantics.html" data-page-id="courses/07-distributed-systems/05-replicated-logs-and-streams/02-stream-processing-and-delivery-semantics.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Stream Processing and Delivery Semantics</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">06</span><span>Canonical system teardowns</span></div>
+<a class="nav-lesson" href="../../07-distributed-systems/06-canonical-system-teardowns/01-classic-infra-teardowns.html" data-page-id="courses/07-distributed-systems/06-canonical-system-teardowns/01-classic-infra-teardowns.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Classic Infrastructure Teardowns</span></a>
+</div>
+</div></details>
+<details class="nav-track" data-track="08">
+<summary class="nav-track-head"><span class="nav-key">08</span><span class="nav-track-name">Software Engineering and Resilience</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+<div class="nav-track-body">
+<a class="nav-overview" href="../../08-software-engineering-and-resilience/README.html" data-page-id="courses/08-software-engineering-and-resilience/README.html">Track overview</a>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">01</span><span>Software design and modularity</span></div>
+<a class="nav-lesson" href="../../08-software-engineering-and-resilience/01-software-design-and-modularity/01-deep-modules-and-abstraction.html" data-page-id="courses/08-software-engineering-and-resilience/01-software-design-and-modularity/01-deep-modules-and-abstraction.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Deep Modules and Abstraction</span></a>
+<a class="nav-lesson" href="../../08-software-engineering-and-resilience/01-software-design-and-modularity/02-state-machines-and-error-design.html" data-page-id="courses/08-software-engineering-and-resilience/01-software-design-and-modularity/02-state-machines-and-error-design.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">State Machines, Error Design, and Domain Invariants</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">02</span><span>API contracts and evolution</span></div>
+<a class="nav-lesson" href="../../08-software-engineering-and-resilience/02-api-contracts-and-evolution/01-api-contracts-and-pagination.html" data-page-id="courses/08-software-engineering-and-resilience/02-api-contracts-and-evolution/01-api-contracts-and-pagination.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">API Contracts, Idempotent Mutations, and Pagination</span></a>
+<a class="nav-lesson" href="../../08-software-engineering-and-resilience/02-api-contracts-and-evolution/02-compatibility-and-migrations.html" data-page-id="courses/08-software-engineering-and-resilience/02-api-contracts-and-evolution/02-compatibility-and-migrations.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Compatibility and Zero-Downtime Migrations</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">03</span><span>Testing, verification, and debugging</span></div>
+<a class="nav-lesson" href="../../08-software-engineering-and-resilience/03-testing-verification-and-debugging/01-testing-fakes-and-simulation.html" data-page-id="courses/08-software-engineering-and-resilience/03-testing-verification-and-debugging/01-testing-fakes-and-simulation.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Testing, Fakes, and Deterministic Simulation</span></a>
+<a class="nav-lesson" href="../../08-software-engineering-and-resilience/03-testing-verification-and-debugging/02-debugging-code-review-and-rfcs.html" data-page-id="courses/08-software-engineering-and-resilience/03-testing-verification-and-debugging/02-debugging-code-review-and-rfcs.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Debugging, Code Review, and Design Docs</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">04</span><span>Overload physics and resilience</span></div>
+<a class="nav-lesson" href="../../08-software-engineering-and-resilience/04-overload-physics-and-resilience/01-tail-amplification-and-cascading-failures.html" data-page-id="courses/08-software-engineering-and-resilience/04-overload-physics-and-resilience/01-tail-amplification-and-cascading-failures.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Tail Amplification, Capacity Math, and Cascading Failures</span></a>
+<a class="nav-lesson" href="../../08-software-engineering-and-resilience/04-overload-physics-and-resilience/02-backpressure-shedding-and-rate-limiting.html" data-page-id="courses/08-software-engineering-and-resilience/04-overload-physics-and-resilience/02-backpressure-shedding-and-rate-limiting.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Backpressure, Load Shedding, Rate Limiting, and Circuit Breakers</span></a>
+</div>
+</div></details>
+<details class="nav-track" data-track="09">
+<summary class="nav-track-head"><span class="nav-key">09</span><span class="nav-track-name">Cloud, Observability, and Security</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+<div class="nav-track-body">
+<a class="nav-overview" href="../../09-cloud-observability-and-security/README.html" data-page-id="courses/09-cloud-observability-and-security/README.html">Track overview</a>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">01</span><span>Linux ops, containers, and Kubernetes</span></div>
+<a class="nav-lesson" href="../../09-cloud-observability-and-security/01-linux-ops-containers-and-kubernetes/01-linux-troubleshooting-and-containers.html" data-page-id="courses/09-cloud-observability-and-security/01-linux-ops-containers-and-kubernetes/01-linux-troubleshooting-and-containers.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Linux Troubleshooting and Containers</span></a>
+<a class="nav-lesson" href="../../09-cloud-observability-and-security/01-linux-ops-containers-and-kubernetes/02-kubernetes-probes-and-gpu-scheduling.html" data-page-id="courses/09-cloud-observability-and-security/01-linux-ops-containers-and-kubernetes/02-kubernetes-probes-and-gpu-scheduling.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Kubernetes, Probes, and GPU Scheduling</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">02</span><span>Observability, SLOs, and delivery</span></div>
+<a class="nav-lesson" href="../../09-cloud-observability-and-security/02-observability-slos-and-delivery/01-metrics-logs-traces-and-slos.html" data-page-id="courses/09-cloud-observability-and-security/02-observability-slos-and-delivery/01-metrics-logs-traces-and-slos.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Metrics, Logs, Traces, and SLOs</span></a>
+<a class="nav-lesson" href="../../09-cloud-observability-and-security/02-observability-slos-and-delivery/02-cicd-rollouts-and-postmortems.html" data-page-id="courses/09-cloud-observability-and-security/02-observability-slos-and-delivery/02-cicd-rollouts-and-postmortems.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">CI/CD, Progressive Rollouts, and Postmortems</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">03</span><span>TLS, auth, and backend security</span></div>
+<a class="nav-lesson" href="../../09-cloud-observability-and-security/03-tls-auth-and-backend-security/01-crypto-primitives-tls13-and-mtls.html" data-page-id="courses/09-cloud-observability-and-security/03-tls-auth-and-backend-security/01-crypto-primitives-tls13-and-mtls.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Cryptography Primitives, TLS 1.3, and mTLS</span></a>
+<a class="nav-lesson" href="../../09-cloud-observability-and-security/03-tls-auth-and-backend-security/02-authn-authz-and-owasp-basics.html" data-page-id="courses/09-cloud-observability-and-security/03-tls-auth-and-backend-security/02-authn-authz-and-owasp-basics.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">AuthN, AuthZ, and OWASP Backend Essentials</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">04</span><span>Cloud networking, IAM, and IaC</span></div>
+<a class="nav-lesson" href="../../09-cloud-observability-and-security/04-cloud-networking-iam-and-iac/01-vpc-subnets-routing-and-security.html" data-page-id="courses/09-cloud-observability-and-security/04-cloud-networking-iam-and-iac/01-vpc-subnets-routing-and-security.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">VPC Networking, Subnets, Routing, and Security</span></a>
+<a class="nav-lesson" href="../../09-cloud-observability-and-security/04-cloud-networking-iam-and-iac/02-iam-and-terraform.html" data-page-id="courses/09-cloud-observability-and-security/04-cloud-networking-iam-and-iac/02-iam-and-terraform.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">IAM and Infrastructure as Code (Terraform)</span></a>
+</div>
+</div></details>
+<details class="nav-track" data-track="10">
+<summary class="nav-track-head"><span class="nav-key">10</span><span class="nav-track-name">AI Systems and Inference</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+<div class="nav-track-body">
+<a class="nav-overview" href="../../10-ai-systems-and-inference/README.html" data-page-id="courses/10-ai-systems-and-inference/README.html">Track overview</a>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">00</span><span>Python for AI systems</span></div>
+<a class="nav-lesson" href="../../10-ai-systems-and-inference/00-python-for-ai-systems/01-python-object-model-for-cpp-programmers.html" data-page-id="courses/10-ai-systems-and-inference/00-python-for-ai-systems/01-python-object-model-for-cpp-programmers.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Python&#x27;s Object Model for C++ Programmers</span></a>
+<a class="nav-lesson" href="../../10-ai-systems-and-inference/00-python-for-ai-systems/02-gil-asyncio-and-the-cpp-boundary.html" data-page-id="courses/10-ai-systems-and-inference/00-python-for-ai-systems/02-gil-asyncio-and-the-cpp-boundary.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">The GIL, asyncio, and the C++ Boundary</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">01</span><span>GPU execution and CUDA fundamentals</span></div>
+<a class="nav-lesson" href="../../10-ai-systems-and-inference/01-gpu-execution-and-cuda-fundamentals/01-cuda-execution-model-warps-and-occupancy.html" data-page-id="courses/10-ai-systems-and-inference/01-gpu-execution-and-cuda-fundamentals/01-cuda-execution-model-warps-and-occupancy.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">CUDA Execution Model, Warps, and Occupancy</span></a>
+<a class="nav-lesson" href="../../10-ai-systems-and-inference/01-gpu-execution-and-cuda-fundamentals/02-gpu-memory-coalescing-tiling-and-bank-conflicts.html" data-page-id="courses/10-ai-systems-and-inference/01-gpu-execution-and-cuda-fundamentals/02-gpu-memory-coalescing-tiling-and-bank-conflicts.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">GPU Memory Coalescing, Tiling, and Bank Conflicts</span></a>
+<a class="nav-lesson" href="../../10-ai-systems-and-inference/01-gpu-execution-and-cuda-fundamentals/03-cuda-graphs-and-gpu-profiling.html" data-page-id="courses/10-ai-systems-and-inference/01-gpu-execution-and-cuda-fundamentals/03-cuda-graphs-and-gpu-profiling.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">03</span><span class="nav-lesson-title">CUDA Graphs and GPU Profiling (nsys and ncu)</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">02</span><span>Transformer mechanics, memory, and attention</span></div>
+<a class="nav-lesson" href="../../10-ai-systems-and-inference/02-transformer-mechanics-memory-and-attention/01-math-for-ai-systems-tensors-softmax-and-perplexity.html" data-page-id="courses/10-ai-systems-and-inference/02-transformer-mechanics-memory-and-attention/01-math-for-ai-systems-tensors-softmax-and-perplexity.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Math for AI Systems: Tensors, Matmuls, Softmax, and Perplexity</span></a>
+<a class="nav-lesson" href="../../10-ai-systems-and-inference/02-transformer-mechanics-memory-and-attention/02-transformer-tensors-training-memory-and-checkpointing.html" data-page-id="courses/10-ai-systems-and-inference/02-transformer-mechanics-memory-and-attention/02-transformer-tensors-training-memory-and-checkpointing.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Transformer Tensors, Training Memory, and Checkpointing</span></a>
+<a class="nav-lesson" href="../../10-ai-systems-and-inference/02-transformer-mechanics-memory-and-attention/03-flashattention-and-kv-cache-internals.html" data-page-id="courses/10-ai-systems-and-inference/02-transformer-mechanics-memory-and-attention/03-flashattention-and-kv-cache-internals.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">03</span><span class="nav-lesson-title">FlashAttention and KV-Cache Internals</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">03</span><span>Distributed parallelism and collectives</span></div>
+<a class="nav-lesson" href="../../10-ai-systems-and-inference/03-distributed-parallelism-and-collectives/01-nccl-collectives-and-interconnect-topology.html" data-page-id="courses/10-ai-systems-and-inference/03-distributed-parallelism-and-collectives/01-nccl-collectives-and-interconnect-topology.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">NCCL Collectives and Interconnect Topology</span></a>
+<a class="nav-lesson" href="../../10-ai-systems-and-inference/03-distributed-parallelism-and-collectives/02-data-parallelism-ddp-zero-and-fsdp.html" data-page-id="courses/10-ai-systems-and-inference/03-distributed-parallelism-and-collectives/02-data-parallelism-ddp-zero-and-fsdp.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Data Parallelism: DDP, ZeRO, and FSDP</span></a>
+<a class="nav-lesson" href="../../10-ai-systems-and-inference/03-distributed-parallelism-and-collectives/03-tensor-and-sequence-parallelism.html" data-page-id="courses/10-ai-systems-and-inference/03-distributed-parallelism-and-collectives/03-tensor-and-sequence-parallelism.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">03</span><span class="nav-lesson-title">Tensor Parallelism and Sequence Parallelism</span></a>
+<a class="nav-lesson" href="../../10-ai-systems-and-inference/03-distributed-parallelism-and-collectives/04-pipeline-context-and-expert-parallelism.html" data-page-id="courses/10-ai-systems-and-inference/03-distributed-parallelism-and-collectives/04-pipeline-context-and-expert-parallelism.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">04</span><span class="nav-lesson-title">Pipeline, Context, and Expert Parallelism at 10,000-GPU Scale</span></a>
+<a class="nav-lesson" href="../../10-ai-systems-and-inference/03-distributed-parallelism-and-collectives/05-gpu-cluster-ops-xids-and-nccl-debugging.html" data-page-id="courses/10-ai-systems-and-inference/03-distributed-parallelism-and-collectives/05-gpu-cluster-ops-xids-and-nccl-debugging.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">05</span><span class="nav-lesson-title">GPU Cluster Operations, Xid Errors, and NCCL Debugging</span></a>
+</div>
+<div class="nav-module">
+<div class="nav-module-head"><span class="nav-mod-num">04</span><span>LLM inference serving and optimization</span></div>
+<a class="nav-lesson" href="../../10-ai-systems-and-inference/04-llm-inference-serving-and-optimization/01-prefill-decode-roofline-and-continuous-batching.html" data-page-id="courses/10-ai-systems-and-inference/04-llm-inference-serving-and-optimization/01-prefill-decode-roofline-and-continuous-batching.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">01</span><span class="nav-lesson-title">Prefill, Decode, Continuous Batching, and Chunked Prefill</span></a>
+<a class="nav-lesson" href="../../10-ai-systems-and-inference/04-llm-inference-serving-and-optimization/02-disaggregated-serving-and-goodput.html" data-page-id="courses/10-ai-systems-and-inference/04-llm-inference-serving-and-optimization/02-disaggregated-serving-and-goodput.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">02</span><span class="nav-lesson-title">Disaggregated Serving, P:D Pool Sizing, and Goodput</span></a>
+<a class="nav-lesson" href="../../10-ai-systems-and-inference/04-llm-inference-serving-and-optimization/03-quantization-speculative-decoding-and-lora.html" data-page-id="courses/10-ai-systems-and-inference/04-llm-inference-serving-and-optimization/03-quantization-speculative-decoding-and-lora.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">03</span><span class="nav-lesson-title">Quantization, Speculative Decoding, and Multi-LoRA Serving</span></a>
+<a class="nav-lesson" href="../../10-ai-systems-and-inference/04-llm-inference-serving-and-optimization/04-distributed-serving-kv-routing-and-dynamo.html" data-page-id="courses/10-ai-systems-and-inference/04-llm-inference-serving-and-optimization/04-distributed-serving-kv-routing-and-dynamo.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">04</span><span class="nav-lesson-title">Distributed LLM Serving, KV-Aware Routing, and NVIDIA Dynamo</span></a>
+<a class="nav-lesson" href="../../10-ai-systems-and-inference/04-llm-inference-serving-and-optimization/05-inference-engine-internals-and-structured-decoding.html" data-page-id="courses/10-ai-systems-and-inference/04-llm-inference-serving-and-optimization/05-inference-engine-internals-and-structured-decoding.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-num">05</span><span class="nav-lesson-title">Inference Engine Runtime Internals and Structured Decoding</span></a>
+</div>
+</div></details>
+<div class="rail-section-label rail-section-spaced">Practice Arenas</div>
+<details class="nav-track" open>
+<summary class="nav-track-head is-current-track"><span class="nav-key">A1</span><span class="nav-track-name">Algorithms</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+<div class="nav-track-body">
+<a class="nav-overview" href="../README.html" data-page-id="courses/algorithms/README.html">Arena guide</a>
+<a class="nav-lesson" href="../backtracking/GUIDE.html" data-page-id="courses/algorithms/backtracking/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Backtracking — Guide</span></a>
+<a class="nav-lesson" href="../backtracking/PRACTICE.html" data-page-id="courses/algorithms/backtracking/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Backtracking — Practice</span></a>
+<a class="nav-lesson" href="../binary-search/GUIDE.html" data-page-id="courses/algorithms/binary-search/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Binary Search — Guide</span></a>
+<a class="nav-lesson" href="../binary-search/PRACTICE.html" data-page-id="courses/algorithms/binary-search/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Binary Search — Practice</span></a>
+<a class="nav-lesson" href="../bits/GUIDE.html" data-page-id="courses/algorithms/bits/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Bits — Guide</span></a>
+<a class="nav-lesson" href="../bits/PRACTICE.html" data-page-id="courses/algorithms/bits/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Bits — Practice</span></a>
+<a class="nav-lesson" href="../cyclic-sort/GUIDE.html" data-page-id="courses/algorithms/cyclic-sort/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Cyclic Sort — Guide</span></a>
+<a class="nav-lesson" href="../cyclic-sort/PRACTICE.html" data-page-id="courses/algorithms/cyclic-sort/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Cyclic Sort — Practice</span></a>
+<a class="nav-lesson" href="../divide-and-conquer/GUIDE.html" data-page-id="courses/algorithms/divide-and-conquer/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Divide And Conquer — Guide</span></a>
+<a class="nav-lesson" href="../divide-and-conquer/PRACTICE.html" data-page-id="courses/algorithms/divide-and-conquer/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Divide And Conquer — Practice</span></a>
+<a class="nav-lesson" href="../dynamic-programming/README.html" data-page-id="courses/algorithms/dynamic-programming/README.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming</span></a>
+<a class="nav-lesson" href="../dynamic-programming/bitmask/GUIDE.html" data-page-id="courses/algorithms/dynamic-programming/bitmask/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming / Bitmask — Guide</span></a>
+<a class="nav-lesson" href="../dynamic-programming/bitmask/PRACTICE.html" data-page-id="courses/algorithms/dynamic-programming/bitmask/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming / Bitmask — Practice</span></a>
+<a class="nav-lesson" href="../dynamic-programming/grid/GUIDE.html" data-page-id="courses/algorithms/dynamic-programming/grid/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming / Grid — Guide</span></a>
+<a class="nav-lesson" href="../dynamic-programming/grid/PRACTICE.html" data-page-id="courses/algorithms/dynamic-programming/grid/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming / Grid — Practice</span></a>
+<a class="nav-lesson" href="../dynamic-programming/interval/GUIDE.html" data-page-id="courses/algorithms/dynamic-programming/interval/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming / Interval — Guide</span></a>
+<a class="nav-lesson" href="../dynamic-programming/interval/PRACTICE.html" data-page-id="courses/algorithms/dynamic-programming/interval/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming / Interval — Practice</span></a>
+<a class="nav-lesson" href="../dynamic-programming/knapsack/GUIDE.html" data-page-id="courses/algorithms/dynamic-programming/knapsack/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming / Knapsack — Guide</span></a>
+<a class="nav-lesson" href="../dynamic-programming/knapsack/PRACTICE.html" data-page-id="courses/algorithms/dynamic-programming/knapsack/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming / Knapsack — Practice</span></a>
+<a class="nav-lesson" href="../dynamic-programming/linear/GUIDE.html" data-page-id="courses/algorithms/dynamic-programming/linear/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming / Linear — Guide</span></a>
+<a class="nav-lesson" href="../dynamic-programming/linear/PRACTICE.html" data-page-id="courses/algorithms/dynamic-programming/linear/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming / Linear — Practice</span></a>
+<a class="nav-lesson" href="../dynamic-programming/state-machine/GUIDE.html" data-page-id="courses/algorithms/dynamic-programming/state-machine/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming / State Machine — Guide</span></a>
+<a class="nav-lesson" href="../dynamic-programming/state-machine/PRACTICE.html" data-page-id="courses/algorithms/dynamic-programming/state-machine/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming / State Machine — Practice</span></a>
+<a class="nav-lesson" href="../dynamic-programming/two-sequences/GUIDE.html" data-page-id="courses/algorithms/dynamic-programming/two-sequences/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming / Two Sequences — Guide</span></a>
+<a class="nav-lesson" href="../dynamic-programming/two-sequences/PRACTICE.html" data-page-id="courses/algorithms/dynamic-programming/two-sequences/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Dynamic Programming / Two Sequences — Practice</span></a>
+<a class="nav-lesson" href="../graphs/README.html" data-page-id="courses/algorithms/graphs/README.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Graphs</span></a>
+<a class="nav-lesson" href="../graphs/bfs/GUIDE.html" data-page-id="courses/algorithms/graphs/bfs/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Graphs / Bfs — Guide</span></a>
+<a class="nav-lesson" href="../graphs/bfs/PRACTICE.html" data-page-id="courses/algorithms/graphs/bfs/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Graphs / Bfs — Practice</span></a>
+<a class="nav-lesson" href="../graphs/dfs/GUIDE.html" data-page-id="courses/algorithms/graphs/dfs/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Graphs / Dfs — Guide</span></a>
+<a class="nav-lesson" href="../graphs/dfs/PRACTICE.html" data-page-id="courses/algorithms/graphs/dfs/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Graphs / Dfs — Practice</span></a>
+<a class="nav-lesson" href="../graphs/euler-path/GUIDE.html" data-page-id="courses/algorithms/graphs/euler-path/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Graphs / Euler Path — Guide</span></a>
+<a class="nav-lesson" href="../graphs/euler-path/PRACTICE.html" data-page-id="courses/algorithms/graphs/euler-path/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Graphs / Euler Path — Practice</span></a>
+<a class="nav-lesson" href="../graphs/shortest-paths/GUIDE.html" data-page-id="courses/algorithms/graphs/shortest-paths/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Graphs / Shortest Paths — Guide</span></a>
+<a class="nav-lesson" href="../graphs/shortest-paths/PRACTICE.html" data-page-id="courses/algorithms/graphs/shortest-paths/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Graphs / Shortest Paths — Practice</span></a>
+<a class="nav-lesson" href="../graphs/topological-sort/GUIDE.html" data-page-id="courses/algorithms/graphs/topological-sort/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Graphs / Topological Sort — Guide</span></a>
+<a class="nav-lesson" href="../graphs/topological-sort/PRACTICE.html" data-page-id="courses/algorithms/graphs/topological-sort/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Graphs / Topological Sort — Practice</span></a>
+<a class="nav-lesson" href="../graphs/union-find/GUIDE.html" data-page-id="courses/algorithms/graphs/union-find/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Graphs / Union Find — Guide</span></a>
+<a class="nav-lesson" href="../graphs/union-find/PRACTICE.html" data-page-id="courses/algorithms/graphs/union-find/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Graphs / Union Find — Practice</span></a>
+<a class="nav-lesson" href="../greedy/GUIDE.html" data-page-id="courses/algorithms/greedy/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Greedy — Guide</span></a>
+<a class="nav-lesson" href="../greedy/PRACTICE.html" data-page-id="courses/algorithms/greedy/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Greedy — Practice</span></a>
+<a class="nav-lesson is-active" href="GUIDE.html" data-page-id="courses/algorithms/hashing/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Hashing — Guide</span></a>
+<a class="nav-lesson" href="PRACTICE.html" data-page-id="courses/algorithms/hashing/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Hashing — Practice</span></a>
+<a class="nav-lesson" href="../heaps/README.html" data-page-id="courses/algorithms/heaps/README.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Heaps</span></a>
+<a class="nav-lesson" href="../heaps/top-k/GUIDE.html" data-page-id="courses/algorithms/heaps/top-k/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Heaps / Top K — Guide</span></a>
+<a class="nav-lesson" href="../heaps/top-k/PRACTICE.html" data-page-id="courses/algorithms/heaps/top-k/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Heaps / Top K — Practice</span></a>
+<a class="nav-lesson" href="../heaps/two-heaps/GUIDE.html" data-page-id="courses/algorithms/heaps/two-heaps/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Heaps / Two Heaps — Guide</span></a>
+<a class="nav-lesson" href="../heaps/two-heaps/PRACTICE.html" data-page-id="courses/algorithms/heaps/two-heaps/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Heaps / Two Heaps — Practice</span></a>
+<a class="nav-lesson" href="../intervals/GUIDE.html" data-page-id="courses/algorithms/intervals/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Intervals — Guide</span></a>
+<a class="nav-lesson" href="../intervals/PRACTICE.html" data-page-id="courses/algorithms/intervals/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Intervals — Practice</span></a>
+<a class="nav-lesson" href="../linked-lists/README.html" data-page-id="courses/algorithms/linked-lists/README.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Linked Lists</span></a>
+<a class="nav-lesson" href="../linked-lists/fast-slow/GUIDE.html" data-page-id="courses/algorithms/linked-lists/fast-slow/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Linked Lists / Fast Slow — Guide</span></a>
+<a class="nav-lesson" href="../linked-lists/fast-slow/PRACTICE.html" data-page-id="courses/algorithms/linked-lists/fast-slow/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Linked Lists / Fast Slow — Practice</span></a>
+<a class="nav-lesson" href="../linked-lists/rewiring/GUIDE.html" data-page-id="courses/algorithms/linked-lists/rewiring/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Linked Lists / Rewiring — Guide</span></a>
+<a class="nav-lesson" href="../linked-lists/rewiring/PRACTICE.html" data-page-id="courses/algorithms/linked-lists/rewiring/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Linked Lists / Rewiring — Practice</span></a>
+<a class="nav-lesson" href="../math/GUIDE.html" data-page-id="courses/algorithms/math/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Math — Guide</span></a>
+<a class="nav-lesson" href="../math/PRACTICE.html" data-page-id="courses/algorithms/math/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Math — Practice</span></a>
+<a class="nav-lesson" href="../matrix/GUIDE.html" data-page-id="courses/algorithms/matrix/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Matrix — Guide</span></a>
+<a class="nav-lesson" href="../matrix/PRACTICE.html" data-page-id="courses/algorithms/matrix/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Matrix — Practice</span></a>
+<a class="nav-lesson" href="../prefix-sums/GUIDE.html" data-page-id="courses/algorithms/prefix-sums/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Prefix Sums — Guide</span></a>
+<a class="nav-lesson" href="../prefix-sums/PRACTICE.html" data-page-id="courses/algorithms/prefix-sums/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Prefix Sums — Practice</span></a>
+<a class="nav-lesson" href="../range-queries/GUIDE.html" data-page-id="courses/algorithms/range-queries/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Range Queries — Guide</span></a>
+<a class="nav-lesson" href="../range-queries/PRACTICE.html" data-page-id="courses/algorithms/range-queries/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Range Queries — Practice</span></a>
+<a class="nav-lesson" href="../sliding-window/GUIDE.html" data-page-id="courses/algorithms/sliding-window/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Sliding Window — Guide</span></a>
+<a class="nav-lesson" href="../sliding-window/PRACTICE.html" data-page-id="courses/algorithms/sliding-window/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Sliding Window — Practice</span></a>
+<a class="nav-lesson" href="../sorting/GUIDE.html" data-page-id="courses/algorithms/sorting/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Sorting — Guide</span></a>
+<a class="nav-lesson" href="../sorting/PRACTICE.html" data-page-id="courses/algorithms/sorting/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Sorting — Practice</span></a>
+<a class="nav-lesson" href="../stack/README.html" data-page-id="courses/algorithms/stack/README.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Stack</span></a>
+<a class="nav-lesson" href="../stack/matching/GUIDE.html" data-page-id="courses/algorithms/stack/matching/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Stack / Matching — Guide</span></a>
+<a class="nav-lesson" href="../stack/matching/PRACTICE.html" data-page-id="courses/algorithms/stack/matching/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Stack / Matching — Practice</span></a>
+<a class="nav-lesson" href="../stack/monotonic/GUIDE.html" data-page-id="courses/algorithms/stack/monotonic/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Stack / Monotonic — Guide</span></a>
+<a class="nav-lesson" href="../stack/monotonic/PRACTICE.html" data-page-id="courses/algorithms/stack/monotonic/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Stack / Monotonic — Practice</span></a>
+<a class="nav-lesson" href="../trees/README.html" data-page-id="courses/algorithms/trees/README.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Trees</span></a>
+<a class="nav-lesson" href="../trees/level-order/GUIDE.html" data-page-id="courses/algorithms/trees/level-order/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Trees / Level Order — Guide</span></a>
+<a class="nav-lesson" href="../trees/level-order/PRACTICE.html" data-page-id="courses/algorithms/trees/level-order/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Trees / Level Order — Practice</span></a>
+<a class="nav-lesson" href="../trees/recursion/GUIDE.html" data-page-id="courses/algorithms/trees/recursion/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Trees / Recursion — Guide</span></a>
+<a class="nav-lesson" href="../trees/recursion/PRACTICE.html" data-page-id="courses/algorithms/trees/recursion/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Trees / Recursion — Practice</span></a>
+<a class="nav-lesson" href="../trie/GUIDE.html" data-page-id="courses/algorithms/trie/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Trie — Guide</span></a>
+<a class="nav-lesson" href="../trie/PRACTICE.html" data-page-id="courses/algorithms/trie/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Trie — Practice</span></a>
+<a class="nav-lesson" href="../two-pointers/README.html" data-page-id="courses/algorithms/two-pointers/README.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Two Pointers</span></a>
+<a class="nav-lesson" href="../two-pointers/opposite-ends/GUIDE.html" data-page-id="courses/algorithms/two-pointers/opposite-ends/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Two Pointers / Opposite Ends — Guide</span></a>
+<a class="nav-lesson" href="../two-pointers/opposite-ends/PRACTICE.html" data-page-id="courses/algorithms/two-pointers/opposite-ends/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Two Pointers / Opposite Ends — Practice</span></a>
+<a class="nav-lesson" href="../two-pointers/read-write/GUIDE.html" data-page-id="courses/algorithms/two-pointers/read-write/GUIDE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Two Pointers / Read Write — Guide</span></a>
+<a class="nav-lesson" href="../two-pointers/read-write/PRACTICE.html" data-page-id="courses/algorithms/two-pointers/read-write/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Two Pointers / Read Write — Practice</span></a>
+</div></details>
+<details class="nav-track">
+<summary class="nav-track-head"><span class="nav-key">A2</span><span class="nav-track-name">Practical Coding &amp; LLD</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+<div class="nav-track-body">
+<a class="nav-overview" href="../../practical-coding/README.html" data-page-id="courses/practical-coding/README.html">Arena guide</a>
+<a class="nav-lesson" href="../../practical-coding/PRACTICE.html" data-page-id="courses/practical-coding/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Practical Coding Practice</span></a>
+<a class="nav-lesson" href="../../practical-coding/patterns/01-state-machines-and-invariants.html" data-page-id="courses/practical-coding/patterns/01-state-machines-and-invariants.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">State Machines and Invariants</span></a>
+<a class="nav-lesson" href="../../practical-coding/patterns/02-concurrency-and-thread-safe-classes.html" data-page-id="courses/practical-coding/patterns/02-concurrency-and-thread-safe-classes.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Concurrency and Thread-Safe Classes</span></a>
+<a class="nav-lesson" href="../../practical-coding/patterns/03-extensibility-and-pragmatic-patterns.html" data-page-id="courses/practical-coding/patterns/03-extensibility-and-pragmatic-patterns.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Extensibility and Pragmatic Patterns</span></a>
+<a class="nav-lesson" href="../../practical-coding/patterns/04-time-expiry-and-scheduling.html" data-page-id="courses/practical-coding/patterns/04-time-expiry-and-scheduling.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Time, Expiry, and Scheduling</span></a>
+<a class="nav-lesson" href="../../practical-coding/patterns/05-in-memory-indexing-and-transactions.html" data-page-id="courses/practical-coding/patterns/05-in-memory-indexing-and-transactions.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">In-Memory Indexing and Transactions</span></a>
+<a class="nav-lesson" href="../../practical-coding/patterns/06-debugging-and-refactoring-playbook.html" data-page-id="courses/practical-coding/patterns/06-debugging-and-refactoring-playbook.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Debugging and Refactoring Playbook</span></a>
+<a class="nav-lesson" href="../../practical-coding/problems/01-in-memory-kv-transactions.html" data-page-id="courses/practical-coding/problems/01-in-memory-kv-transactions.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">In-Memory Key-Value Store With Transactions and TTL</span></a>
+<a class="nav-lesson" href="../../practical-coding/problems/02-in-memory-filesystem.html" data-page-id="courses/practical-coding/problems/02-in-memory-filesystem.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">In-Memory Filesystem</span></a>
+<a class="nav-lesson" href="../../practical-coding/problems/03-thread-safe-task-scheduler.html" data-page-id="courses/practical-coding/problems/03-thread-safe-task-scheduler.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Thread-Safe Task Scheduler</span></a>
+<a class="nav-lesson" href="../../practical-coding/problems/04-in-memory-pubsub-broker.html" data-page-id="courses/practical-coding/problems/04-in-memory-pubsub-broker.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">In-Memory Pub-Sub Broker</span></a>
+<a class="nav-lesson" href="../../practical-coding/problems/05-rate-limiter-library.html" data-page-id="courses/practical-coding/problems/05-rate-limiter-library.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Rate Limiter Library</span></a>
+<a class="nav-lesson" href="../../practical-coding/problems/06-spreadsheet-engine.html" data-page-id="courses/practical-coding/problems/06-spreadsheet-engine.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Spreadsheet Engine</span></a>
+<a class="nav-lesson" href="../../practical-coding/problems/07-parking-lot-and-booking-engine.html" data-page-id="courses/practical-coding/problems/07-parking-lot-and-booking-engine.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Parking Lot and Booking Engine</span></a>
+<a class="nav-lesson" href="../../practical-coding/problems/08-lru-lfu-cache-engine.html" data-page-id="courses/practical-coding/problems/08-lru-lfu-cache-engine.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">LRU and LFU Cache Engine</span></a>
+</div></details>
+<details class="nav-track">
+<summary class="nav-track-head"><span class="nav-key">A3</span><span class="nav-track-name">System Design</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+<div class="nav-track-body">
+<a class="nav-overview" href="../../system-design/README.html" data-page-id="courses/system-design/README.html">Arena guide</a>
+<a class="nav-lesson" href="../../system-design/PRACTICE.html" data-page-id="courses/system-design/PRACTICE.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">System Design Practice</span></a>
+<a class="nav-lesson" href="../../system-design/patterns/01-scaling-reads.html" data-page-id="courses/system-design/patterns/01-scaling-reads.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Scaling Reads</span></a>
+<a class="nav-lesson" href="../../system-design/patterns/02-scaling-writes.html" data-page-id="courses/system-design/patterns/02-scaling-writes.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Scaling Writes</span></a>
+<a class="nav-lesson" href="../../system-design/patterns/03-handling-contention.html" data-page-id="courses/system-design/patterns/03-handling-contention.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Handling Contention</span></a>
+<a class="nav-lesson" href="../../system-design/patterns/04-real-time-updates.html" data-page-id="courses/system-design/patterns/04-real-time-updates.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Real-Time Updates</span></a>
+<a class="nav-lesson" href="../../system-design/patterns/05-large-blobs-and-media.html" data-page-id="courses/system-design/patterns/05-large-blobs-and-media.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Large Blobs and Media</span></a>
+<a class="nav-lesson" href="../../system-design/patterns/06-async-workflows-and-jobs.html" data-page-id="courses/system-design/patterns/06-async-workflows-and-jobs.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Async Workflows and Jobs</span></a>
+<a class="nav-lesson" href="../../system-design/patterns/07-high-fanout-feeds.html" data-page-id="courses/system-design/patterns/07-high-fanout-feeds.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">High-Fanout Feeds</span></a>
+<a class="nav-lesson" href="../../system-design/patterns/08-search-typeahead-and-geo.html" data-page-id="courses/system-design/patterns/08-search-typeahead-and-geo.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Search, Typeahead, and Geo</span></a>
+<a class="nav-lesson" href="../../system-design/patterns/09-llm-serving-and-rag.html" data-page-id="courses/system-design/patterns/09-llm-serving-and-rag.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">LLM Serving and RAG</span></a>
+<a class="nav-lesson" href="../../system-design/problems/01-url-shortener.html" data-page-id="courses/system-design/problems/01-url-shortener.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">URL Shortener</span></a>
+<a class="nav-lesson" href="../../system-design/problems/02-rate-limiter.html" data-page-id="courses/system-design/problems/02-rate-limiter.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Distributed Rate Limiter</span></a>
+<a class="nav-lesson" href="../../system-design/problems/03-payments-ledger.html" data-page-id="courses/system-design/problems/03-payments-ledger.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Payments Double-Entry Ledger</span></a>
+<a class="nav-lesson" href="../../system-design/problems/04-llm-inference-serving.html" data-page-id="courses/system-design/problems/04-llm-inference-serving.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Multi-Node LLM Inference Serving</span></a>
+<a class="nav-lesson" href="../../system-design/problems/05-distributed-scheduler.html" data-page-id="courses/system-design/problems/05-distributed-scheduler.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Distributed Task and Cron Scheduler</span></a>
+<a class="nav-lesson" href="../../system-design/problems/06-active-active-payments.html" data-page-id="courses/system-design/problems/06-active-active-payments.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Multi-Region Active-Active Payment Authorization</span></a>
+<a class="nav-lesson" href="../../system-design/problems/07-enterprise-rag.html" data-page-id="courses/system-design/problems/07-enterprise-rag.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Enterprise RAG and Semantic Search</span></a>
+<a class="nav-lesson" href="../../system-design/problems/08-model-weight-distribution.html" data-page-id="courses/system-design/problems/08-model-weight-distribution.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Model-Weight and Artifact Distribution</span></a>
+<a class="nav-lesson" href="../../system-design/problems/09-news-feed.html" data-page-id="courses/system-design/problems/09-news-feed.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">News Feed</span></a>
+<a class="nav-lesson" href="../../system-design/problems/10-chat-system.html" data-page-id="courses/system-design/problems/10-chat-system.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Chat System</span></a>
+<a class="nav-lesson" href="../../system-design/problems/11-ticket-booking.html" data-page-id="courses/system-design/problems/11-ticket-booking.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Ticket Booking</span></a>
+<a class="nav-lesson" href="../../system-design/problems/12-search-autocomplete.html" data-page-id="courses/system-design/problems/12-search-autocomplete.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Search Autocomplete</span></a>
+<a class="nav-lesson" href="../../system-design/technologies.html" data-page-id="courses/system-design/technologies.html"><span class="visit-tick" aria-hidden="true"></span><span class="nav-lesson-title">Technologies</span></a>
+</div></details>
+<div class="rail-section-label rail-section-spaced">Reference</div>
+<a class="nav-ref-link" href="../../../roadmap.html">Roadmap</a>
+<a class="nav-ref-link" href="../../../resources/README.html">Books & Resources</a>
+</nav>
+      </div>
+    </aside>
+
+    <main class="reading-column" id="main-content" tabindex="-1">
+      <div class="reading-inner">
+        <header class="doc-header"><h1>Hashing: Remember What You&#x27;ve Seen</h1><div class="rubric-divider" aria-hidden="true"><span class="rubric-rule"></span><svg class="rubric-cross" viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M7 1v12M1 7h12"/><circle cx="7" cy="7" r="1.6" fill="currentColor" stroke="none"/></svg><span class="rubric-rule"></span></div></header><article class="prose"><h2 id="the-whole-idea">The whole idea</h2>
+<p>A hash map remembers every element already passed. Each new element asks it one question in O(1), instead of searching everything before it.</p>
+<p>Here the scan looks for a value whose negative appeared earlier, in <code>{-1, 2, -3, 3}</code>, one column per step:</p>
+<div class="code-frame" data-lang="text"><div class="code-bar"><span class="code-lang">text</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>nums:     -1      2        -3          3
+need:      1     -2         3         -3
+seen:     {}    {-1}     {-1, 2}   {-1, 2, -3}
+found:    no     no        no         yes</code></pre></div>
+<p>Brute force compares all 6 pairs. This scan does one lookup per element.</p>
+<p><strong>Which earlier element is this one's partner, and what key do they share?</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seen</td>
+<td>The map or set of the elements already passed</td>
+</tr>
+<tr>
+<td>Partner</td>
+<td>An element that pairs with the current one under the problem's condition</td>
+</tr>
+<tr>
+<td><code>key(i)</code></td>
+<td>The key element i is stored under</td>
+</tr>
+<tr>
+<td><code>need(i)</code></td>
+<td>The key element i looks up: the key its partner is stored under</td>
+</tr>
+<tr>
+<td>Value</td>
+<td>What a lookup gets back: an index, a count, or a list</td>
+</tr>
+<tr>
+<td>Lookup</td>
+<td>Asking the map for one key: O(1) on average</td>
+</tr>
+<tr>
+<td>Canonical key</td>
+<td>A form every member of a group produces, like a word's sorted letters</td>
+</tr>
+<tr>
+<td>Fill first</td>
+<td>Store a whole collection before the loop starts</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="part-1-intuition">Part 1: Intuition</h2>
+<h3 id="the-coat-check">The coat check</h3>
+<p>At a coat check, you hand over your coat and get a numbered ticket. When you come back, nobody searches the racks. The number says exactly where your coat is.</p>
+<p>A hash map is that coat check. Storing an element under its key hands in the coat. Looking up a key asks for it back without a search.</p>
+<h3 id="what-made-it-work">What made it work</h3>
+<ol>
+<li><strong>Brute force rescans the same earlier elements for every new one.</strong> Element 3 compares itself with <code>-1</code>, <code>2</code>, and <code>-3</code>. Element 4 compares itself with all of those again. The earlier elements never change, and only those with the right key matter.</li>
+<li><strong>A hash goes straight to a key.</strong> The hash function turns a key into a location. So asking "is it here?" doesn't depend on how much is stored.</li>
+<li><strong>Each pair needs only its earlier element stored.</strong> By the time the second element of a pair arrives, the first is already in the map. So one pass finds every pair.</li>
+</ol>
+<p>Point 2 works only for equal keys. A hash finds <code>-3</code> exactly, but it can't find "anything smaller than 3" (Step 2).</p>
+<h2 id="part-2-the-template-and-the-routine">Part 2: The template and the routine</h2>
+<h3 id="the-template">The template</h3>
+<div class="code-frame" data-lang="cpp"><div class="code-bar"><span class="code-lang">cpp</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-cpp">unordered_map&lt;K, V&gt; seen;
+for (int i = 0; i &lt; n; i++) {
+    auto it = seen.find(need(i));                  // look for a partner
+    if (it != seen.end()) record(it-&gt;second, i);
+    store(seen[key(i)], i);                        // then store i
+}</code></pre></div>
+<p>You never edit this loop. Each problem only chooses <code>key</code>, <code>need</code>, what the value holds, and the record line. When the value holds nothing, <code>seen</code> is a set.</p>
+<p>When element i looks, <code>seen</code> holds exactly the elements before i, each under its key. So each pair <code>j &lt; i</code> is found once. It's found by i, because j is already stored. It isn't found by j, because i wasn't stored yet.</p>
+<h3 id="the-routine">The routine</h3>
+<ol>
+<li><strong>Setup.</strong> Write the brute force. What does its inner loop search for? What does <code>seen</code> hold before the loop?</li>
+<li><strong>Key piece.</strong> Write the partner condition as <code>key(j) == need(i)</code>. Choose what the value holds.</li>
+<li><strong>Picture.</strong> Write <code>seen</code> before each lookup.</li>
+<li><strong>Template.</strong> Paste it, and choose the record and store lines.</li>
+<li><strong>Result check.</strong> What if nothing matches? Which copy of a repeated key did the map keep?</li>
+</ol>
+<p>Before any code, fill in one sentence:</p>
+<div class="code-frame" data-lang="cpp"><div class="code-bar"><span class="code-lang">cpp</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-cpp">// Partners satisfy ___, so element i is stored under ___, looks up ___, and gets back ___.</code></pre></div>
+<h3 id="one-run">One run</h3>
+<p><a href="https://leetcode.com/problems/largest-positive-integer-that-exists-with-its-negative/" target="_blank" rel="noopener">LeetCode 2441</a>: Return the largest positive <code>k</code> such that <code>-k</code> is also in the array, or -1. No value is 0.
+<code>nums = {-1, 2, -3, 3}</code></p>
+<ol>
+<li><strong>Setup.</strong> Brute force: for each <code>j</code>, search every earlier <code>i</code> for <code>nums[i] == -nums[j]</code>. <code>seen</code> starts empty.</li>
+<li><strong>Key piece.</strong> Partners satisfy <code>x + y == 0</code>, so <code>key = x</code> and <code>need = -x</code>. Only presence matters, so <code>seen</code> is a set.</li>
+<li>
+<p><strong>Picture.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>i</th>
+<th>x</th>
+<th>need</th>
+<th>seen before looking</th>
+<th>found?</th>
+<th>best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>-1</td>
+<td>1</td>
+<td>{}</td>
+<td>no</td>
+<td>-1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>-2</td>
+<td>{-1}</td>
+<td>no</td>
+<td>-1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>-3</td>
+<td>3</td>
+<td>{-1, 2}</td>
+<td>no</td>
+<td>-1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>-3</td>
+<td>{-1, 2, -3}</td>
+<td>yes</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p><strong>Template.</strong> Record <code>best = max(best, abs(x))</code>.</p>
+<div class="code-frame" data-lang="cpp"><div class="code-bar"><span class="code-lang">cpp</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-cpp">int findMaxK(vector&lt;int&gt;&amp; nums) {
+    unordered_set&lt;int&gt; seen;
+    int best = -1;
+    for (int x : nums) {
+        if (seen.count(-x)) best = max(best, abs(x));
+        seen.insert(x);
+    }
+    return best;
+}</code></pre></div>
+</li>
+<li>
+<p><strong>Result check.</strong> The answer is 3. With no pair, <code>best</code> stays -1, which the problem asks for.</p>
+</li>
+</ol>
+<blockquote>
+<p>Partners satisfy <code>x + y == 0</code>, so element i is stored under <code>x</code>, looks up <code>-x</code>, and gets back nothing: a set is enough.</p>
+</blockquote>
+<h2 id="part-3-the-routine-step-by-step">Part 3: The routine, step by step</h2>
+<h3 id="step-1-setup">Step 1: Setup</h3>
+<h4 id="find-the-inner-search">Find the inner search</h4>
+<p>The inner loop of the brute force is the search the map replaces, so start there:</p>
+<div class="code-frame" data-lang="cpp"><div class="code-bar"><span class="code-lang">cpp</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-cpp">for (int j = 0; j &lt; n; j++)
+    for (int i = 0; i &lt; j; i++)
+        if (nums[i] == -nums[j]) ...</code></pre></div>
+<p>The <code>if</code> is the partner condition. Step 2 turns it into a key.</p>
+<h4 id="fill-first-when-a-partner-isnt-always-earlier">Fill first when a partner isn't always earlier</h4>
+<p>The lookup sees only elements already stored. So a partner from another collection, or from later in the array, must be stored before the loop.</p>
+<ul>
+<li>"Is <code>x − 1</code> anywhere in the array?" Fill <code>seen</code> with every value, then loop (Example D).</li>
+<li>"Can the letters of <code>t</code> be matched with the letters of <code>s</code>?" Fill counts from <code>s</code>, then loop over <code>t</code> (Example H).</li>
+</ul>
+<h4 id="filling-first-lets-an-element-find-itself">Filling first lets an element find itself</h4>
+<p>The invariant no longer holds: <code>seen</code> also holds i and every element after it. Look for a value and its double in <code>{0, 5}</code>. After filling first, 0 looks up <code>2 × 0 = 0</code> and finds itself.</p>
+<p>So check that the match is a different element: compare indices, or require a count of 2 when <code>need(i) == key(i)</code>. A pair can also be found twice, once from each side.</p>
+<h3 id="step-2-key-piece">Step 2: Key piece</h3>
+<p>This is where all the thinking goes.</p>
+<h4 id="write-the-condition-as-keyj-needi">Write the condition as <code>key(j) == need(i)</code></h4>
+<p>A map only finds equal keys, so each side of the condition must depend on one element. Move everything about j to one side and everything about i to the other.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Condition</th>
+<th><code>key <span class="th-note">(j)</span></code></th>
+<th><code>need <span class="th-note">(i)</span></code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nums[j] + nums[i] == 0</code></td>
+<td><code>nums[j]</code></td>
+<td><code>-nums[i]</code></td>
+</tr>
+<tr>
+<td><code>nums[j] == nums[i]</code></td>
+<td><code>nums[j]</code></td>
+<td><code>nums[i]</code></td>
+</tr>
+<tr>
+<td><code>i − j == nums[i] − nums[j]</code></td>
+<td><code>nums[j] − j</code></td>
+<td><code>nums[i] − i</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The last row is a calculated key (Example F). A condition with <code>&lt;</code> or <code>≤</code> can't be written this way, so hashing doesn't fit it.</p>
+<h4 id="count-the-opposite-when-its-easier">Count the opposite when it's easier</h4>
+<p>The number of all pairs is known: n(n − 1)/2. So the pairs that fail a condition are all pairs minus the pairs that pass. Use this when only one of the two is an equality, as in Example F.</p>
+<h4 id="group-by-a-key-every-member-shares">Group by a key every member shares</h4>
+<p>Grouping is a lookup where every member must land on one key and no outsider can. Sorting a word's letters gives <code>"aet"</code> for <code>"eat"</code>, <code>"tea"</code>, and <code>"ate"</code>, and for nothing else.</p>
+<p>A key that isn't unique to the group merges groups. Word length as the key puts <code>"eat"</code> and <code>"abc"</code> together.</p>
+<h4 id="a-key-can-combine-several-facts">A key can combine several facts</h4>
+<p>A lookup matches the whole key, so a combined key only finds elements that share every part. The key <code>(row, digit)</code> finds the same digit in the same row and nothing else (Example E).</p>
+<p>A 9 × 9 grid has nine 3 × 3 boxes, numbered <code>(r / 3) * 3 + c / 3</code>. <code>r / 3</code> picks the band of three rows, and <code>c / 3</code> picks the column of boxes. Cell <code>(4, 7)</code> is in band 1 and column 2, so box 5. The pair <code>(r / 3, c / 3)</code> names the box just as well.</p>
+<h4 id="a-string-key-must-read-only-one-way">A string key must read only one way</h4>
+<p>A string doesn't record where one part ends and the next begins. So two different combinations can build the same string. Give each part a tag or a separator.</p>
+<ul>
+<li>Without tags, the Sudoku key <code>"53"</code> means both "a 5 in row 3" and "a 5 in column 3." A 5 at <code>(0, 3)</code> and a 5 at <code>(3, 0)</code> then collide on a valid board. <code>"5r3"</code> and <code>"5c3"</code> can't collide.</li>
+<li>Without separators, letter counts 1 then 11 give <code>"111"</code>, and so do counts 11 then 1. <code>"1#11"</code> and <code>"11#1"</code> differ.</li>
+</ul>
+<h4 id="a-one-to-one-match-needs-a-map-each-way">A one-to-one match needs a map each way</h4>
+<p>One map from <code>s</code> to <code>t</code> stops a letter of <code>s</code> from mapping to two different letters. It doesn't stop two letters of <code>s</code> from mapping to the same letter.</p>
+<p>With <code>s = "ab"</code> and <code>t = "cc"</code>, one map holds <code>a → c</code> and <code>b → c</code> with no conflict. A second map from <code>t</code> to <code>s</code> holds <code>c → a</code>, and then <code>b</code> breaks it.</p>
+<h4 id="use-a-set-when-nothing-comes-back">Use a set when nothing comes back</h4>
+<p>A set stores only keys, so use it when the record line only asks "is it there?" Use a map when the record needs an index, a count, or a list.</p>
+<h4 id="keep-the-copy-the-answer-needs">Keep the copy the answer needs</h4>
+<p>A lookup gets back one stored value, so the stored copy of a repeated key decides the answer.</p>
+<p>In <code>{1, 2, 1, 1}</code>, find the closest earlier copy of each value. Overwrite the index on every store: the last 1 then finds index 2, at distance 1.</p>
+<p>Find the farthest pair of equal values instead. Store only the first index: the last 1 then finds index 0, at distance 3.</p>
+<h4 id="a-count-of-0-is-still-a-key">A count of 0 is still a key</h4>
+<p>A key stays in a map until it's erased, so <code>size()</code> and <code>==</code> still see a key whose count dropped to 0. The counts <code>{a: 1, b: 0}</code> and <code>{a: 1}</code> describe the same letters, but they're unequal.</p>
+<p>Erase a key when its count reaches 0. Or use an array of 26 counts, where an absent letter and a count of 0 are the same.</p>
+<h4 id="store-an-array-position-to-delete-in-o1">Store an array position to delete in O(1)</h4>
+<p>Removing from the middle of an array shifts every later element. When the order doesn't matter, the last element can fill the hole instead. A map from each value to its position finds the hole.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>step</th>
+<th>values</th>
+<th>position</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>start</td>
+<td>4 9 6 2</td>
+<td>4: 0, 9: 1, 6: 2, 2: 3</td>
+</tr>
+<tr>
+<td>remove 9</td>
+<td>4 2 6</td>
+<td>4: 0, 2: 1, 6: 2</td>
+</tr>
+</tbody>
+</table></div>
+<div class="code-frame" data-lang="cpp"><div class="code-bar"><span class="code-lang">cpp</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-cpp">void eraseValue(vector&lt;int&gt;&amp; vals, unordered_map&lt;int, int&gt;&amp; pos, int x) {
+    int i = pos[x], last = vals.back();
+    vals[i] = last;
+    pos[last] = i;
+    vals.pop_back();
+    pos.erase(x);
+}</code></pre></div>
+<p><code>pos.erase(x)</code> runs last. When <code>x</code> is the last value, <code>pos[last] = i</code> writes <code>x</code> again, and the erase must come after it.</p>
+<p>The array stays packed, so a random element is <code>vals[rand() % vals.size()]</code>.</p>
+<h3 id="step-3-picture">Step 3: Picture</h3>
+<h4 id="write-seen-before-each-lookup">Write <code>seen</code> before each lookup</h4>
+<p>The table shows two things at once:</p>
+<ul>
+<li>whether the right key is stored, and</li>
+<li>whether the lookup happens before or after the element stores itself.</li>
+</ul>
+<p>A row where a key is stored again shows which copy the map keeps. Example G depends on that row.</p>
+<h3 id="step-4-template">Step 4: Template</h3>
+<h4 id="look-before-you-store">Look before you store</h4>
+<p>The invariant says <code>seen</code> holds only the elements before i, so i can't find itself. Storing first breaks this. Look for a value and its double in <code>{0, 5}</code>. If 0 is stored first, its lookup of <code>2 × 0 = 0</code> finds itself.</p>
+<h4 id="count-pairs-on-the-fly">Count pairs on the fly</h4>
+<p>When i looks, the count under <code>need(i)</code> is the number of earlier partners. So add that count, then store i:</p>
+<div class="code-frame" data-lang="cpp"><div class="code-bar"><span class="code-lang">cpp</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-cpp">for (int x : nums) { pairs += cnt[x]; cnt[x]++; }</code></pre></div>
+<h4 id="use-up-a-partner-that-can-match-only-once">Use up a partner that can match only once</h4>
+<p>In a one-to-one matching, each stored copy pairs with one element. So a match lowers the stored count, and a count of 0 means no partner is left (Example H).</p>
+<h3 id="step-5-result-check">Step 5: Result check</h3>
+<h4 id="decide-what-no-match-returns">Decide what "no match" returns</h4>
+<p>The loop can finish without finding anything. Return the value the problem asks for: <code>{}</code>, -1, false, or 0.</p>
+<h4 id="read-groups-out-of-the-map">Read groups out of the map</h4>
+<p>When the values are lists, the answer is the map's values, not anything the loop records. Collect them after the loop.</p>
+<h4 id="pair-counts-can-pass-2">Pair counts can pass 2³¹</h4>
+<p>With n = 10⁵, n(n − 1)/2 is about 5 × 10⁹. Use <code>long long</code> for any count of pairs.</p>
+<h2 id="part-4-cost-and-how-to-say-it">Part 4: Cost and how to say it</h2>
+<h4 id="cost-number-of-lookups-cost-of-one-lookup">Cost = number of lookups × cost of one lookup</h4>
+<p>One pass does n lookups and n stores, each O(1) on average. So the scan is O(n) time and O(n) space for the map.</p>
+<ul>
+<li>Filling first adds one more pass, so it stays O(n).</li>
+<li>A canonical key costs as much as building it. Sorting each word of length m makes the keys O(n · m log m), and a 26-letter count makes them O(n · m).</li>
+<li>An ordered <code>map</code> costs O(log n) per operation instead.</li>
+</ul>
+<h4 id="walk-each-chain-once-from-its-start">Walk each chain once, from its start</h4>
+<p>Walking a run of consecutive values from every member costs L + (L − 1) + … + 1, which is O(L²). A value <code>x</code> starts a run only when <code>x − 1</code> isn't in the set. So walk only from starts, and each value is walked once.</p>
+<p>In <code>{1, 2, 3, 4}</code>, only 1 starts a run. The walk from 1 visits all four values, and 2, 3, and 4 are skipped.</p>
+<p>A run's top works the same way: <code>x</code> is a top when <code>x + 1</code> is missing. Example D walks down from each top.</p>
+<h4 id="inside-a-hash-map-buckets">Inside a hash map: buckets</h4>
+<p>A hash map is an array of B buckets. A key goes in bucket <code>hash(key) % B</code>, and each bucket is a short list of the keys that landed there. A lookup computes the bucket and scans only that list.</p>
+<div class="code-frame" data-lang="text"><div class="code-bar"><span class="code-lang">text</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code>B = 5, keys 7, 12, 3, 17
+bucket 2:  7 12 17
+bucket 3:  3</code></pre></div>
+<p>Lookups are O(1) on average while the buckets stay short. A real map keeps the number of keys at most about B. When it passes that, B doubles, and every key moves. If many keys share a bucket, a lookup slows to O(n).</p>
+<div class="code-frame" data-lang="cpp"><div class="code-bar"><span class="code-lang">cpp</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-cpp">struct IntSet {                                      // non-negative keys
+    vector&lt;list&lt;int&gt;&gt; buckets;
+    IntSet(int b) : buckets(b) {}
+    list&lt;int&gt;&amp; bucketOf(int key) { return buckets[key % buckets.size()]; }
+    bool contains(int key) { auto&amp; b = bucketOf(key); return find(b.begin(), b.end(), key) != b.end(); }
+    void add(int key) { if (!contains(key)) bucketOf(key).push_back(key); }
+    void remove(int key) { bucketOf(key).remove(key); }
+};</code></pre></div>
+<h4 id="what-its-called">What it's called</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Shape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hash map, hash set</td>
+<td>look up a partner</td>
+</tr>
+<tr>
+<td>Frequency count</td>
+<td>the value is a count</td>
+</tr>
+<tr>
+<td>Group by key</td>
+<td>the value is a list, under a canonical key</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="in-two-sentences">In two sentences</h4>
+<blockquote>
+<p>Brute force rescans the earlier elements for each new one; a hash map stores them under a key, so that search becomes one O(1) lookup. Each element looks up its partner's key, then stores itself, so every pair is found once in one O(n) pass.</p>
+</blockquote>
+<h2 id="part-5-recognizing-it">Part 5: Recognizing it</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What you see in the problem</th>
+<th>What it usually means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Find a partner, a complement, or a duplicate</td>
+<td>Look up <code>need(i)</code></td>
+</tr>
+<tr>
+<td>Do two things use the same values? How often does each appear?</td>
+<td>Counts: fill first from one, use up with the other</td>
+</tr>
+<tr>
+<td>Put items that are "the same" together</td>
+<td>A canonical key</td>
+</tr>
+<tr>
+<td>Count pairs <code>i &lt; j</code> with an equality</td>
+<td>Count pairs on the fly, maybe with a calculated key</td>
+</tr>
+<tr>
+<td>A brute force whose inner loop searches for an exact value</td>
+<td>Replace the search with a lookup</td>
+</tr>
+</tbody>
+</table></div>
+<p>These look similar but are something else:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The input is sorted, and you want a pair</td>
+<td><a href="../two-pointers/opposite-ends/GUIDE.html">Two pointers: opposite ends</a>, with O(1) space</td>
+</tr>
+<tr>
+<td>Sums over contiguous ranges</td>
+<td><a href="../prefix-sums/GUIDE.html">Prefix sums</a></td>
+</tr>
+<tr>
+<td>A contiguous window with a rule about counts</td>
+<td><a href="../sliding-window/GUIDE.html">Sliding window</a></td>
+</tr>
+<tr>
+<td>Count pairs <code>i &lt; j</code> with <code>&lt;</code> or <code>≤</code></td>
+<td><a href="../divide-and-conquer/GUIDE.html">Divide and conquer</a></td>
+</tr>
+<tr>
+<td>Values from 1 to n, and O(1) extra space</td>
+<td><a href="../cyclic-sort/GUIDE.html">Cyclic sort</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-common-alternative-sort-first">The common alternative: sort first</h3>
+<p>Sorting puts equal values next to each other, so a partner search becomes a neighbor check. It costs O(n log n) time but O(1) extra space. It loses the original indices, so it doesn't fit problems that return them.</p>
+<p>Interviewers often ask for both versions: hashing for time, sorting for space.</p>
+<h2 id="part-6-worked-examples">Part 6: Worked examples</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Example</th>
+<th>New idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Two Sum</td>
+<td><code>need</code> differs from <code>key</code>, and the value is an index</td>
+</tr>
+<tr>
+<td>B. Valid Anagram</td>
+<td>Two count maps, compared</td>
+</tr>
+<tr>
+<td>C. Group Anagrams</td>
+<td>A canonical key, and reading the groups out</td>
+</tr>
+<tr>
+<td>D. Longest Consecutive Sequence</td>
+<td>Fill first, and walk each run once</td>
+</tr>
+<tr>
+<td>E. Valid Sudoku</td>
+<td>A combined key with tags</td>
+</tr>
+<tr>
+<td>F. Count Number of Bad Pairs</td>
+<td>A calculated key, and counting the opposite</td>
+</tr>
+<tr>
+<td>G. Contains Duplicate II</td>
+<td>Keep the copy the answer needs</td>
+</tr>
+<tr>
+<td>H. Minimum Number of Steps to Make Two Strings Anagram</td>
+<td>Fill first, then use up</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="example-a-two-sum">Example A: Two Sum</h3>
+<p><a href="https://leetcode.com/problems/two-sum/" target="_blank" rel="noopener">LeetCode 1</a>: Return the indices of the two values that add up to <code>target</code>. Exactly one answer exists.
+<code>nums = {3, 2, 4}</code>, <code>target = 6</code></p>
+<p><strong>1. Setup.</strong> Brute force: for each <code>j</code>, search every earlier <code>i</code> for <code>nums[i] == target − nums[j]</code>. <code>seen</code> starts empty.</p>
+<p><strong>2. Key piece.</strong> Partners satisfy <code>nums[i] + nums[j] == target</code>. Moving <code>nums[j]</code> to the other side gives <code>nums[i] == target − nums[j]</code>. So <code>key = x</code> and <code>need = target − x</code>. The answer needs the partner's index, so the value is an index.</p>
+<p><strong>3. Picture.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>i</th>
+<th>x</th>
+<th>need</th>
+<th>seen before looking</th>
+<th>found?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>3</td>
+<td>3</td>
+<td>{}</td>
+<td>no</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>4</td>
+<td>{3: 0}</td>
+<td>no</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>2</td>
+<td>{3: 0, 2: 1}</td>
+<td>yes, at index 1</td>
+</tr>
+</tbody>
+</table></div>
+<p>At i = 0, the 3 needs a 3, but it hasn't stored itself yet, so it can't pair with itself.</p>
+<blockquote>
+<p>Partners satisfy <code>x + y == target</code>, so element i is stored under <code>x</code>, looks up <code>target − x</code>, and gets back its partner's index.</p>
+</blockquote>
+<p><strong>4. Template.</strong> Record by returning both indices. Store <code>seen[x] = i</code>.</p>
+<div class="code-frame" data-lang="cpp"><div class="code-bar"><span class="code-lang">cpp</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-cpp">vector&lt;int&gt; twoSum(vector&lt;int&gt;&amp; nums, int target) {
+    unordered_map&lt;int, int&gt; seen;
+    for (int i = 0; i &lt; (int)nums.size(); i++) {
+        auto it = seen.find(target - nums[i]);
+        if (it != seen.end()) return {it-&gt;second, i};
+        seen[nums[i]] = i;
+    }
+    return {};
+}</code></pre></div>
+<p><strong>5. Result check.</strong> The answer is <code>{1, 2}</code>.</p>
+<ul>
+<li>With <code>{3, 3}</code> and target 6, i = 1 finds <code>3: 0</code> and returns <code>{0, 1}</code>. It never returns <code>{0, 0}</code>, because each element looks before it stores.</li>
+<li><code>target − x</code> fits in an <code>int</code>: with values and target within ±10⁹, it stays within ±2 × 10⁹.</li>
+<li>The final <code>return {}</code> never runs, because an answer always exists.</li>
+</ul>
+<h3 id="example-b-valid-anagram">Example B: Valid Anagram</h3>
+<p><a href="https://leetcode.com/problems/valid-anagram/" target="_blank" rel="noopener">LeetCode 242</a>: Return true if <code>t</code> uses exactly the same letters as <code>s</code>, each the same number of times.
+<code>s = "anagram"</code>, <code>t = "nagaram"</code></p>
+<p><strong>1. Setup.</strong> Brute force: match each letter of <code>t</code> against an unused letter of <code>s</code>. The partners are in the other string, so fill counts from both strings first.</p>
+<p><strong>2. Key piece.</strong> Partners satisfy <code>c == d</code>, so <code>key = need = c</code>. The comparison needs how many of each letter, so the value is a count.</p>
+<p><strong>3. Picture.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>letter</th>
+<th>count in s</th>
+<th>count in t</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>g</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>m</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>n</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>r</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Partners satisfy <code>c == d</code> across the strings, so each string fills a count map first, each letter looks up itself in the other map, and gets back its count.</p>
+</blockquote>
+<p><strong>4. Template.</strong> Filling both maps is two fill-first passes. The lookups happen inside <code>==</code>, which looks up each key of one map in the other and compares the counts.</p>
+<div class="code-frame" data-lang="cpp"><div class="code-bar"><span class="code-lang">cpp</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-cpp">bool isAnagram(string s, string t) {
+    unordered_map&lt;char, int&gt; sCount, tCount;
+    for (char c : s) sCount[c]++;
+    for (char c : t) tCount[c]++;
+    return sCount == tCount;
+}</code></pre></div>
+<p><strong>5. Result check.</strong> The answer is true.</p>
+<ul>
+<li>No key ever sits at a count of 0. A key enters a map only through <code>++</code>, and nothing lowers it. So <code>==</code> compares only letters the strings contain.</li>
+<li>With <code>s = "a"</code> and <code>t = "ab"</code>, <code>tCount</code> has a key <code>b</code> that <code>sCount</code> lacks, so the maps differ. No length check is needed.</li>
+<li>Two empty strings give two empty maps, which are equal.</li>
+</ul>
+<h3 id="example-c-group-anagrams">Example C: Group Anagrams</h3>
+<p><a href="https://leetcode.com/problems/group-anagrams/" target="_blank" rel="noopener">LeetCode 49</a>: Group the words that are rearrangements of each other.
+<code>strs = {"eat", "tea", "tan", "ate", "nat", "bat"}</code></p>
+<p><strong>1. Setup.</strong> Brute force: compare each word with the first word of every group so far. <code>seen</code> starts empty.</p>
+<p><strong>2. Key piece.</strong> Partners satisfy "same letters, same counts," so the key and the need are both the sorted word. It passes both checks for a group key. Every rearrangement sorts to the same string, and a word with different counts sorts to a different string. The value is the list of members.</p>
+<p><strong>3. Picture.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>word</th>
+<th>key</th>
+<th>groups after storing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eat</td>
+<td>aet</td>
+<td>aet: [eat]</td>
+</tr>
+<tr>
+<td>tea</td>
+<td>aet</td>
+<td>aet: [eat, tea]</td>
+</tr>
+<tr>
+<td>tan</td>
+<td>ant</td>
+<td>aet: [eat, tea], ant: [tan]</td>
+</tr>
+<tr>
+<td>ate</td>
+<td>aet</td>
+<td>aet: [eat, tea, ate], ant: [tan]</td>
+</tr>
+<tr>
+<td>nat</td>
+<td>ant</td>
+<td>aet: [eat, tea, ate], ant: [tan, nat]</td>
+</tr>
+<tr>
+<td>bat</td>
+<td>abt</td>
+<td>aet: [eat, tea, ate], ant: [tan, nat], abt: [bat]</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Partners share the same letters, so each word is stored under its sorted letters, looks up the same key, and gets back its group.</p>
+</blockquote>
+<p><strong>4. Template.</strong> The lookup and the store are one line: <code>groups[key]</code> finds the group, and <code>push_back</code> adds the word.</p>
+<div class="code-frame" data-lang="cpp"><div class="code-bar"><span class="code-lang">cpp</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-cpp">vector&lt;vector&lt;string&gt;&gt; groupAnagrams(vector&lt;string&gt;&amp; strs) {
+    unordered_map&lt;string, vector&lt;string&gt;&gt; groups;
+    for (const string&amp; s : strs) {
+        string key = s;
+        sort(key.begin(), key.end());
+        groups[key].push_back(s);
+    }
+    vector&lt;vector&lt;string&gt;&gt; res;
+    for (const auto&amp; g : groups) res.push_back(g.second);
+    return res;
+}</code></pre></div>
+<p><strong>5. Result check.</strong> The answer is <code>{{"eat", "tea", "ate"}, {"tan", "nat"}, {"bat"}}</code>, in any order. The answer is the map's values, so it's read out after the loop. An empty word gets the key <code>""</code> and forms its own group.</p>
+<p>A key of 26 letter counts costs O(k) per word instead of O(k log k). It needs separators between the counts (Step 2).</p>
+<h3 id="example-d-longest-consecutive-sequence">Example D: Longest Consecutive Sequence</h3>
+<p><a href="https://leetcode.com/problems/longest-consecutive-sequence/" target="_blank" rel="noopener">LeetCode 128</a>: Return the length of the longest run of consecutive values, in O(n). The array isn't sorted.
+<code>nums = {100, 4, 200, 1, 3, 2}</code></p>
+<p><strong>1. Setup.</strong> Brute force: from each value, walk down through <code>x − 1</code>, <code>x − 2</code>, … while each value is present. A partner can be anywhere in the array, so fill a set with every value first.</p>
+<p><strong>2. Key piece.</strong> Partners satisfy <code>y == x − 1</code>, so <code>key = x</code> and <code>need = x − 1</code>. Only presence matters, so <code>seen</code> is a set.</p>
+<p><strong>3. Picture.</strong> The set holds <code>{100, 4, 200, 1, 3, 2}</code>. Only a run's top, where <code>x + 1</code> is missing, walks.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>x</th>
+<th>x + 1 in set?</th>
+<th>walk</th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100</td>
+<td>no</td>
+<td>100</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>no</td>
+<td>4 3 2 1</td>
+<td>4</td>
+</tr>
+<tr>
+<td>200</td>
+<td>no</td>
+<td>200</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>yes</td>
+<td></td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>yes</td>
+<td></td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>yes</td>
+<td></td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Partners satisfy <code>y == x − 1</code> anywhere in the array, so every value fills a set first, each run's top looks up <code>x − 1</code>, <code>x − 2</code>, …, and gets back presence.</p>
+</blockquote>
+<p><strong>4. Template.</strong> The record is the longest walk. Nothing is stored inside the loop.</p>
+<div class="code-frame" data-lang="cpp"><div class="code-bar"><span class="code-lang">cpp</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-cpp">int longestConsecutive(vector&lt;int&gt;&amp; nums) {
+    unordered_set&lt;int&gt; seen;
+    for (int num : nums) seen.insert(num);
+    int res = 0;
+
+    for (int num : seen) {
+        int count = 1;
+        if (!seen.count(num + 1)) {
+            while (seen.count(num - 1)) {
+                count++;
+                num--;
+            }
+        }
+        res = max(res, count);
+    }
+
+    return res;
+}</code></pre></div>
+<p><strong>5. Result check.</strong> The answer is 4.</p>
+<ul>
+<li><code>{}</code> returns 0, because the loop never runs.</li>
+<li><code>{7}</code> returns 1: 7 is a top, and 6 is missing.</li>
+<li><code>{0, 0, -1}</code> returns 2. The set holds <code>{0, -1}</code>. 0 is a top and walks to -1, and -1 is skipped because 0 is present.</li>
+</ul>
+<p>Each value is walked once, from the top of its run, so the scan is O(n) (Part 4).</p>
+<h3 id="example-e-valid-sudoku">Example E: Valid Sudoku</h3>
+<p><a href="https://leetcode.com/problems/valid-sudoku/" target="_blank" rel="noopener">LeetCode 36</a>: A 9 × 9 board is valid if no digit repeats in any row, column, or 3 × 3 box. Empty cells are <code>'.'</code>.
+A board with a 5 at <code>(0, 0)</code>, a 3 at <code>(0, 1)</code>, a 5 at <code>(1, 4)</code>, and a 5 at <code>(2, 2)</code></p>
+<p><strong>1. Setup.</strong> Brute force: for each filled cell, scan its row, its column, and its box for the same digit. <code>seen</code> starts empty.</p>
+<p><strong>2. Key piece.</strong> Partners share a digit and a row, a column, or a box. So each cell has three combined keys. Each one gets a tag, so a row key can't read as a column key (Step 2). Only presence matters, so <code>seen</code> is a set.</p>
+<p><strong>3. Picture.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>cell</th>
+<th>digit</th>
+<th>keys</th>
+<th>already in seen?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(0, 0)</td>
+<td>5</td>
+<td>5r0, 5c0, 5b00</td>
+<td>no</td>
+</tr>
+<tr>
+<td>(0, 1)</td>
+<td>3</td>
+<td>3r0, 3c1, 3b00</td>
+<td>no</td>
+</tr>
+<tr>
+<td>(1, 4)</td>
+<td>5</td>
+<td>5r1, 5c4, 5b01</td>
+<td>no</td>
+</tr>
+<tr>
+<td>(2, 2)</td>
+<td>5</td>
+<td>5r2, 5c2, 5b00</td>
+<td>5b00, from (0, 0)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Partners share a digit and a row, column, or box, so each cell is stored under three tagged keys, looks up the same three, and gets back presence.</p>
+</blockquote>
+<p><strong>4. Template.</strong> Record by returning false on any match. Store all three keys.</p>
+<div class="code-frame" data-lang="cpp"><div class="code-bar"><span class="code-lang">cpp</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-cpp">bool isValidSudoku(vector&lt;vector&lt;char&gt;&gt;&amp; board) {
+    unordered_set&lt;string&gt; visited;
+    for (int i = 0; i &lt; 9; i++) {
+        for (int j = 0; j &lt; 9; j++) {
+            char cell = board[i][j];
+            if (cell != &#x27;.&#x27;) {
+                string d(1, cell);
+                string row = d + &#x27;r&#x27; + to_string(i);
+                string col = d + &#x27;c&#x27; + to_string(j);
+                string box = d + &#x27;b&#x27; + to_string(i / 3) + to_string(j / 3);
+                if (visited.count(row) || visited.count(col) || visited.count(box)) return false;
+                visited.insert(row);
+                visited.insert(col);
+                visited.insert(box);
+            }
+        }
+    }
+    return true;
+}</code></pre></div>
+<p><strong>5. Result check.</strong> This board returns false at <code>(2, 2)</code>: its 5 shares box 0 with the 5 at <code>(0, 0)</code>. A board with no filled cells returns true. The check covers only the filled cells, not whether the board can be solved.</p>
+<h3 id="example-f-count-number-of-bad-pairs">Example F: Count Number of Bad Pairs</h3>
+<p><a href="https://leetcode.com/problems/count-number-of-bad-pairs/" target="_blank" rel="noopener">LeetCode 2364</a>: A pair <code>i &lt; j</code> is bad if <code>j − i != nums[j] − nums[i]</code>. Count the bad pairs.
+<code>nums = {4, 1, 3, 3}</code></p>
+<p><strong>1. Setup.</strong> Brute force: check every pair. <code>seen</code> starts empty.</p>
+<p><strong>2. Key piece.</strong> <code>!=</code> isn't an equality, so count the good pairs and subtract them from all pairs. A good pair has <code>j − i == nums[j] − nums[i]</code>. Moving each index to one side gives <code>nums[i] − i == nums[j] − j</code>. So <code>key = need = nums[i] − i</code>, and the value is a count.</p>
+<p><strong>3. Picture.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>i</th>
+<th>nums[i]</th>
+<th>nums[i] − i</th>
+<th>cnt before</th>
+<th>good so far</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>4</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Good partners satisfy <code>nums[i] − i == nums[j] − j</code>, so element i is stored under <code>nums[i] − i</code>, looks up the same, and gets back the count of earlier matches.</p>
+</blockquote>
+<p><strong>4. Template.</strong> Record <code>good += cnt[key]</code>, and store <code>cnt[key]++</code>. Each new element adds its count of earlier matches before it stores itself.</p>
+<div class="code-frame" data-lang="cpp"><div class="code-bar"><span class="code-lang">cpp</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-cpp">long long countBadPairs(vector&lt;int&gt;&amp; nums) {
+    unordered_map&lt;int, long long&gt; cnt;
+    long long n = nums.size(), good = 0;
+    for (int i = 0; i &lt; n; i++) {
+        int key = nums[i] - i;
+        good += cnt[key];
+        cnt[key]++;
+    }
+    return n * (n - 1) / 2 - good;
+}</code></pre></div>
+<p><strong>5. Result check.</strong> There are 6 pairs and 1 good pair, so 5 bad pairs. The total uses <code>long long</code>, because n(n − 1)/2 passes 2³¹ when n is 10⁵.</p>
+<h3 id="example-g-contains-duplicate-ii">Example G: Contains Duplicate II</h3>
+<p><a href="https://leetcode.com/problems/contains-duplicate-ii/" target="_blank" rel="noopener">LeetCode 219</a>: Return true if two equal values sit at most <code>k</code> indices apart.
+<code>nums = {1, 0, 1, 1}</code>, <code>k = 1</code></p>
+<p><strong>1. Setup.</strong> Brute force: for each <code>j</code>, search the earlier indices for an equal value within distance k. <code>seen</code> starts empty.</p>
+<p><strong>2. Key piece.</strong> Partners satisfy <code>nums[j] == nums[i]</code>, so <code>key = need = x</code>. The record needs the closest earlier copy, so the value is the latest index, and each store overwrites it.</p>
+<p><strong>3. Picture.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>i</th>
+<th>x</th>
+<th>seen before looking</th>
+<th>found</th>
+<th>distance</th>
+<th>close enough?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>{}</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>{1: 0}</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>{1: 0, 0: 1}</td>
+<td>index 0</td>
+<td>2</td>
+<td>no</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>{1: 2, 0: 1}</td>
+<td>index 2</td>
+<td>1</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>At i = 2, the store overwrites <code>1: 0</code> with <code>1: 2</code>. Keeping the first index would make i = 3 find index 0, at distance 3, and miss the pair.</p>
+<blockquote>
+<p>Partners satisfy <code>nums[j] == nums[i]</code>, so element i is stored under <code>x</code>, looks up <code>x</code>, and gets back the latest earlier index.</p>
+</blockquote>
+<p><strong>4. Template.</strong> Record by returning true when <code>i − it-&gt;second ≤ k</code>. Store <code>last[x] = i</code>.</p>
+<div class="code-frame" data-lang="cpp"><div class="code-bar"><span class="code-lang">cpp</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-cpp">bool containsNearbyDuplicate(vector&lt;int&gt;&amp; nums, int k) {
+    unordered_map&lt;int, int&gt; last;
+    for (int i = 0; i &lt; (int)nums.size(); i++) {
+        auto it = last.find(nums[i]);
+        if (it != last.end() &amp;&amp; i - it-&gt;second &lt;= k) return true;
+        last[nums[i]] = i;
+    }
+    return false;
+}</code></pre></div>
+<p><strong>5. Result check.</strong> The answer is true. If the loop finishes, no pair is close enough, so it returns false.</p>
+<h3 id="example-h-minimum-number-of-steps-to-make-two-strings-anagram">Example H: Minimum Number of Steps to Make Two Strings Anagram</h3>
+<p><a href="https://leetcode.com/problems/minimum-number-of-steps-to-make-two-strings-anagram/" target="_blank" rel="noopener">LeetCode 1347</a>: In one step you replace one letter of <code>t</code>. Return the fewest steps that make <code>t</code> an anagram of <code>s</code>. Both have the same length.
+<code>s = "leetcode"</code>, <code>t = "practice"</code></p>
+<p><strong>1. Setup.</strong> Brute force: match each letter of <code>t</code> against an unused letter of <code>s</code>. The partners are in <code>s</code>, so fill counts from <code>s</code> first.</p>
+<p><strong>2. Key piece.</strong> Partners satisfy <code>c == d</code>, so <code>key = need = c</code>. Each letter of <code>s</code> matches one letter of <code>t</code>, so the value is a count, and a match uses it up.</p>
+<p><strong>3. Picture.</strong> After filling from <code>s</code>: <code>c 1, d 1, e 3, l 1, o 1, t 1</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>c</th>
+<th>cnt[c] before</th>
+<th>partner left?</th>
+<th>steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>p</td>
+<td>0</td>
+<td>no</td>
+<td>1</td>
+</tr>
+<tr>
+<td>r</td>
+<td>0</td>
+<td>no</td>
+<td>2</td>
+</tr>
+<tr>
+<td>a</td>
+<td>0</td>
+<td>no</td>
+<td>3</td>
+</tr>
+<tr>
+<td>c</td>
+<td>1</td>
+<td>yes</td>
+<td>3</td>
+</tr>
+<tr>
+<td>t</td>
+<td>1</td>
+<td>yes</td>
+<td>3</td>
+</tr>
+<tr>
+<td>i</td>
+<td>0</td>
+<td>no</td>
+<td>4</td>
+</tr>
+<tr>
+<td>c</td>
+<td>0</td>
+<td>no</td>
+<td>5</td>
+</tr>
+<tr>
+<td>e</td>
+<td>3</td>
+<td>yes</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Partners satisfy <code>c == d</code> across the strings, so <code>s</code> fills the counts first, each letter of <code>t</code> looks up itself, and gets back its unused copies.</p>
+</blockquote>
+<p><strong>4. Template.</strong> The record uses up a copy when one is left, and counts a step when none is.</p>
+<div class="code-frame" data-lang="cpp"><div class="code-bar"><span class="code-lang">cpp</span><button type="button" class="copy-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-cpp">int minSteps(string s, string t) {
+    unordered_map&lt;char, int&gt; cnt;
+    for (char c : s) cnt[c]++;
+    int steps = 0;
+    for (char c : t) {
+        auto it = cnt.find(c);
+        if (it != cnt.end() &amp;&amp; it-&gt;second &gt; 0) it-&gt;second--;
+        else steps++;
+    }
+    return steps;
+}</code></pre></div>
+<p><strong>5. Result check.</strong> The answer is 5: the <code>p</code>, <code>r</code>, <code>a</code>, <code>i</code>, and the second <code>c</code>. Each letter of <code>t</code> without a partner must be replaced, and each one with a partner can stay.</p>
+<h2 id="part-7-checklist">Part 7: Checklist</h2>
+<p><strong>Setup</strong></p>
+<ul>
+<li>[ ] You wrote the brute force and named the condition its inner <code>if</code> checks.</li>
+<li>[ ] If a partner can be later or in another collection, <code>seen</code> is filled first.</li>
+<li>[ ] After filling first, an element can't count itself as its own partner.</li>
+</ul>
+<p><strong>Key piece</strong></p>
+<ul>
+<li>[ ] The condition is written as <code>key(j) == need(i)</code>, with each side using one element.</li>
+<li>[ ] A canonical key is shared by every member of a group and by no outsider.</li>
+<li>[ ] A string key tags or separates each part, so it reads only one way.</li>
+<li>[ ] A one-to-one match checks a map in each direction.</li>
+<li>[ ] The stored copy of a repeated key is the one the answer needs.</li>
+<li>[ ] Counts that reach 0 are erased before comparing maps, or the counts are an array.</li>
+</ul>
+<p><strong>Picture</strong></p>
+<ul>
+<li>[ ] You can write <code>seen</code> before each lookup.</li>
+</ul>
+<p><strong>Template</strong></p>
+<ul>
+<li>[ ] Each element looks up first, then stores itself.</li>
+<li>[ ] A one-to-one match uses up the partner it finds.</li>
+</ul>
+<p><strong>Result check</strong></p>
+<ul>
+<li>[ ] "No match" returns the value the problem asks for.</li>
+<li>[ ] Pair counts use <code>long long</code>.</li>
+</ul>
+<h2 id="part-8-self-test">Part 8: Self-test</h2>
+<details class="qa-card" data-card-id="card-1" data-prio="p0"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question"><ol>
+<li>Why does the one-pass loop find each pair exactly once?</li>
+</ol></span><span class="prio-badge prio-p0">P0</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>When i looks, <code>seen</code> holds exactly the elements before i. For a pair <code>j &lt; i</code>, j is stored when i looks, so i finds it. i isn't stored yet when j looks, so j doesn't find it.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="card-2" data-prio="p0"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question"><ol start="2">
+<li>Why is looking before storing safe, and what goes wrong the other way?</li>
+</ol></span><span class="prio-badge prio-p0">P0</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>Looking first means <code>seen</code> holds only earlier elements, so an element can't match itself. Storing first breaks that: looking for a value and its double in <code>{0, 5}</code>, 0 finds itself.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="card-3" data-prio="p0"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question"><ol start="3">
+<li>Count the pairs <code>i < j</code> with <code>nums[i] < nums[j]</code>. Does the template work?</li>
+</ol></span><span class="prio-badge prio-p0">P0</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>No. A map only finds equal keys, and <code>&lt;</code> can't be written as <code>key(j) == need(i)</code>. Counting pairs with an order condition is a divide-and-conquer problem.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="card-4" data-prio="p0"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question"><ol start="4">
+<li>Count the pairs of song lengths whose sum is divisible by 60. What are <code>key</code> and <code>need</code>?</li>
+</ol></span><span class="prio-badge prio-p0">P0</span></summary><div class="qa-answer"><div class="qa-answer-body"><p><code>key = x % 60</code> and <code>need = (60 − x % 60) % 60</code>. The outer <code>% 60</code> matters: a length with remainder 0 needs remainder 0, not 60. The value is a count, and the record adds it, as in Example F.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="card-5" data-prio="p0"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question"><ol start="5">
+<li>Why can't one map check that <code>s</code> and <code>t</code> match letter for letter, one to one?</li>
+</ol></span><span class="prio-badge prio-p0">P0</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>One map stops a letter of <code>s</code> from mapping to two letters. It doesn't stop two letters of <code>s</code> from mapping to one letter. With <code>"ab"</code> and <code>"cc"</code>, <code>a → c</code> and <code>b → c</code> pass. A map from <code>t</code> back to <code>s</code> catches it.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="card-6" data-prio="p0"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question"><ol start="6">
+<li>In Example G, why must each store overwrite the old index?</li>
+</ol></span><span class="prio-badge prio-p0">P0</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>The record needs the closest earlier copy, and the latest index is the closest. Keeping the first index, i = 3 finds index 0 at distance 3 instead of index 2 at distance 1.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="card-7" data-prio="p0"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question"><ol start="7">
+<li>You compare two count maps with <code>==</code>, and they describe the same letters. Why can the result be false?</li>
+</ol></span><span class="prio-badge prio-p0">P0</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>A key whose count dropped to 0 stays in the map until it's erased. <code>{a: 1, b: 0}</code> has a key that <code>{a: 1}</code> doesn't. Erase at 0, or use arrays of 26.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="card-8" data-prio="p0"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question"><ol start="8">
+<li>Group words that are rearrangements of each other, keyed by the sum of their letter codes. Does it work? Why or why not?</li>
+</ol></span><span class="prio-badge prio-p0">P0</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>No. A key must be unique to its group. <code>"ad"</code> and <code>"bc"</code> have the same sum but aren't rearrangements. Sorted letters or a 26-letter count are shared by every member and by nothing else.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="card-9" data-prio="p0"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question"><ol start="9">
+<li>Why does counting the bad pairs in Example F go through the good pairs?</li>
+</ol></span><span class="prio-badge prio-p0">P0</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>A map can only match an equality, and "bad" is <code>!=</code>. All pairs number n(n − 1)/2, so bad = all − good, and "good" becomes the calculated key <code>nums[i] − i</code>.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="card-10" data-prio="p0"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question"><ol start="10">
+<li>Walking each run of consecutive values from every member is O(n²). Why does starting only where <code>x − 1</code> is missing make it O(n)?</li>
+</ol></span><span class="prio-badge prio-p0">P0</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>Each run has exactly one value with no <code>x − 1</code>: its smallest. Walking only from there visits each value once. The other values do one failed lookup and stop.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="card-11" data-prio="p0"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question"><ol start="11">
+<li>In <code>eraseValue</code>, why does <code>pos.erase(x)</code> run last?</li>
+</ol></span><span class="prio-badge prio-p0">P0</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>When <code>x</code> is the last value, <code>last == x</code>, and <code>pos[last] = i</code> writes <code>x</code> back into the map. Erasing earlier would leave a stale entry for a value that's gone.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="card-12" data-prio="p0"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question"><ol start="12">
+<li>Drop the <code>'r'</code> and <code>'c'</code> tags from the Sudoku keys in Example E. Which valid board now returns false?</li>
+</ol></span><span class="prio-badge prio-p0">P0</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>A 5 at <code>(0, 3)</code> and a 5 at <code>(3, 0)</code>. They share no row, column, or box. But the first stores the column key <code>"53"</code>, and the second looks up the row key <code>"53"</code>. The string can't tell a row from a column.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="card-13" data-prio="p0"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question"><ol start="13">
+<li>The input is sorted, and you want two values that sum to a target. Why might hashing not be the best choice?</li>
+</ol></span><span class="prio-badge prio-p0">P0</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>Opposite-end two pointers find the pair in O(n) time with O(1) space. Hashing also takes O(n) time, but it needs O(n) space for the map.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details>
+<details class="qa-card" data-card-id="card-14" data-prio="p0"><summary class="qa-summary"><span class="qa-detent" aria-hidden="true"></span><span class="qa-question"><ol start="14">
+<li>Why is a hash map lookup O(1) on average but O(n) at worst?</li>
+</ol></span><span class="prio-badge prio-p0">P0</span></summary><div class="qa-answer"><div class="qa-answer-body"><p>A key goes to one bucket, and only that bucket is scanned. Buckets stay short on average, but if many keys land in one bucket, the scan is long.</p></div><div class="qa-self-check" hidden><span class="qa-check-label">Recall verdict</span><button type="button" class="qa-mark" data-mark="got">Recalled</button><button type="button" class="qa-mark" data-mark="missed">Missed</button></div></div></details></article>
+        
+      </div>
+    </main>
+
+    <aside class="right-rail" aria-label="Page outline">
+      <div class="right-inner">
+        <div class="rail-section-label">Margin Keys</div>
+        <nav class="toc-list" aria-label="On this page">
+<a class="toc-link" href="#the-whole-idea" data-toc-target="the-whole-idea"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">The whole idea</span></a>
+<a class="toc-link" href="#part-1-intuition" data-toc-target="part-1-intuition"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">Part 1: Intuition</span></a>
+<a class="toc-link toc-sub" href="#the-coat-check" data-toc-target="the-coat-check"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">The coat check</span></a>
+<a class="toc-link toc-sub" href="#what-made-it-work" data-toc-target="what-made-it-work"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">What made it work</span></a>
+<a class="toc-link" href="#part-2-the-template-and-the-routine" data-toc-target="part-2-the-template-and-the-routine"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">Part 2: The template and the routine</span></a>
+<a class="toc-link toc-sub" href="#the-template" data-toc-target="the-template"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">The template</span></a>
+<a class="toc-link toc-sub" href="#the-routine" data-toc-target="the-routine"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">The routine</span></a>
+<a class="toc-link toc-sub" href="#one-run" data-toc-target="one-run"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">One run</span></a>
+<a class="toc-link" href="#part-3-the-routine-step-by-step" data-toc-target="part-3-the-routine-step-by-step"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">Part 3: The routine, step by step</span></a>
+<a class="toc-link toc-sub" href="#step-1-setup" data-toc-target="step-1-setup"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">Step 1: Setup</span></a>
+<a class="toc-link toc-sub" href="#step-2-key-piece" data-toc-target="step-2-key-piece"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">Step 2: Key piece</span></a>
+<a class="toc-link toc-sub" href="#step-3-picture" data-toc-target="step-3-picture"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">Step 3: Picture</span></a>
+<a class="toc-link toc-sub" href="#step-4-template" data-toc-target="step-4-template"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">Step 4: Template</span></a>
+<a class="toc-link toc-sub" href="#step-5-result-check" data-toc-target="step-5-result-check"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">Step 5: Result check</span></a>
+<a class="toc-link" href="#part-4-cost-and-how-to-say-it" data-toc-target="part-4-cost-and-how-to-say-it"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">Part 4: Cost and how to say it</span></a>
+<a class="toc-link" href="#part-5-recognizing-it" data-toc-target="part-5-recognizing-it"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">Part 5: Recognizing it</span></a>
+<a class="toc-link toc-sub" href="#the-common-alternative-sort-first" data-toc-target="the-common-alternative-sort-first"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">The common alternative: sort first</span></a>
+<a class="toc-link" href="#part-6-worked-examples" data-toc-target="part-6-worked-examples"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">Part 6: Worked examples</span></a>
+<a class="toc-link toc-sub" href="#example-a-two-sum" data-toc-target="example-a-two-sum"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">Example A: Two Sum</span></a>
+<a class="toc-link toc-sub" href="#example-b-valid-anagram" data-toc-target="example-b-valid-anagram"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">Example B: Valid Anagram</span></a>
+<a class="toc-link toc-sub" href="#example-c-group-anagrams" data-toc-target="example-c-group-anagrams"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">Example C: Group Anagrams</span></a>
+<a class="toc-link toc-sub" href="#example-d-longest-consecutive-sequence" data-toc-target="example-d-longest-consecutive-sequence"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">Example D: Longest Consecutive Sequence</span></a>
+<a class="toc-link toc-sub" href="#example-e-valid-sudoku" data-toc-target="example-e-valid-sudoku"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">Example E: Valid Sudoku</span></a>
+<a class="toc-link toc-sub" href="#example-f-count-number-of-bad-pairs" data-toc-target="example-f-count-number-of-bad-pairs"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">Example F: Count Number of Bad Pairs</span></a>
+<a class="toc-link toc-sub" href="#example-g-contains-duplicate-ii" data-toc-target="example-g-contains-duplicate-ii"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">Example G: Contains Duplicate II</span></a>
+<a class="toc-link toc-sub" href="#example-h-minimum-number-of-steps-to-make-two-strings-anagram" data-toc-target="example-h-minimum-number-of-steps-to-make-two-strings-anagram"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">Example H: Minimum Number of Steps to Make Two Strings Anagram</span></a>
+<a class="toc-link" href="#part-7-checklist" data-toc-target="part-7-checklist"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">Part 7: Checklist</span></a>
+<a class="toc-link" href="#part-8-self-test" data-toc-target="part-8-self-test"><span class="toc-detent" aria-hidden="true"></span><span class="toc-text">Part 8: Self-test</span></a>
+</nav>
+        <div class="folio-status" data-folio-status hidden>
+          <button type="button" class="detent-btn" data-mark-read>Mark lesson read</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="search-drawer" id="search-drawer" hidden>
+    <div class="search-backdrop" data-close-search></div>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search curriculum">
+      <div class="search-head">
+        <input type="search" class="search-input" id="search-input" placeholder="Search 108 lessons, tracks, and practice arenas…" autocomplete="off" spellcheck="false">
+        <button type="button" class="bar-btn" data-close-search>Esc</button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/core.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/cpp.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/c.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/python.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/bash.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/sql.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/yaml.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/json.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/go.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/x86asm.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js" crossorigin="anonymous"></script>
+  <script defer src="../../../assets/app.js"></script>
+  
+</body>
+</html>
