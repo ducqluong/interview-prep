@@ -15,6 +15,9 @@ Checks:
      hardcoded hex colors, border-radius / rx / ry, box-shadow, gradients,
      autoplay timers or SVG animation, inline on* handlers, element ids that are
      not track-prefixed or not unique, and duplicate or malformed plate codes.
+  5. tools/widget_smoke.mjs mounts each widget in a fake DOM, fires every control,
+     and checks each render for runtime errors, long rendered SVG <text>, NaN,
+     bare undefined/null, and raw backticks or **bold**.
 """
 
 from __future__ import annotations
@@ -258,6 +261,19 @@ def main() -> int:
             err(p.name, f"registerWidget({wid!r}) has no manifest entry")
         if p.name not in script_prefix:
             err(p.name, "script is not referenced by any manifest")
+
+    # 5. Runtime smoke test: mount each widget in a fake DOM and click through its controls
+    if node:
+        for p in scope:
+            ids = sorted(script_ids.get(p.name, set()))
+            if not ids:
+                continue
+            res = subprocess.run([node, str(ROOT / "tools" / "widget_smoke.mjs"), str(p), *ids],
+                                 capture_output=True, text=True, encoding="utf-8", cwd=ROOT)
+            for line in (res.stdout + res.stderr).strip().splitlines():
+                err(p.name, "smoke: " + line)
+            if res.returncode != 0 and not (res.stdout + res.stderr).strip():
+                err(p.name, f"smoke test exited {res.returncode}")
 
     # 4. Static lint (ids and plate codes are checked against every script)
     all_ids: dict[str, str] = {}

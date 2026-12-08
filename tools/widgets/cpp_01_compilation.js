@@ -230,7 +230,7 @@ registerWidget("cpp-01-reloc", (root) => {
         ${
           ok
             ? `<text x="28" y="176" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--ok)">APP · FINAL ADDRESSES ASSIGNED &amp; RELOCATION PATCHED</text>
-               <text x="28" y="198" font-family="var(--font-mono)" font-size="11.5" fill="var(--ink)">0x401000 main:  call 0x401040    ──▶    0x401040 ${esc(sym)}:  return a + b</text>`
+               <text x="28" y="198" font-family="var(--font-mono)" font-size="11.5" fill="var(--ink)">main: call 0x401040 ──▶ ${esc(sym)}: return a + b</text>`
             : fail
             ? `<text x="28" y="176" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--rubric)">LINKER ABORTED · 0 DEFINITIONS FOUND</text>
                <text x="28" y="198" font-family="var(--font-mono)" font-size="11.5" fill="var(--ink)">Undefined symbols: "${esc(sym)}", referenced from _main in main.o</text>`
