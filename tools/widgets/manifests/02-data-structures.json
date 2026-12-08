@@ -1,0 +1,134 @@
+[
+  {
+    "file": "courses/02-data-structures-and-analysis/01-proofs-amortized-and-queuing-math/01-powers-logs-and-asymptotics.md",
+    "section_heading": "2. Two Sums That Decide Almost Every Loop's Cost",
+    "widget_id": "dsa-01-01-sums",
+    "script": "t02_01_analysis_math.js"
+  },
+  {
+    "file": "courses/02-data-structures-and-analysis/01-proofs-amortized-and-queuing-math/01-powers-logs-and-asymptotics.md",
+    "section_heading": "Growth Order and Real Wall-Clock Scale",
+    "widget_id": "dsa-01-01-growth",
+    "script": "t02_01_analysis_math.js"
+  },
+  {
+    "file": "courses/02-data-structures-and-analysis/01-proofs-amortized-and-queuing-math/02-proofs-invariants-and-recurrences.md",
+    "section_heading": "Worked Example — Insertion Sort Invariant",
+    "widget_id": "dsa-01-02-insertion",
+    "script": "t02_01_analysis_math.js"
+  },
+  {
+    "file": "courses/02-data-structures-and-analysis/01-proofs-amortized-and-queuing-math/02-proofs-invariants-and-recurrences.md",
+    "section_heading": "Worked Examples — Solving Four Recurrences",
+    "widget_id": "dsa-01-02-master",
+    "script": "t02_01_analysis_math.js"
+  },
+  {
+    "file": "courses/02-data-structures-and-analysis/01-proofs-amortized-and-queuing-math/03-amortized-cost-birthday-and-queuing.md",
+    "section_heading": "1. Amortized Analysis: Tracing a Doubling Array",
+    "widget_id": "dsa-01-03-doubling",
+    "script": "t02_01_analysis_math.js"
+  },
+  {
+    "file": "courses/02-data-structures-and-analysis/01-proofs-amortized-and-queuing-math/03-amortized-cost-birthday-and-queuing.md",
+    "section_heading": "2. Collisions: The Birthday Bound",
+    "widget_id": "dsa-01-03-birthday",
+    "script": "t02_01_analysis_math.js"
+  },
+  {
+    "file": "courses/02-data-structures-and-analysis/01-proofs-amortized-and-queuing-math/03-amortized-cost-birthday-and-queuing.md",
+    "section_heading": "3. Queuing Math: Little's Law and the Utilization Knee",
+    "widget_id": "dsa-01-03-knee",
+    "script": "t02_01_analysis_math.js"
+  },
+  {
+    "file": "courses/02-data-structures-and-analysis/02-linear-structures-and-hash-tables/01-arrays-lists-queues-ring-buffers-and-lru.md",
+    "section_heading": "Ring Buffer (Circular Array Queue)",
+    "widget_id": "dsa-02-01-ring",
+    "script": "t02_02_linear_hashing.js"
+  },
+  {
+    "file": "courses/02-data-structures-and-analysis/02-linear-structures-and-hash-tables/01-arrays-lists-queues-ring-buffers-and-lru.md",
+    "section_heading": "Worked Trace (Capacity = 2, With Optional TTL)",
+    "widget_id": "dsa-02-01-lru",
+    "script": "t02_02_linear_hashing.js"
+  },
+  {
+    "file": "courses/02-data-structures-and-analysis/02-linear-structures-and-hash-tables/02-hashing-chaining-and-open-addressing.md",
+    "section_heading": "Two Real-World Hash Traps",
+    "widget_id": "dsa-02-02-mask",
+    "script": "t02_02_linear_hashing.js"
+  },
+  {
+    "file": "courses/02-data-structures-and-analysis/02-linear-structures-and-hash-tables/02-hashing-chaining-and-open-addressing.md",
+    "section_heading": "Three Invariants That Break Naive Open-Addressing Maps",
+    "widget_id": "dsa-02-02-tombstone",
+    "script": "t02_02_linear_hashing.js"
+  },
+  {
+    "file": "courses/02-data-structures-and-analysis/02-linear-structures-and-hash-tables/02-hashing-chaining-and-open-addressing.md",
+    "section_heading": "Load Factor Math (Knuth's Linear Probing Formulas)",
+    "widget_id": "dsa-02-02-knuth",
+    "script": "t02_02_linear_hashing.js"
+  },
+  {
+    "file": "courses/02-data-structures-and-analysis/02-linear-structures-and-hash-tables/03-robin-hood-and-swisstable.md",
+    "section_heading": "Worked Trace — Insert Swap and Early Termination",
+    "widget_id": "dsa-02-03-robinhood",
+    "script": "t02_02_linear_hashing.js"
+  },
+  {
+    "file": "courses/02-data-structures-and-analysis/02-linear-structures-and-hash-tables/03-robin-hood-and-swisstable.md",
+    "section_heading": "Tracing One Lookup",
+    "widget_id": "dsa-02-03-swiss",
+    "script": "t02_02_linear_hashing.js"
+  },
+  {
+    "file": "courses/02-data-structures-and-analysis/03-trees-heaps-graphs-and-probabilistic-structures/01-trees-bsts-balanced-trees-and-heaps.md",
+    "section_heading": "4. Self-Balancing Trees: Rotations, AVL, Red-Black, and B-Trees",
+    "widget_id": "dsa-03-01-rotate",
+    "script": "t02_03_trees_graphs_sketches.js"
+  },
+  {
+    "file": "courses/02-data-structures-and-analysis/03-trees-heaps-graphs-and-probabilistic-structures/01-trees-bsts-balanced-trees-and-heaps.md",
+    "section_heading": "5. Binary Heaps and Array Index Math",
+    "widget_id": "dsa-03-01-heap",
+    "script": "t02_03_trees_graphs_sketches.js"
+  },
+  {
+    "file": "courses/02-data-structures-and-analysis/03-trees-heaps-graphs-and-probabilistic-structures/01-trees-bsts-balanced-trees-and-heaps.md",
+    "section_heading": "6. Floyd's $O(n)$ Bottom-Up Build and $d$-ary Heaps",
+    "widget_id": "dsa-03-01-floyd",
+    "script": "t02_03_trees_graphs_sketches.js"
+  },
+  {
+    "file": "courses/02-data-structures-and-analysis/03-trees-heaps-graphs-and-probabilistic-structures/02-graphs-tries-and-union-find.md",
+    "section_heading": "2. Graph Vocabulary and Representations",
+    "widget_id": "dsa-03-02-graphrep",
+    "script": "t02_03_trees_graphs_sketches.js"
+  },
+  {
+    "file": "courses/02-data-structures-and-analysis/03-trees-heaps-graphs-and-probabilistic-structures/02-graphs-tries-and-union-find.md",
+    "section_heading": "4. Union-Find (Disjoint Set Union)",
+    "widget_id": "dsa-03-02-dsu",
+    "script": "t02_03_trees_graphs_sketches.js"
+  },
+  {
+    "file": "courses/02-data-structures-and-analysis/03-trees-heaps-graphs-and-probabilistic-structures/03-probabilistic-structures-and-consistent-hashing.md",
+    "section_heading": "Why plain Bloom filters cannot delete",
+    "widget_id": "dsa-03-03-bloom",
+    "script": "t02_03_trees_graphs_sketches.js"
+  },
+  {
+    "file": "courses/02-data-structures-and-analysis/03-trees-heaps-graphs-and-probabilistic-structures/03-probabilistic-structures-and-consistent-hashing.md",
+    "section_heading": "Exact merging across shards",
+    "widget_id": "dsa-03-03-hll",
+    "script": "t02_03_trees_graphs_sketches.js"
+  },
+  {
+    "file": "courses/02-data-structures-and-analysis/03-trees-heaps-graphs-and-probabilistic-structures/03-probabilistic-structures-and-consistent-hashing.md",
+    "section_heading": "6. Consistent Hashing",
+    "widget_id": "dsa-03-03-ring",
+    "script": "t02_03_trees_graphs_sketches.js"
+  }
+]
