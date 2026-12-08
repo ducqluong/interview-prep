@@ -19,10 +19,10 @@ registerWidget("cpp-01-guards", (root) => {
       svg = `
         <svg viewBox="0 0 680 184" role="img" aria-label="Header guard inside one translation unit">
           <defs>
-            <marker id="arr-g1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+            <marker id="cpp-arr-g1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M0 1L7 4L0 7" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
             </marker>
-            <marker id="arr-g1-muted" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+            <marker id="cpp-arr-g1-muted" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M0 1L7 4L0 7" fill="none" stroke="var(--slate)" stroke-width="1.2"/>
             </marker>
           </defs>
@@ -33,8 +33,8 @@ registerWidget("cpp-01-guards", (root) => {
           <text x="76" y="106" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--slate)">1 translation unit</text>
 
           <!-- Branch arrows -->
-          <path d="M138 80 L176 44" fill="none" stroke="var(--ink)" stroke-width="1.1" marker-end="url(#arr-g1)"/>
-          <path d="M138 104 L176 138" fill="none" stroke="var(--ink)" stroke-width="1.1" marker-end="url(#arr-g1)"/>
+          <path d="M138 80 L176 44" fill="none" stroke="var(--ink)" stroke-width="1.1" marker-end="url(#cpp-arr-g1)"/>
+          <path d="M138 104 L176 138" fill="none" stroke="var(--ink)" stroke-width="1.1" marker-end="url(#cpp-arr-g1)"/>
 
           <!-- a.h and b.h -->
           <rect x="180" y="22" width="120" height="44" fill="var(--bone-elevated)" stroke="var(--ink)" stroke-width="1"/>
@@ -46,8 +46,8 @@ registerWidget("cpp-01-guards", (root) => {
           <text x="240" y="153" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--slate)">#include "stats.h"</text>
 
           <!-- Arrows to TU -->
-          <path d="M300 44 L348 44" fill="none" stroke="var(--ink)" stroke-width="1.1" marker-end="url(#arr-g1)"/>
-          <path d="M300 140 L348 140" fill="none" stroke="${dup ? "var(--ink)" : "var(--slate)"}" stroke-width="1.1" ${dup ? "" : 'stroke-dasharray="4 3"'} marker-end="url(#${dup ? "arr-g1" : "arr-g1-muted"})"/>
+          <path d="M300 44 L348 44" fill="none" stroke="var(--ink)" stroke-width="1.1" marker-end="url(#cpp-arr-g1)"/>
+          <path d="M300 140 L348 140" fill="none" stroke="${dup ? "var(--ink)" : "var(--slate)"}" stroke-width="1.1" ${dup ? "" : 'stroke-dasharray="4 3"'} marker-end="url(#${dup ? "cpp-arr-g1" : "cpp-arr-g1-muted"})"/>
 
           <!-- Expanded TU -->
           <rect x="354" y="14" width="312" height="156" fill="var(--bone-elevated)" stroke="${dup ? "var(--rubric)" : "var(--ok)"}" stroke-width="1.2"/>
@@ -170,10 +170,10 @@ registerWidget("cpp-01-reloc", (root) => {
     const svg = `
       <svg viewBox="0 0 680 232" role="img" aria-label="Object file symbol resolution and relocation address patching">
         <defs>
-          <marker id="arr-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <marker id="cpp-arr-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M0 1L7 4L0 7" fill="none" stroke="var(--ok)" stroke-width="1.4"/>
           </marker>
-          <marker id="arr-bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <marker id="cpp-arr-bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M0 1L7 4L0 7" fill="none" stroke="var(--rubric)" stroke-width="1.4"/>
           </marker>
         </defs>
@@ -198,10 +198,10 @@ registerWidget("cpp-01-reloc", (root) => {
         <!-- Bridge between main.o and math.o -->
         ${
           ok
-            ? `<line x1="294" y1="78" x2="380" y2="78" stroke="var(--ok)" stroke-width="1.6" marker-end="url(#arr-ok)"/>
+            ? `<line x1="294" y1="78" x2="380" y2="78" stroke="var(--ok)" stroke-width="1.6" marker-end="url(#cpp-arr-ok)"/>
                <text x="339" y="70" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="600" fill="var(--ok)">MATCH</text>`
             : fail
-            ? `<line x1="294" y1="78" x2="380" y2="78" stroke="var(--rubric)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-bad)"/>
+            ? `<line x1="294" y1="78" x2="380" y2="78" stroke="var(--rubric)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#cpp-arr-bad)"/>
                <text x="339" y="70" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="600" fill="var(--rubric)">MISSING</text>`
             : `<line x1="294" y1="78" x2="380" y2="78" stroke="var(--rule)" stroke-width="1.2" stroke-dasharray="4 3"/>
                <text x="339" y="70" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--slate)">unlinked</text>`
@@ -234,7 +234,7 @@ registerWidget("cpp-01-reloc", (root) => {
             : fail
             ? `<text x="28" y="176" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--rubric)">LINKER ABORTED · 0 DEFINITIONS FOUND</text>
                <text x="28" y="198" font-family="var(--font-mono)" font-size="11.5" fill="var(--ink)">Undefined symbols: "${esc(sym)}", referenced from _main in main.o</text>`
-            : `<text x="340" y="190" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--slate)">Click "Run Linker" to match U → T symbols and patch call 0x00000000</text>`
+            : `<text x="340" y="190" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--slate)">Run Linker: match U → T, patch call 0x00000000</text>`
         }
       </svg>
     `;

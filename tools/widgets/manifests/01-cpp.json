@@ -1,0 +1,50 @@
+[
+  {
+    "file": "courses/01-cpp/01-compilation-memory-and-pointers/01-compilation-and-linking.md",
+    "section_heading": "What Header Guards Actually Prevent (and What They Do Not)",
+    "widget_id": "cpp-01-guards",
+    "script": "cpp_01_compilation.js"
+  },
+  {
+    "file": "courses/01-cpp/01-compilation-memory-and-pointers/01-compilation-and-linking.md",
+    "section_heading": "4. Stage 3: Linking and Address Patching",
+    "widget_id": "cpp-01-reloc",
+    "script": "cpp_01_compilation.js"
+  },
+  {
+    "file": "courses/01-cpp/01-compilation-memory-and-pointers/01-compilation-and-linking.md",
+    "section_heading": "Two Distinct Fixes: inline vs. Internal Linkage",
+    "widget_id": "cpp-01-odr",
+    "script": "cpp_01_compilation.js"
+  },
+  {
+    "file": "courses/01-cpp/01-compilation-memory-and-pointers/02-memory-pointers-and-references.md",
+    "section_heading": "2. Pointers From First Principles",
+    "widget_id": "cpp-01-deref",
+    "script": "cpp_01_pointers.js"
+  },
+  {
+    "file": "courses/01-cpp/01-compilation-memory-and-pointers/02-memory-pointers-and-references.md",
+    "section_heading": "4. Arrays, Pointer Arithmetic, and Array Decay",
+    "widget_id": "cpp-01-pointer-stride",
+    "script": "cpp_01_pointers.js"
+  },
+  {
+    "file": "courses/01-cpp/01-compilation-memory-and-pointers/02-memory-pointers-and-references.md",
+    "section_heading": "6. Pointers vs. References (T& and const T&)",
+    "widget_id": "cpp-01-pointer-ref",
+    "script": "cpp_01_pointers.js"
+  },
+  {
+    "file": "courses/01-cpp/01-compilation-memory-and-pointers/03-stack-and-heap.md",
+    "section_heading": "Tracing a Dangling Stack Pointer Step by Step",
+    "widget_id": "cpp-01-stack-dangling",
+    "script": "cpp_01_stack_heap.js"
+  },
+  {
+    "file": "courses/01-cpp/01-compilation-memory-and-pointers/03-stack-and-heap.md",
+    "section_heading": "Worked Example \u2014 Tracing a Use-After-Free",
+    "widget_id": "cpp-01-heap-uaf",
+    "script": "cpp_01_stack_heap.js"
+  }
+]

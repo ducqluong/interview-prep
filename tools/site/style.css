@@ -1200,6 +1200,13 @@ html.is-focus .right-rail {
   text-transform: uppercase;
   color: var(--rubric);
 }
+.folio-dir kbd {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0 5px;
+  border: 1px solid var(--rule);
+  color: var(--slate);
+}
 .folio-title {
   font-size: 1rem;
   font-weight: 600;

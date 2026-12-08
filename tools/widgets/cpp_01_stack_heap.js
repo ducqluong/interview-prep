@@ -72,10 +72,10 @@ registerWidget("cpp-01-stack-dangling", (root) => {
     const svg = `
       <svg viewBox="0 0 680 226" role="img" aria-label="Downward-growing stack frames and dangling pointer arrow">
         <defs>
-          <marker id="arr-rsp" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <marker id="cpp-arr-rsp" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M0 1L7 4L0 7" fill="none" stroke="var(--rubric)" stroke-width="1.5"/>
           </marker>
-          <marker id="arr-dang" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <marker id="cpp-arr-dang" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M0 1L7 4L0 7" fill="none" stroke="var(--rubric)" stroke-width="1.4"/>
           </marker>
         </defs>
@@ -87,7 +87,7 @@ registerWidget("cpp-01-stack-dangling", (root) => {
         <!-- rsp live pointer on the left -->
         <rect x="14" y="${s.rspY - 12}" width="78" height="24" fill="var(--rubric)"/>
         <text x="53" y="${s.rspY + 4}" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--rubric-ink)">rsp</text>
-        <line x1="92" y1="${s.rspY}" x2="128" y2="${s.rspY}" stroke="var(--rubric)" stroke-width="1.6" marker-end="url(#arr-rsp)"/>
+        <line x1="92" y1="${s.rspY}" x2="128" y2="${s.rspY}" stroke="var(--rubric)" stroke-width="1.6" marker-end="url(#cpp-arr-rsp)"/>
 
         <!-- Stack slot 1: 0x7fff0ff0 (parse frame — always alive) -->
         <rect x="134" y="26" width="380" height="40" fill="var(--bone-elevated)" stroke="var(--ink)" stroke-width="1.2"/>
@@ -112,7 +112,7 @@ registerWidget("cpp-01-stack-dangling", (root) => {
         <!-- Dangling arrow on right side from parse::p down to 0x7fff0fd0 -->
         ${
           s.dangling
-            ? `<path d="M514 46 L562 46 L562 178 L522 178" fill="none" stroke="var(--rubric)" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arr-dang)"/>
+            ? `<path d="M514 46 L562 46 L562 178 L522 178" fill="none" stroke="var(--rubric)" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#cpp-arr-dang)"/>
                <text x="574" y="106" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--rubric)">DANGLING</text>
                <text x="574" y="122" font-family="var(--font-mono)" font-size="10" fill="var(--slate)">p → 0x7fff0fd0</text>`
             : `<text x="530" y="182" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--ok)">alive</text>`
@@ -242,7 +242,7 @@ registerWidget("cpp-01-heap-uaf", (root) => {
         payloadText = "TRAP: heap-use-after-free!";
         payloadStroke = "var(--rubric)";
         payloadFill = "var(--rubric-soft)";
-        note = "ASan halts immediately on `*b = 42`: ERROR: AddressSanitizer: heap-use-after-free on 0x5000 (WRITE of size 4). c at 0x5040 is unharmed.";
+        note = "ASan halts immediately on *b = 42: ERROR: AddressSanitizer: heap-use-after-free on 0x5000 (WRITE of size 4). c at 0x5040 is unharmed.";
         noteCls = "is-bad";
       } else if (state.skipC) {
         payloadText = "free_list→next = 0x2a (42)!";
@@ -262,10 +262,10 @@ registerWidget("cpp-01-heap-uaf", (root) => {
     const svg = `
       <svg viewBox="0 0 680 206" role="img" aria-label="Heap chunk header, payload, and stack pointer arrows">
         <defs>
-          <marker id="arr-h-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <marker id="cpp-arr-h-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M0 1L7 4L0 7" fill="none" stroke="var(--ok)" stroke-width="1.4"/>
           </marker>
-          <marker id="arr-h-bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <marker id="cpp-arr-h-bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M0 1L7 4L0 7" fill="none" stroke="var(--rubric)" stroke-width="1.4"/>
           </marker>
         </defs>
@@ -283,17 +283,17 @@ registerWidget("cpp-01-heap-uaf", (root) => {
         <text x="400" y="54" font-family="var(--font-mono)" font-size="11.5" fill="${cExists ? "var(--ink)" : "var(--slate)"}">${cExists ? `c = ${cAddr}` : "c = —"}</text>
 
         <!-- Pointer arrows down to heap -->
-        <path d="M91 70 L91 94 L276 94 L276 122" fill="none" stroke="${aAlive ? "var(--ok)" : "var(--rubric)"}" stroke-width="1.3" ${aAlive ? "" : 'stroke-dasharray="4 3"'} marker-end="url(#${aAlive ? "arr-h-ok" : "arr-h-bad"})"/>
+        <path d="M91 70 L91 94 L276 94 L276 122" fill="none" stroke="${aAlive ? "var(--ok)" : "var(--rubric)"}" stroke-width="1.3" ${aAlive ? "" : 'stroke-dasharray="4 3"'} marker-end="url(#${aAlive ? "cpp-arr-h-ok" : "cpp-arr-h-bad"})"/>
         ${
           bExists
-            ? `<path d="M277 70 L277 122" fill="none" stroke="${bDangling ? "var(--rubric)" : "var(--ok)"}" stroke-width="1.6" ${bDangling ? 'stroke-dasharray="5 3"' : ""} marker-end="url(#${bDangling ? "arr-h-bad" : "arr-h-ok"})"/>`
+            ? `<path d="M277 70 L277 122" fill="none" stroke="${bDangling ? "var(--rubric)" : "var(--ok)"}" stroke-width="1.6" ${bDangling ? 'stroke-dasharray="5 3"' : ""} marker-end="url(#${bDangling ? "cpp-arr-h-bad" : "cpp-arr-h-ok"})"/>`
             : ""
         }
         ${
           cExists && !state.asan
-            ? `<path d="M471 70 L471 94 L320 94 L320 122" fill="none" stroke="var(--ok)" stroke-width="1.5" marker-end="url(#arr-h-ok)"/>`
+            ? `<path d="M471 70 L471 94 L320 94 L320 122" fill="none" stroke="var(--ok)" stroke-width="1.5" marker-end="url(#cpp-arr-h-ok)"/>`
             : cExists && state.asan
-            ? `<path d="M471 70 L471 122" fill="none" stroke="var(--ok)" stroke-width="1.5" marker-end="url(#arr-h-ok)"/>`
+            ? `<path d="M471 70 L471 122" fill="none" stroke="var(--ok)" stroke-width="1.5" marker-end="url(#cpp-arr-h-ok)"/>`
             : ""
         }
 

@@ -35,57 +35,48 @@ SITE_SRC = ROOT / "tools" / "site"
 WIDGETS_SRC = ROOT / "tools" / "widgets"
 OUT = ROOT / "build" / "site"
 
-# Widget injection manifest: maps lesson path + target heading to focused micro-plates
-WIDGETS = [
-    {
-        "file": "courses/01-cpp/01-compilation-memory-and-pointers/01-compilation-and-linking.md",
-        "section_heading": "What Header Guards Actually Prevent (and What They Do Not)",
-        "widget_id": "cpp-01-guards",
-        "script": "cpp_01_compilation.js",
-    },
-    {
-        "file": "courses/01-cpp/01-compilation-memory-and-pointers/01-compilation-and-linking.md",
-        "section_heading": "4. Stage 3: Linking and Address Patching",
-        "widget_id": "cpp-01-reloc",
-        "script": "cpp_01_compilation.js",
-    },
-    {
-        "file": "courses/01-cpp/01-compilation-memory-and-pointers/01-compilation-and-linking.md",
-        "section_heading": "Two Distinct Fixes: inline vs. Internal Linkage",
-        "widget_id": "cpp-01-odr",
-        "script": "cpp_01_compilation.js",
-    },
-    {
-        "file": "courses/01-cpp/01-compilation-memory-and-pointers/02-memory-pointers-and-references.md",
-        "section_heading": "2. Pointers From First Principles",
-        "widget_id": "cpp-01-deref",
-        "script": "cpp_01_pointers.js",
-    },
-    {
-        "file": "courses/01-cpp/01-compilation-memory-and-pointers/02-memory-pointers-and-references.md",
-        "section_heading": "4. Arrays, Pointer Arithmetic, and Array Decay",
-        "widget_id": "cpp-01-pointer-stride",
-        "script": "cpp_01_pointers.js",
-    },
-    {
-        "file": "courses/01-cpp/01-compilation-memory-and-pointers/02-memory-pointers-and-references.md",
-        "section_heading": "6. Pointers vs. References (T& and const T&)",
-        "widget_id": "cpp-01-pointer-ref",
-        "script": "cpp_01_pointers.js",
-    },
-    {
-        "file": "courses/01-cpp/01-compilation-memory-and-pointers/03-stack-and-heap.md",
-        "section_heading": "Tracing a Dangling Stack Pointer Step by Step",
-        "widget_id": "cpp-01-stack-dangling",
-        "script": "cpp_01_stack_heap.js",
-    },
-    {
-        "file": "courses/01-cpp/01-compilation-memory-and-pointers/03-stack-and-heap.md",
-        "section_heading": "Worked Example — Tracing a Use-After-Free",
-        "widget_id": "cpp-01-heap-uaf",
-        "script": "cpp_01_stack_heap.js",
-    },
-]
+# Widget injection manifests: one JSON list per track under tools/widgets/manifests/,
+# each entry mapping a lesson file + target heading to a focused micro-plate.
+MANIFESTS_SRC = WIDGETS_SRC / "manifests"
+WIDGETS: list[dict] = []
+MOUNTED: set[str] = set()
+
+
+def load_widgets(tracks: list[str] | None = None) -> list[dict]:
+    """Load and validate every manifest; raise on any broken entry.
+
+    tracks restricts loading to manifests whose filename starts with one of the given
+    two-digit track numbers (e.g. ["04"]), so one track can be verified in isolation.
+    """
+    entries: list[dict] = []
+    seen: dict[str, str] = {}
+    errors: list[str] = []
+    for mf in sorted(MANIFESTS_SRC.glob("*.json")):
+        if tracks and not any(mf.name.startswith(f"{t}-") for t in tracks):
+            continue
+        try:
+            items = json.loads(mf.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            errors.append(f"{mf.name}: invalid JSON ({exc})")
+            continue
+        for i, w in enumerate(items):
+            where = f"{mf.name}[{i}]"
+            missing = [k for k in ("file", "section_heading", "widget_id", "script") if not w.get(k)]
+            if missing:
+                errors.append(f"{where}: missing keys {missing}")
+                continue
+            if not (ROOT / w["file"]).is_file():
+                errors.append(f"{where}: lesson file not found: {w['file']}")
+            if not (WIDGETS_SRC / w["script"]).is_file():
+                errors.append(f"{where}: script not found: tools/widgets/{w['script']}")
+            if w["widget_id"] in seen:
+                errors.append(f"{where}: duplicate widget_id {w['widget_id']!r} (also in {seen[w['widget_id']]})")
+            seen[w["widget_id"]] = where
+            entries.append({**w, "_where": where})
+    if errors:
+        raise RuntimeError("Broken widget manifest entries:\n  " + "\n  ".join(errors))
+    return entries
+
 
 ARENAS = [
     ("A1", "algorithms", "Algorithms", "One template per category and timed unaided problems."),
@@ -548,7 +539,10 @@ def render_markdown_body(md_text: str, source_path: Path, page_html: str) -> tup
         # Find the heading tag with id == target_slug
         h_match = re.search(rf'<h([2-4])\s+id="{re.escape(target_slug)}">.*?</h\1>', rendered, flags=re.S)
         if not h_match:
-            continue
+            raise RuntimeError(
+                f"{w['_where']}: widget {w['widget_id']!r} heading {w['section_heading']!r} "
+                f"(slug {target_slug!r}) matches no h2-h4 in {rel_src}"
+            )
         level = int(h_match.group(1))
         # Insert before the next heading of same or higher level (or <hr> right before it)
         rest = rendered[h_match.end():]
@@ -562,6 +556,7 @@ def render_markdown_body(md_text: str, source_path: Path, page_html: str) -> tup
             rendered = rendered + mount
         if w["script"] not in widget_scripts:
             widget_scripts.append(w["script"])
+        MOUNTED.add(w["widget_id"])
 
     return title, rendered, toc_items, card_count, widget_scripts
 
@@ -708,7 +703,7 @@ def page_shell(
         p_href = rel_url(current_html, prev_item["html"])
         prev_link = (
             f'<a class="folio-nav-link folio-prev" href="{html.escape(p_href)}" data-prev-link>'
-            f'<span class="folio-dir">Previous · [</span>'
+            f'<span class="folio-dir">Previous · <kbd>[</kbd></span>'
             f'<span class="folio-title">{html.escape(prev_item["title"])}</span>'
             f'</a>'
         )
@@ -716,7 +711,7 @@ def page_shell(
         n_href = rel_url(current_html, next_item["html"])
         next_link = (
             f'<a class="folio-nav-link folio-next" href="{html.escape(n_href)}" data-next-link>'
-            f'<span class="folio-dir">Next · ]</span>'
+            f'<span class="folio-dir">Next · <kbd>]</kbd></span>'
             f'<span class="folio-title">{html.escape(next_item["title"])}</span>'
             f'</a>'
         )
@@ -950,7 +945,9 @@ def build_home_html(corpus: dict) -> str:
 """
 
 
-def build_site() -> int:
+def build_site(tracks: list[str] | None = None) -> int:
+    WIDGETS[:] = load_widgets(tracks)
+    MOUNTED.clear()
     corpus = discover_corpus()
     OUT.mkdir(parents=True, exist_ok=True)
     for child in OUT.iterdir():
@@ -968,7 +965,7 @@ def build_site() -> int:
         if src.exists():
             shutil.copy2(src, OUT / "assets" / name)
     if WIDGETS_SRC.exists():
-        shutil.copytree(WIDGETS_SRC, OUT / "assets" / "widgets")
+        shutil.copytree(WIDGETS_SRC, OUT / "assets" / "widgets", ignore=shutil.ignore_patterns("manifests"))
 
     # Map lesson html -> prev/next neighbors
     linear = corpus["linear_lessons"]
@@ -1088,7 +1085,10 @@ def build_site() -> int:
         })
 
     (OUT / "assets" / "search-index.json").write_text(json.dumps(search_index, ensure_ascii=False), encoding="utf-8")
-    print(f"wrote build/site/: {pages_written} HTML pages, {len(search_index)} search entries")
+    unmounted = [w["_where"] + " " + w["widget_id"] for w in WIDGETS if w["widget_id"] not in MOUNTED]
+    if unmounted:
+        raise RuntimeError("Widgets never mounted (lesson not rendered?):\n  " + "\n  ".join(unmounted))
+    print(f"wrote {OUT}: {pages_written} HTML pages, {len(search_index)} search entries, {len(MOUNTED)} widgets mounted")
     return pages_written
 
 
@@ -1112,8 +1112,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Build local HTML study site from Markdown notes.")
     parser.add_argument("--serve", action="store_true", help="Serve build/site/ locally after building.")
     parser.add_argument("--port", type=int, default=8000, help="Port for --serve (default: 8000).")
+    parser.add_argument("--out", type=Path, help="Output directory (default: build/site/).")
+    parser.add_argument("--tracks", help="Comma-separated track numbers whose widget manifests to load (default: all).")
     args = parser.parse_args()
-    build_site()
+    global OUT
+    if args.out:
+        OUT = args.out.resolve()
+    build_site([t.strip() for t in args.tracks.split(",")] if args.tracks else None)
     if args.serve:
         serve(args.port)
 

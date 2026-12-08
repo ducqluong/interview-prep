@@ -17,7 +17,7 @@ registerWidget("cpp-01-deref", (root) => {
     const svg = `
       <svg viewBox="0 0 680 128" role="img" aria-label="Pointer p at 0x2000 pointing to x at 0x1000">
         <defs>
-          <marker id="arr-deref" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <marker id="cpp-arr-deref" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M0 1L7 4L0 7" fill="none" stroke="var(--rubric)" stroke-width="1.4"/>
           </marker>
         </defs>
@@ -35,7 +35,7 @@ registerWidget("cpp-01-deref", (root) => {
         <!-- Pointer arrow from p to x -->
         ${
           s.arrow
-            ? `<path d="M442 64 L246 64" fill="none" stroke="var(--rubric)" stroke-width="1.6" marker-end="url(#arr-deref)"/>
+            ? `<path d="M442 64 L246 64" fill="none" stroke="var(--rubric)" stroke-width="1.6" marker-end="url(#cpp-arr-deref)"/>
                <text x="342" y="54" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--rubric)">${s.write ? "*p writes 7" : "points to 0x1000"}</text>`
             : `<text x="340" y="68" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--slate)">p not created yet</text>`
         }
@@ -278,7 +278,7 @@ registerWidget("cpp-01-pointer-ref", (root) => {
     return `
       <svg viewBox="0 0 680 184" role="img" aria-label="Reference alias vs pointer re-binding">
         <defs>
-          <marker id="arr-pr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <marker id="cpp-arr-pr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M0 1L7 4L0 7" fill="none" stroke="var(--rubric)" stroke-width="1.4"/>
           </marker>
         </defs>
@@ -310,9 +310,9 @@ registerWidget("cpp-01-pointer-ref", (root) => {
         <!-- Arrow from p -->
         ${
           pToB
-            ? `<path d="M236 135 L432 135" fill="none" stroke="var(--rubric)" stroke-width="1.6" marker-end="url(#arr-pr)"/>
+            ? `<path d="M236 135 L432 135" fill="none" stroke="var(--rubric)" stroke-width="1.6" marker-end="url(#cpp-arr-pr)"/>
                <text x="338" y="126" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="600" fill="var(--rubric)">re-pointed to b</text>`
-            : `<path d="M236 135 L330 135 L330 64 L432 64" fill="none" stroke="var(--rubric)" stroke-width="1.5" marker-end="url(#arr-pr)"/>
+            : `<path d="M236 135 L330 135 L330 64 L432 64" fill="none" stroke="var(--rubric)" stroke-width="1.5" marker-end="url(#cpp-arr-pr)"/>
                <text x="338" y="154" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--slate)">points to a</text>`
         }
       </svg>
@@ -326,10 +326,10 @@ registerWidget("cpp-01-pointer-ref", (root) => {
     return `
       <svg viewBox="0 0 680 170" role="img" aria-label="bad_clear vs good_clear double pointer diagram">
         <defs>
-          <marker id="arr-tpp" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <marker id="cpp-arr-tpp" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M0 1L7 4L0 7" fill="none" stroke="var(--rubric)" stroke-width="1.4"/>
           </marker>
-          <marker id="arr-tpp-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <marker id="cpp-arr-tpp-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M0 1L7 4L0 7" fill="none" stroke="var(--ok)" stroke-width="1.4"/>
           </marker>
         </defs>
@@ -352,13 +352,13 @@ registerWidget("cpp-01-pointer-ref", (root) => {
         <!-- Arrows -->
         ${
           ptrNull
-            ? `<path d="M198 80 L240 80" fill="none" stroke="var(--ok)" stroke-width="1.6" marker-end="url(#arr-tpp-ok)"/>
+            ? `<path d="M198 80 L240 80" fill="none" stroke="var(--ok)" stroke-width="1.6" marker-end="url(#cpp-arr-tpp-ok)"/>
                <text x="223" y="30" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="600" fill="var(--ok)">*p = nullptr</text>
                <text x="457" y="84" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--slate)">detached</text>`
-            : `<path d="M432 80 L474 80" fill="none" stroke="var(--rubric)" stroke-width="1.5" marker-end="url(#arr-tpp)"/>
+            : `<path d="M432 80 L474 80" fill="none" stroke="var(--rubric)" stroke-width="1.5" marker-end="url(#cpp-arr-tpp)"/>
                ${
                  badDone
-                   ? `<text x="223" y="144" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--rubric)">bad_clear zeroed its own copy at 0x1fc0 — main::ptr never changed</text>`
+                   ? `<text x="223" y="144" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--rubric)">bad_clear zeroed its copy at 0x1fc0 · main::ptr unchanged</text>`
                    : `<text x="340" y="144" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--slate)">main::ptr holds 0x1000 (&amp;x)</text>`
                }`
         }
