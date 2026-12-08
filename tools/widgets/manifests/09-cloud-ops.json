@@ -1,0 +1,134 @@
+[
+  {
+    "file": "courses/09-cloud-observability-and-security/01-linux-ops-containers-and-kubernetes/01-linux-troubleshooting-and-containers.md",
+    "section_heading": "OverlayFS and layer cache invalidation",
+    "widget_id": "ops-01-01-overlayfs",
+    "script": "t09_01_linux_k8s.js"
+  },
+  {
+    "file": "courses/09-cloud-observability-and-security/01-linux-ops-containers-and-kubernetes/01-linux-troubleshooting-and-containers.md",
+    "section_heading": "Worked trace: CPU throttling vs. OOMKill",
+    "widget_id": "ops-01-01-cfs-throttle",
+    "script": "t09_01_linux_k8s.js"
+  },
+  {
+    "file": "courses/09-cloud-observability-and-security/01-linux-ops-containers-and-kubernetes/01-linux-troubleshooting-and-containers.md",
+    "section_heading": "The PID 1 signal and zombie trap",
+    "widget_id": "ops-01-01-pid1",
+    "script": "t09_01_linux_k8s.js"
+  },
+  {
+    "file": "courses/09-cloud-observability-and-security/01-linux-ops-containers-and-kubernetes/02-kubernetes-probes-and-gpu-scheduling.md",
+    "section_heading": "4. Startup, Readiness, and Liveness Probes",
+    "widget_id": "ops-01-02-probes",
+    "script": "t09_01_linux_k8s.js"
+  },
+  {
+    "file": "courses/09-cloud-observability-and-security/01-linux-ops-containers-and-kubernetes/02-kubernetes-probes-and-gpu-scheduling.md",
+    "section_heading": "5. Graceful Shutdown Timeline",
+    "widget_id": "ops-01-02-shutdown",
+    "script": "t09_01_linux_k8s.js"
+  },
+  {
+    "file": "courses/09-cloud-observability-and-security/02-observability-slos-and-delivery/01-metrics-logs-traces-and-slos.md",
+    "section_heading": "Why histograms beat summaries across a fleet",
+    "widget_id": "ops-02-01-histogram",
+    "script": "t09_02_observability_delivery.js"
+  },
+  {
+    "file": "courses/09-cloud-observability-and-security/02-observability-slos-and-delivery/01-metrics-logs-traces-and-slos.md",
+    "section_heading": "Pull scraping and label cardinality",
+    "widget_id": "ops-02-01-cardinality",
+    "script": "t09_02_observability_delivery.js"
+  },
+  {
+    "file": "courses/09-cloud-observability-and-security/02-observability-slos-and-delivery/01-metrics-logs-traces-and-slos.md",
+    "section_heading": "Symptom-based burn-rate alerting",
+    "widget_id": "ops-02-01-burnrate",
+    "script": "t09_02_observability_delivery.js"
+  },
+  {
+    "file": "courses/09-cloud-observability-and-security/02-observability-slos-and-delivery/02-cicd-rollouts-and-postmortems.md",
+    "section_heading": "Automated rollback triggers",
+    "widget_id": "ops-02-02-canary",
+    "script": "t09_02_observability_delivery.js"
+  },
+  {
+    "file": "courses/09-cloud-observability-and-security/02-observability-slos-and-delivery/02-cicd-rollouts-and-postmortems.md",
+    "section_heading": "Expand-and-contract schema migrations",
+    "widget_id": "ops-02-02-migrate",
+    "script": "t09_02_observability_delivery.js"
+  },
+  {
+    "file": "courses/09-cloud-observability-and-security/03-tls-auth-and-backend-security/01-crypto-primitives-tls13-and-mtls.md",
+    "section_heading": "Hash vs. HMAC",
+    "widget_id": "ops-03-01-hmac",
+    "script": "t09_03_tls_auth.js"
+  },
+  {
+    "file": "courses/09-cloud-observability-and-security/03-tls-auth-and-backend-security/01-crypto-primitives-tls13-and-mtls.md",
+    "section_heading": "4. X.509 Certificates and Certificate Authorities",
+    "widget_id": "ops-03-01-certchain",
+    "script": "t09_03_tls_auth.js"
+  },
+  {
+    "file": "courses/09-cloud-observability-and-security/03-tls-auth-and-backend-security/01-crypto-primitives-tls13-and-mtls.md",
+    "section_heading": "6. Mutual TLS (mTLS)",
+    "widget_id": "ops-03-01-tls13",
+    "script": "t09_03_tls_auth.js"
+  },
+  {
+    "file": "courses/09-cloud-observability-and-security/03-tls-auth-and-backend-security/02-authn-authz-and-owasp-basics.md",
+    "section_heading": "1. Starting From a Broken Endpoint: AuthN vs. AuthZ",
+    "widget_id": "ops-03-02-idor",
+    "script": "t09_03_tls_auth.js"
+  },
+  {
+    "file": "courses/09-cloud-observability-and-security/03-tls-auth-and-backend-security/02-authn-authz-and-owasp-basics.md",
+    "section_heading": "Two classic JWT implementation traps",
+    "widget_id": "ops-03-02-jwt",
+    "script": "t09_03_tls_auth.js"
+  },
+  {
+    "file": "courses/09-cloud-observability-and-security/03-tls-auth-and-backend-security/02-authn-authz-and-owasp-basics.md",
+    "section_heading": "OAuth 2.0 vs. OpenID Connect (OIDC)",
+    "widget_id": "ops-03-02-pkce",
+    "script": "t09_03_tls_auth.js"
+  },
+  {
+    "file": "courses/09-cloud-observability-and-security/04-cloud-networking-iam-and-iac/01-vpc-subnets-routing-and-security.md",
+    "section_heading": "2. Regions, Availability Zones, and VPC CIDR Planning",
+    "widget_id": "ops-04-01-cidr-peering",
+    "script": "t09_04_cloud_networking_iam.js"
+  },
+  {
+    "file": "courses/09-cloud-observability-and-security/04-cloud-networking-iam-and-iac/01-vpc-subnets-routing-and-security.md",
+    "section_heading": "Tracing both packet flows",
+    "widget_id": "ops-04-01-vpc-routing",
+    "script": "t09_04_cloud_networking_iam.js"
+  },
+  {
+    "file": "courses/09-cloud-observability-and-security/04-cloud-networking-iam-and-iac/01-vpc-subnets-routing-and-security.md",
+    "section_heading": "4. Security Groups vs. Network ACLs",
+    "widget_id": "ops-04-01-sg-nacl",
+    "script": "t09_04_cloud_networking_iam.js"
+  },
+  {
+    "file": "courses/09-cloud-observability-and-security/04-cloud-networking-iam-and-iac/02-iam-and-terraform.md",
+    "section_heading": "Exact 3-step evaluation order",
+    "widget_id": "ops-04-02-iam-eval",
+    "script": "t09_04_cloud_networking_iam.js"
+  },
+  {
+    "file": "courses/09-cloud-observability-and-security/04-cloud-networking-iam-and-iac/02-iam-and-terraform.md",
+    "section_heading": "Core workflow and state mechanics",
+    "widget_id": "ops-04-02-tf-plan",
+    "script": "t09_04_cloud_networking_iam.js"
+  },
+  {
+    "file": "courses/09-cloud-observability-and-security/04-cloud-networking-iam-and-iac/02-iam-and-terraform.md",
+    "section_heading": "Configuration drift",
+    "widget_id": "ops-04-02-drift",
+    "script": "t09_04_cloud_networking_iam.js"
+  }
+]

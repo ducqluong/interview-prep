@@ -1,0 +1,158 @@
+[
+  {
+    "file": "courses/05-networking-and-protocols/01-network-layers-ip-routing-and-nat/01-packets-layers-arp-and-cidr.md",
+    "section_heading": "3. Layers and Encapsulation",
+    "widget_id": "net-01-01-encap",
+    "script": "t05_01_ip_nat.js"
+  },
+  {
+    "file": "courses/05-networking-and-protocols/01-network-layers-ip-routing-and-nat/01-packets-layers-arp-and-cidr.md",
+    "section_heading": "A Prefix That Doesn't End on an Octet",
+    "widget_id": "net-01-01-cidr",
+    "script": "t05_01_ip_nat.js"
+  },
+  {
+    "file": "courses/05-networking-and-protocols/01-network-layers-ip-routing-and-nat/01-packets-layers-arp-and-cidr.md",
+    "section_heading": "7. Routing: Longest Prefix Match",
+    "widget_id": "net-01-01-lpm",
+    "script": "t05_01_ip_nat.js"
+  },
+  {
+    "file": "courses/05-networking-and-protocols/01-network-layers-ip-routing-and-nat/02-nat-port-exhaustion-and-mtu.md",
+    "section_heading": "3. Why Closed Connections Still Hold Ports",
+    "widget_id": "net-01-02-ports",
+    "script": "t05_01_ip_nat.js"
+  },
+  {
+    "file": "courses/05-networking-and-protocols/01-network-layers-ip-routing-and-nat/02-nat-port-exhaustion-and-mtu.md",
+    "section_heading": "The MTU Black Hole",
+    "widget_id": "net-01-02-pmtud",
+    "script": "t05_01_ip_nat.js"
+  },
+  {
+    "file": "courses/05-networking-and-protocols/02-udp-tcp-mechanics-and-congestion/01-udp-tcp-handshake-and-state-machine.md",
+    "section_heading": "2. Round-Trip Time and the Bandwidth-Delay Product",
+    "widget_id": "net-02-01-bdp",
+    "script": "t05_02_tcp.js"
+  },
+  {
+    "file": "courses/05-networking-and-protocols/02-udp-tcp-mechanics-and-congestion/01-udp-tcp-handshake-and-state-machine.md",
+    "section_heading": "6. One Connection's Whole Life",
+    "widget_id": "net-02-01-lifecycle",
+    "script": "t05_02_tcp.js"
+  },
+  {
+    "file": "courses/05-networking-and-protocols/02-udp-tcp-mechanics-and-congestion/02-reliability-flow-and-congestion-control.md",
+    "section_heading": "Fast Retransmit",
+    "widget_id": "net-02-02-fastrtx",
+    "script": "t05_02_tcp.js"
+  },
+  {
+    "file": "courses/05-networking-and-protocols/02-udp-tcp-mechanics-and-congestion/02-reliability-flow-and-congestion-control.md",
+    "section_heading": "Congestion Avoidance: AIMD",
+    "widget_id": "net-02-02-cwnd",
+    "script": "t05_02_tcp.js"
+  },
+  {
+    "file": "courses/05-networking-and-protocols/02-udp-tcp-mechanics-and-congestion/02-reliability-flow-and-congestion-control.md",
+    "section_heading": "5. Nagle, Delayed ACKs, and the 40 ms Stall",
+    "widget_id": "net-02-02-nagle",
+    "script": "t05_02_tcp.js"
+  },
+  {
+    "file": "courses/05-networking-and-protocols/03-sockets-partial-io-and-failures/01-socket-lifecycle-partial-io-and-framing.md",
+    "section_heading": "What an Overflowing Accept Queue Looks Like",
+    "widget_id": "net-03-01-backlog",
+    "script": "t05_03_sockets.js"
+  },
+  {
+    "file": "courses/05-networking-and-protocols/03-sockets-partial-io-and-failures/01-socket-lifecycle-partial-io-and-framing.md",
+    "section_heading": "A Length-Prefixed Reader",
+    "widget_id": "net-03-01-framing",
+    "script": "t05_03_sockets.js"
+  },
+  {
+    "file": "courses/05-networking-and-protocols/03-sockets-partial-io-and-failures/02-failures-timeouts-and-cli-diagnostics.md",
+    "section_heading": "The Truncated Reply",
+    "widget_id": "net-03-02-rst",
+    "script": "t05_03_sockets.js"
+  },
+  {
+    "file": "courses/05-networking-and-protocols/03-sockets-partial-io-and-failures/02-failures-timeouts-and-cli-diagnostics.md",
+    "section_heading": "3. Half-Open Connections",
+    "widget_id": "net-03-02-halfopen",
+    "script": "t05_03_sockets.js"
+  },
+  {
+    "file": "courses/05-networking-and-protocols/03-sockets-partial-io-and-failures/02-failures-timeouts-and-cli-diagnostics.md",
+    "section_heading": "7. Diagnostics: `curl` Timing",
+    "widget_id": "net-03-02-curl",
+    "script": "t05_03_sockets.js"
+  },
+  {
+    "file": "courses/05-networking-and-protocols/04-dns-bgp-anycast-and-cdns/01-dns-resolution-and-failure-modes.md",
+    "section_heading": "2. Who Does What",
+    "widget_id": "net-04-01-resolve",
+    "script": "t05_04_dns_bgp.js"
+  },
+  {
+    "file": "courses/05-networking-and-protocols/04-dns-bgp-anycast-and-cdns/01-dns-resolution-and-failure-modes.md",
+    "section_heading": "Slow Failover",
+    "widget_id": "net-04-01-ttl",
+    "script": "t05_04_dns_bgp.js"
+  },
+  {
+    "file": "courses/05-networking-and-protocols/04-dns-bgp-anycast-and-cdns/01-dns-resolution-and-failure-modes.md",
+    "section_heading": "Query Amplification in Kubernetes",
+    "widget_id": "net-04-01-ndots",
+    "script": "t05_04_dns_bgp.js"
+  },
+  {
+    "file": "courses/05-networking-and-protocols/04-dns-bgp-anycast-and-cdns/02-bgp-anycast-and-cdns.md",
+    "section_heading": "RPKI",
+    "widget_id": "net-04-02-hijack",
+    "script": "t05_04_dns_bgp.js"
+  },
+  {
+    "file": "courses/05-networking-and-protocols/04-dns-bgp-anycast-and-cdns/02-bgp-anycast-and-cdns.md",
+    "section_heading": "Hit Ratio Is Everything",
+    "widget_id": "net-04-02-hitratio",
+    "script": "t05_04_dns_bgp.js"
+  },
+  {
+    "file": "courses/05-networking-and-protocols/05-http-quic-rpc-streaming-and-load-balancing/01-http-evolution-grpc-and-streaming.md",
+    "section_heading": "3. REST, RPC, and Serialization",
+    "widget_id": "net-05-01-protobuf",
+    "script": "t05_05_http_lb.js"
+  },
+  {
+    "file": "courses/05-networking-and-protocols/05-http-quic-rpc-streaming-and-load-balancing/01-http-evolution-grpc-and-streaming.md",
+    "section_heading": "6. HTTP/3: Streams Inside the Transport",
+    "widget_id": "net-05-01-hol",
+    "script": "t05_05_http_lb.js"
+  },
+  {
+    "file": "courses/05-networking-and-protocols/05-http-quic-rpc-streaming-and-load-balancing/01-http-evolution-grpc-and-streaming.md",
+    "section_heading": "8. Streaming Responses",
+    "widget_id": "net-05-01-stream",
+    "script": "t05_05_http_lb.js"
+  },
+  {
+    "file": "courses/05-networking-and-protocols/05-http-quic-rpc-streaming-and-load-balancing/02-load-balancing-draining-and-rdma.md",
+    "section_heading": "1. Removing One Server Without Breaking Anything",
+    "widget_id": "net-05-02-drain",
+    "script": "t05_05_http_lb.js"
+  },
+  {
+    "file": "courses/05-networking-and-protocols/05-http-quic-rpc-streaming-and-load-balancing/02-load-balancing-draining-and-rdma.md",
+    "section_heading": "3. Choosing a Backend",
+    "widget_id": "net-05-02-balance",
+    "script": "t05_05_http_lb.js"
+  },
+  {
+    "file": "courses/05-networking-and-protocols/05-http-quic-rpc-streaming-and-load-balancing/02-load-balancing-draining-and-rdma.md",
+    "section_heading": "5. RDMA and GPUDirect",
+    "widget_id": "net-05-02-rdma",
+    "script": "t05_05_http_lb.js"
+  }
+]

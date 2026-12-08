@@ -1,0 +1,200 @@
+[
+  {
+    "file": "courses/04-os-and-concurrency/01-processes-threads-scheduling-and-ipc/01-kernel-syscalls-processes-and-threads.md",
+    "section_heading": "3. The System Call Trap, Step by Step",
+    "widget_id": "os-01-01-syscall",
+    "script": "t04_01_processes.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/01-processes-threads-scheduling-and-ipc/01-kernel-syscalls-processes-and-threads.md",
+    "section_heading": "4. What a Syscall Costs, and the vDSO Shortcut",
+    "widget_id": "os-01-01-batching",
+    "script": "t04_01_processes.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/01-processes-threads-scheduling-and-ipc/01-kernel-syscalls-processes-and-threads.md",
+    "section_heading": "7. Context Switches",
+    "widget_id": "os-01-01-ctxswitch",
+    "script": "t04_01_processes.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/01-processes-threads-scheduling-and-ipc/02-fork-exec-signals-scheduling-and-ipc.md",
+    "section_heading": "1. How a Shell Runs `ls > out.txt`",
+    "widget_id": "os-01-02-forkexec",
+    "script": "t04_01_processes.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/01-processes-threads-scheduling-and-ipc/02-fork-exec-signals-scheduling-and-ipc.md",
+    "section_heading": "Why Handlers Must Do Almost Nothing",
+    "widget_id": "os-01-02-sighandler",
+    "script": "t04_01_processes.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/01-processes-threads-scheduling-and-ipc/02-fork-exec-signals-scheduling-and-ipc.md",
+    "section_heading": "Virtual Runtime, Traced",
+    "widget_id": "os-01-02-vruntime",
+    "script": "t04_01_processes.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/02-virtual-memory-and-paging/01-address-translation-and-page-tables.md",
+    "section_heading": "What Else Lives in a Page-Table Entry",
+    "widget_id": "os-02-01-translate",
+    "script": "t04_02_virtual_memory.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/02-virtual-memory-and-paging/01-address-translation-and-page-tables.md",
+    "section_heading": "The Four-Level Tree",
+    "widget_id": "os-02-01-pagewalk",
+    "script": "t04_02_virtual_memory.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/02-virtual-memory-and-paging/01-address-translation-and-page-tables.md",
+    "section_heading": "Huge Pages",
+    "widget_id": "os-02-01-tlbreach",
+    "script": "t04_02_virtual_memory.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/02-virtual-memory-and-paging/02-page-faults-cow-mmap-and-oom.md",
+    "section_heading": "3. Copy-on-Write and `fork`",
+    "widget_id": "os-02-02-cow",
+    "script": "t04_02_virtual_memory.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/02-virtual-memory-and-paging/02-page-faults-cow-mmap-and-oom.md",
+    "section_heading": "5. Measuring Memory Honestly",
+    "widget_id": "os-02-02-pss",
+    "script": "t04_02_virtual_memory.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/02-virtual-memory-and-paging/02-page-faults-cow-mmap-and-oom.md",
+    "section_heading": "7. One Picture of a Fault",
+    "widget_id": "os-02-02-faultpath",
+    "script": "t04_02_virtual_memory.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/03-filesystems-page-cache-and-durability/01-files-inodes-fds-and-page-cache.md",
+    "section_heading": "What `unlink` Does",
+    "widget_id": "os-03-01-unlink",
+    "script": "t04_03_filesystems.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/03-filesystems-page-cache-and-durability/01-files-inodes-fds-and-page-cache.md",
+    "section_heading": "3. File Descriptors: Three Tables Deep",
+    "widget_id": "os-03-01-fdtables",
+    "script": "t04_03_filesystems.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/03-filesystems-page-cache-and-durability/02-fsync-journaling-and-torn-writes.md",
+    "section_heading": "What a Flush Costs",
+    "widget_id": "os-03-02-groupcommit",
+    "script": "t04_03_filesystems.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/03-filesystems-page-cache-and-durability/02-fsync-journaling-and-torn-writes.md",
+    "section_heading": "Atomic File Replacement",
+    "widget_id": "os-03-02-replace",
+    "script": "t04_03_filesystems.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/03-filesystems-page-cache-and-durability/02-fsync-journaling-and-torn-writes.md",
+    "section_heading": "6. Torn Writes and Checksums",
+    "widget_id": "os-03-02-walrecovery",
+    "script": "t04_03_filesystems.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/04-concurrency-synchronization-and-deadlock/01-races-mutexes-and-condition-variables.md",
+    "section_heading": "2. Why `++count` Loses Updates",
+    "widget_id": "os-04-01-race",
+    "script": "t04_04_synchronization.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/04-concurrency-synchronization-and-deadlock/01-races-mutexes-and-condition-variables.md",
+    "section_heading": "The Check Before Sleeping: Lost Wakeups",
+    "widget_id": "os-04-01-condvar",
+    "script": "t04_04_synchronization.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/04-concurrency-synchronization-and-deadlock/02-futexes-rwlocks-deadlock-and-starvation.md",
+    "section_heading": "2. Futexes: Fast Path in User Space, Sleep in the Kernel",
+    "widget_id": "os-04-02-futex",
+    "script": "t04_04_synchronization.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/04-concurrency-synchronization-and-deadlock/02-futexes-rwlocks-deadlock-and-starvation.md",
+    "section_heading": "The Four Coffman Conditions",
+    "widget_id": "os-04-02-deadlock",
+    "script": "t04_04_synchronization.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/04-concurrency-synchronization-and-deadlock/02-futexes-rwlocks-deadlock-and-starvation.md",
+    "section_heading": "Mars Pathfinder, 1997",
+    "widget_id": "os-04-02-inversion",
+    "script": "t04_04_synchronization.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/05-atomics-memory-models-and-lock-free/01-atomics-reordering-and-memory-orders.md",
+    "section_heading": "4. Happens-Before",
+    "widget_id": "os-05-01-publish",
+    "script": "t04_05_atomics.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/05-atomics-memory-models-and-lock-free/01-atomics-reordering-and-memory-orders.md",
+    "section_heading": "`seq_cst`: When Acquire and Release Aren't Enough",
+    "widget_id": "os-05-01-storebuffer",
+    "script": "t04_05_atomics.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/05-atomics-memory-models-and-lock-free/02-cas-aba-and-lock-free-reclamation.md",
+    "section_heading": "2. Compare-and-Swap, Step by Step",
+    "widget_id": "os-05-02-caspush",
+    "script": "t04_05_atomics.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/05-atomics-memory-models-and-lock-free/02-cas-aba-and-lock-free-reclamation.md",
+    "section_heading": "3. Pop, and the ABA Problem",
+    "widget_id": "os-05-02-aba",
+    "script": "t04_05_atomics.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/05-atomics-memory-models-and-lock-free/02-cas-aba-and-lock-free-reclamation.md",
+    "section_heading": "The SPSC Ring Needs No CAS",
+    "widget_id": "os-05-02-spsc",
+    "script": "t04_05_atomics.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/06-io-concurrency-and-linux-isolation/01-event-loops-epoll-and-io-uring.md",
+    "section_heading": "`epoll`: Keep the List in the Kernel",
+    "widget_id": "os-06-01-epoll-vs-poll",
+    "script": "t04_06_io_isolation.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/06-io-concurrency-and-linux-isolation/01-event-loops-epoll-and-io-uring.md",
+    "section_heading": "5. Level-Triggered vs. Edge-Triggered",
+    "widget_id": "os-06-01-et-vs-lt",
+    "script": "t04_06_io_isolation.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/06-io-concurrency-and-linux-isolation/01-event-loops-epoll-and-io-uring.md",
+    "section_heading": "7. `io_uring`: Submit and Collect",
+    "widget_id": "os-06-01-io-uring",
+    "script": "t04_06_io_isolation.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/06-io-concurrency-and-linux-isolation/02-thread-pools-backpressure-and-isolation.md",
+    "section_heading": "What Happens When the Queue Is Full",
+    "widget_id": "os-06-02-backpressure",
+    "script": "t04_06_io_isolation.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/06-io-concurrency-and-linux-isolation/02-thread-pools-backpressure-and-isolation.md",
+    "section_heading": "3. Coroutines: Waiting Code That Reads Top to Bottom",
+    "widget_id": "os-06-02-coroutines",
+    "script": "t04_06_io_isolation.js"
+  },
+  {
+    "file": "courses/04-os-and-concurrency/06-io-concurrency-and-linux-isolation/02-thread-pools-backpressure-and-isolation.md",
+    "section_heading": "The CPU Throttling Trap",
+    "widget_id": "os-06-02-cpu-throttle",
+    "script": "t04_06_io_isolation.js"
+  }
+]

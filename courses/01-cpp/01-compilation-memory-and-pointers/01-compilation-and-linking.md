@@ -33,8 +33,8 @@ int main() {
 You build them with `clang++ main.cpp math.cpp -o app`—or explicitly one step at a time with `-c` (stop after compiling one file):
 
 ```bash
-clang++ -std=c++20 -c main.cpp -o main.o
-clang++ -std=c++20 -c math.cpp -o math.o
+clang++ -c main.cpp -o main.o
+clang++ -c math.cpp -o math.o
 clang++ main.o math.o -o app
 ```
 

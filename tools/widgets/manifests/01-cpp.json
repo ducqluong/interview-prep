@@ -46,5 +46,161 @@
     "section_heading": "Worked Example \u2014 Tracing a Use-After-Free",
     "widget_id": "cpp-01-heap-uaf",
     "script": "cpp_01_stack_heap.js"
+  },
+  {
+    "file": "courses/01-cpp/02-classes-polymorphism-and-templates/01-classes-constructors-and-destructors.md",
+    "section_heading": "2. Constructors and Member Initializer Lists",
+    "widget_id": "cpp-02-01-initlist",
+    "script": "t01_02_classes_templates.js"
+  },
+  {
+    "file": "courses/01-cpp/02-classes-polymorphism-and-templates/01-classes-constructors-and-destructors.md",
+    "section_heading": "3. Construction and Destruction Order (Including Inheritance)",
+    "widget_id": "cpp-02-01-order",
+    "script": "t01_02_classes_templates.js"
+  },
+  {
+    "file": "courses/01-cpp/02-classes-polymorphism-and-templates/01-classes-constructors-and-destructors.md",
+    "section_heading": "Empty Classes, EBO, and `[[no_unique_address]]`",
+    "widget_id": "cpp-02-01-layout",
+    "script": "t01_02_classes_templates.js"
+  },
+  {
+    "file": "courses/01-cpp/02-classes-polymorphism-and-templates/02-inheritance-virtual-functions-and-vtables.md",
+    "section_heading": "2. How Dynamic Dispatch Works Under the Hood: `vptr` and `vtable`",
+    "widget_id": "cpp-02-02-vtable",
+    "script": "t01_02_classes_templates.js"
+  },
+  {
+    "file": "courses/01-cpp/02-classes-polymorphism-and-templates/02-inheritance-virtual-functions-and-vtables.md",
+    "section_heading": "3. Two Classic Inheritance Traps",
+    "widget_id": "cpp-02-02-traps",
+    "script": "t01_02_classes_templates.js"
+  },
+  {
+    "file": "courses/01-cpp/02-classes-polymorphism-and-templates/03-templates-and-lambdas.md",
+    "section_heading": "2. Why Template Definitions Must Live in Headers",
+    "widget_id": "cpp-02-03-instantiate",
+    "script": "t01_02_classes_templates.js"
+  },
+  {
+    "file": "courses/01-cpp/02-classes-polymorphism-and-templates/03-templates-and-lambdas.md",
+    "section_heading": "4. Lambdas, Closures, and `std::function`",
+    "widget_id": "cpp-02-03-closure",
+    "script": "t01_02_classes_templates.js"
+  },
+  {
+    "file": "courses/01-cpp/03-types-and-ownership/01-undefined-behavior-and-conversions.md",
+    "section_heading": "Why UB Does Not Simply Mean \"Crash\"",
+    "widget_id": "cpp-03-01-ub-opt",
+    "script": "t01_03_types_ownership.js"
+  },
+  {
+    "file": "courses/01-cpp/03-types-and-ownership/01-undefined-behavior-and-conversions.md",
+    "section_heading": "Tracing Six Classic Conversion Traps Step by Step",
+    "widget_id": "cpp-03-01-conversions",
+    "script": "t01_03_types_ownership.js"
+  },
+  {
+    "file": "courses/01-cpp/03-types-and-ownership/02-raii-and-special-member-functions.md",
+    "section_heading": "2. RAII: Tying Cleanup to Stack Scope",
+    "widget_id": "cpp-03-02-unwind",
+    "script": "t01_03_types_ownership.js"
+  },
+  {
+    "file": "courses/01-cpp/03-types-and-ownership/02-raii-and-special-member-functions.md",
+    "section_heading": "3. Tracing the Shallow-Copy Double-Free Bug",
+    "widget_id": "cpp-03-02-double-free",
+    "script": "t01_03_types_ownership.js"
+  },
+  {
+    "file": "courses/01-cpp/03-types-and-ownership/02-raii-and-special-member-functions.md",
+    "section_heading": "4. The Six Special Member Functions",
+    "widget_id": "cpp-03-02-specials",
+    "script": "t01_03_types_ownership.js"
+  },
+  {
+    "file": "courses/01-cpp/03-types-and-ownership/03-smart-pointers-and-views.md",
+    "section_heading": "`std::make_shared<T>` vs. `std::shared_ptr<T>(new T)`",
+    "widget_id": "cpp-03-03-control-block",
+    "script": "t01_03_types_ownership.js"
+  },
+  {
+    "file": "courses/01-cpp/03-types-and-ownership/03-smart-pointers-and-views.md",
+    "section_heading": "Breaking Reference Cycles With `std::weak_ptr<T>`",
+    "widget_id": "cpp-03-03-cycle",
+    "script": "t01_03_types_ownership.js"
+  },
+  {
+    "file": "courses/01-cpp/03-types-and-ownership/03-smart-pointers-and-views.md",
+    "section_heading": "4. Non-Owning Views: `std::string_view` and `std::span`",
+    "widget_id": "cpp-03-03-view",
+    "script": "t01_03_types_ownership.js"
+  },
+  {
+    "file": "courses/01-cpp/03-types-and-ownership/04-manual-object-lifetime-and-placement-new.md",
+    "section_heading": "Tracing One Slot Across Its Full Lifecycle",
+    "widget_id": "cpp-03-04-slot",
+    "script": "t01_03_types_ownership.js"
+  },
+  {
+    "file": "courses/01-cpp/03-types-and-ownership/04-manual-object-lifetime-and-placement-new.md",
+    "section_heading": "4. How `std::vector` Uses This (Size vs. Capacity)",
+    "widget_id": "cpp-03-04-vector",
+    "script": "t01_03_types_ownership.js"
+  },
+  {
+    "file": "courses/01-cpp/03-types-and-ownership/05-casts-constexpr-and-variants.md",
+    "section_heading": "1. The Four Named C++ Casts (vs. C-Style Casts)",
+    "widget_id": "cpp-03-05-casts",
+    "script": "t01_03_types_ownership.js"
+  },
+  {
+    "file": "courses/01-cpp/03-types-and-ownership/05-casts-constexpr-and-variants.md",
+    "section_heading": "`std::variant` and `std::visit`: Closed Sets Without Heap or Vtables",
+    "widget_id": "cpp-03-05-variant",
+    "script": "t01_03_types_ownership.js"
+  },
+  {
+    "file": "courses/01-cpp/04-moves-stl-and-diagnostics/01-move-semantics-and-forwarding.md",
+    "section_heading": "1. The Problem: Copying Something You Are About to Throw Away",
+    "widget_id": "cpp-04-01-steal",
+    "script": "t01_04_moves_stl_diagnostics.js"
+  },
+  {
+    "file": "courses/01-cpp/04-moves-stl-and-diagnostics/01-move-semantics-and-forwarding.md",
+    "section_heading": "4. Why `vector` Growth Demands `noexcept` Move Constructors",
+    "widget_id": "cpp-04-01-noexcept-growth",
+    "script": "t01_04_moves_stl_diagnostics.js"
+  },
+  {
+    "file": "courses/01-cpp/04-moves-stl-and-diagnostics/01-move-semantics-and-forwarding.md",
+    "section_heading": "5. Perfect Forwarding (`std::forward`) and `emplace_back`",
+    "widget_id": "cpp-04-01-forward",
+    "script": "t01_04_moves_stl_diagnostics.js"
+  },
+  {
+    "file": "courses/01-cpp/04-moves-stl-and-diagnostics/02-stl-containers-and-iterators.md",
+    "section_heading": "1. The Crash That Teaches Container Layouts",
+    "widget_id": "cpp-04-02-realloc",
+    "script": "t01_04_moves_stl_diagnostics.js"
+  },
+  {
+    "file": "courses/01-cpp/04-moves-stl-and-diagnostics/02-stl-containers-and-iterators.md",
+    "section_heading": "3. Container Layouts, Costs, and Invalidation",
+    "widget_id": "cpp-04-02-invalidation",
+    "script": "t01_04_moves_stl_diagnostics.js"
+  },
+  {
+    "file": "courses/01-cpp/04-moves-stl-and-diagnostics/03-error-handling-sanitizers-and-debuggers.md",
+    "section_heading": "1. Choosing an Error-Handling Mechanism",
+    "widget_id": "cpp-04-03-error-paths",
+    "script": "t01_04_moves_stl_diagnostics.js"
+  },
+  {
+    "file": "courses/01-cpp/04-moves-stl-and-diagnostics/03-error-handling-sanitizers-and-debuggers.md",
+    "section_heading": "Three Mechanical Rules for Sanitizers",
+    "widget_id": "cpp-04-03-asan-shadow",
+    "script": "t01_04_moves_stl_diagnostics.js"
   }
 ]

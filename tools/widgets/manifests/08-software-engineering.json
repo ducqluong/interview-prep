@@ -1,0 +1,110 @@
+[
+  {
+    "file": "courses/08-software-engineering-and-resilience/01-software-design-and-modularity/01-deep-modules-and-abstraction.md",
+    "section_heading": "3. Deep and Shallow Modules",
+    "widget_id": "des-01-01-config-depth",
+    "script": "t08_01_software_design.js"
+  },
+  {
+    "file": "courses/08-software-engineering-and-resilience/01-software-design-and-modularity/01-deep-modules-and-abstraction.md",
+    "section_heading": "5. Composition Over Inheritance",
+    "widget_id": "des-01-01-fragile-base",
+    "script": "t08_01_software_design.js"
+  },
+  {
+    "file": "courses/08-software-engineering-and-resilience/01-software-design-and-modularity/02-state-machines-and-error-design.md",
+    "section_heading": "2. Explicit State Machines",
+    "widget_id": "des-01-02-order-fsm",
+    "script": "t08_01_software_design.js"
+  },
+  {
+    "file": "courses/08-software-engineering-and-resilience/01-software-design-and-modularity/02-state-machines-and-error-design.md",
+    "section_heading": "Append-Only: Reverse, Never Edit",
+    "widget_id": "des-01-02-ledger",
+    "script": "t08_01_software_design.js"
+  },
+  {
+    "file": "courses/08-software-engineering-and-resilience/02-api-contracts-and-evolution/01-api-contracts-and-pagination.md",
+    "section_heading": "2. Cursor (Keyset) Pagination",
+    "widget_id": "des-02-01-pagination",
+    "script": "t08_02_api_contracts.js"
+  },
+  {
+    "file": "courses/08-software-engineering-and-resilience/02-api-contracts-and-evolution/01-api-contracts-and-pagination.md",
+    "section_heading": "4. Idempotent Mutations",
+    "widget_id": "des-02-01-idempotency",
+    "script": "t08_02_api_contracts.js"
+  },
+  {
+    "file": "courses/08-software-engineering-and-resilience/02-api-contracts-and-evolution/02-compatibility-and-migrations.md",
+    "section_heading": "Reusing a Number, Traced",
+    "widget_id": "des-02-02-proto-reuse",
+    "script": "t08_02_api_contracts.js"
+  },
+  {
+    "file": "courses/08-software-engineering-and-resilience/02-api-contracts-and-evolution/02-compatibility-and-migrations.md",
+    "section_heading": "4. Expand-Contract",
+    "widget_id": "des-02-02-expand-contract",
+    "script": "t08_02_api_contracts.js"
+  },
+  {
+    "file": "courses/08-software-engineering-and-resilience/03-testing-verification-and-debugging/01-testing-fakes-and-simulation.md",
+    "section_heading": "4. Property-Based and Differential Testing",
+    "widget_id": "des-03-01-shrink",
+    "script": "t08_03_testing_debugging.js"
+  },
+  {
+    "file": "courses/08-software-engineering-and-resilience/03-testing-verification-and-debugging/01-testing-fakes-and-simulation.md",
+    "section_heading": "6. Deterministic Simulation Testing",
+    "widget_id": "des-03-01-dst-seed",
+    "script": "t08_03_testing_debugging.js"
+  },
+  {
+    "file": "courses/08-software-engineering-and-resilience/03-testing-verification-and-debugging/02-debugging-code-review-and-rfcs.md",
+    "section_heading": "1. A Regression Somewhere in 1,000 Commits",
+    "widget_id": "des-03-02-bisect",
+    "script": "t08_03_testing_debugging.js"
+  },
+  {
+    "file": "courses/08-software-engineering-and-resilience/03-testing-verification-and-debugging/02-debugging-code-review-and-rfcs.md",
+    "section_heading": "The Passes, as a Checklist",
+    "widget_id": "des-03-02-review-passes",
+    "script": "t08_03_testing_debugging.js"
+  },
+  {
+    "file": "courses/08-software-engineering-and-resilience/04-overload-physics-and-resilience/01-tail-amplification-and-cascading-failures.md",
+    "section_heading": "1. Fast Backends, Slow Pages",
+    "widget_id": "des-04-01-fanout",
+    "script": "t08_04_overload_resilience.js"
+  },
+  {
+    "file": "courses/08-software-engineering-and-resilience/04-overload-physics-and-resilience/01-tail-amplification-and-cascading-failures.md",
+    "section_heading": "4. Little's Law and the Overload Loop",
+    "widget_id": "des-04-01-littles-law",
+    "script": "t08_04_overload_resilience.js"
+  },
+  {
+    "file": "courses/08-software-engineering-and-resilience/04-overload-physics-and-resilience/01-tail-amplification-and-cascading-failures.md",
+    "section_heading": "Unbounded Queues Make It Worse",
+    "widget_id": "des-04-01-goodput",
+    "script": "t08_04_overload_resilience.js"
+  },
+  {
+    "file": "courses/08-software-engineering-and-resilience/04-overload-physics-and-resilience/02-backpressure-shedding-and-rate-limiting.md",
+    "section_heading": "Token Bucket",
+    "widget_id": "des-04-02-token-bucket",
+    "script": "t08_04_overload_resilience.js"
+  },
+  {
+    "file": "courses/08-software-engineering-and-resilience/04-overload-physics-and-resilience/02-backpressure-shedding-and-rate-limiting.md",
+    "section_heading": "The Other Common Algorithms",
+    "widget_id": "des-04-02-windows",
+    "script": "t08_04_overload_resilience.js"
+  },
+  {
+    "file": "courses/08-software-engineering-and-resilience/04-overload-physics-and-resilience/02-backpressure-shedding-and-rate-limiting.md",
+    "section_heading": "5. Circuit Breakers",
+    "widget_id": "des-04-02-breaker",
+    "script": "t08_04_overload_resilience.js"
+  }
+]

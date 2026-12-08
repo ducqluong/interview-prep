@@ -249,7 +249,7 @@ If step 4 had not happened yet, step 5 (`*b = 42`) would have overwritten the al
 Without extra checks, a use-after-free can corrupt data silently and crash thousands of lines later. Compile local builds and tests with **AddressSanitizer (ASan)** and **UndefinedBehaviorSanitizer (UBSan)**:
 
 ```bash
-clang++ -std=c++20 -g -O1 -Wall -Wextra -fsanitize=address,undefined main.cpp -o app
+clang++ -g -O1 -Wall -Wextra -fsanitize=address,undefined main.cpp -o app
 ./app
 ```
 
