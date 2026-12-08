@@ -1,0 +1,284 @@
+[
+  {
+    "file": "courses/10-ai-systems-and-inference/00-python-for-ai-systems/01-python-object-model-for-cpp-programmers.md",
+    "section_heading": "2. Mutation Versus Rebinding",
+    "widget_id": "ai-00-01-alias",
+    "script": "t10_00_python_runtime.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/00-python-for-ai-systems/01-python-object-model-for-cpp-programmers.md",
+    "section_heading": "3. Lifetime: Reference Counts, the Cycle Collector, and `with`",
+    "widget_id": "ai-00-01-refcount",
+    "script": "t10_00_python_runtime.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/00-python-for-ai-systems/01-python-object-model-for-cpp-programmers.md",
+    "section_heading": "5. Iterators and Generators: Paused Functions",
+    "widget_id": "ai-00-01-generator",
+    "script": "t10_00_python_runtime.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/00-python-for-ai-systems/02-gil-asyncio-and-the-cpp-boundary.md",
+    "section_heading": "1. Four Threads, One Core's Worth of Work",
+    "widget_id": "ai-00-02-gil",
+    "script": "t10_00_python_runtime.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/00-python-for-ai-systems/02-gil-asyncio-and-the-cpp-boundary.md",
+    "section_heading": "3. asyncio: Many Waits on One Thread",
+    "widget_id": "ai-00-02-eventloop",
+    "script": "t10_00_python_runtime.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/00-python-for-ai-systems/02-gil-asyncio-and-the-cpp-boundary.md",
+    "section_heading": "5. PyTorch on the GPU: Calls Return Before the Work Is Done",
+    "widget_id": "ai-00-02-cudasync",
+    "script": "t10_00_python_runtime.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/01-gpu-execution-and-cuda-fundamentals/01-cuda-execution-model-warps-and-occupancy.md",
+    "section_heading": "3. SIMT Lockstep and Warp Divergence",
+    "widget_id": "ai-01-01-divergence",
+    "script": "t10_01_cuda_execution.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/01-gpu-execution-and-cuda-fundamentals/01-cuda-execution-model-warps-and-occupancy.md",
+    "section_heading": "4. Latency Hiding, Register Files, and Occupancy",
+    "widget_id": "ai-01-01-occupancy",
+    "script": "t10_01_cuda_execution.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/01-gpu-execution-and-cuda-fundamentals/01-cuda-execution-model-warps-and-occupancy.md",
+    "section_heading": "5. Asynchronous Execution, CUDA Streams, and Pinned Memory",
+    "widget_id": "ai-01-01-streams",
+    "script": "t10_01_cuda_execution.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/01-gpu-execution-and-cuda-fundamentals/02-gpu-memory-coalescing-tiling-and-bank-conflicts.md",
+    "section_heading": "2. Global Memory Coalescing",
+    "widget_id": "ai-01-02-coalesce",
+    "script": "t10_01_cuda_execution.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/01-gpu-execution-and-cuda-fundamentals/02-gpu-memory-coalescing-tiling-and-bank-conflicts.md",
+    "section_heading": "4. Shared-Memory Bank Conflicts and `+1` Padding",
+    "widget_id": "ai-01-02-banks",
+    "script": "t10_01_cuda_execution.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/01-gpu-execution-and-cuda-fundamentals/03-cuda-graphs-and-gpu-profiling.md",
+    "section_heading": "2. CUDA Graphs: Replaying 400 Kernels in One Launch",
+    "widget_id": "ai-01-03-graphs",
+    "script": "t10_01_cuda_execution.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/01-gpu-execution-and-cuda-fundamentals/03-cuda-graphs-and-gpu-profiling.md",
+    "section_heading": "Hard constraints and how vLLM / SGLang handle dynamic batches",
+    "widget_id": "ai-01-03-buckets",
+    "script": "t10_01_cuda_execution.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/01-gpu-execution-and-cuda-fundamentals/03-cuda-graphs-and-gpu-profiling.md",
+    "section_heading": "4. Kernel-Level Profiling: Nsight Compute (`ncu`)",
+    "widget_id": "ai-01-03-ncu",
+    "script": "t10_01_cuda_execution.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/02-transformer-mechanics-memory-and-attention/01-math-for-ai-systems-tensors-softmax-and-perplexity.md",
+    "section_heading": "3. Multi-Dimensional Tensors and Flat Memory Strides",
+    "widget_id": "ai-02-01-strides",
+    "script": "t10_02_transformer_memory.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/02-transformer-mechanics-memory-and-attention/01-math-for-ai-systems-tensors-softmax-and-perplexity.md",
+    "section_heading": "Why every implementation subtracts `max(z)`",
+    "widget_id": "ai-02-01-softmax",
+    "script": "t10_02_transformer_memory.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/02-transformer-mechanics-memory-and-attention/01-math-for-ai-systems-tensors-softmax-and-perplexity.md",
+    "section_heading": "Four-line proof that speculative decoding is lossless",
+    "widget_id": "ai-02-01-specproof",
+    "script": "t10_02_transformer_memory.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/02-transformer-mechanics-memory-and-attention/02-transformer-tensors-training-memory-and-checkpointing.md",
+    "section_heading": "1. Starting From an OOM Crash: Why a 14 GB Model Needs >112 GB to Train",
+    "widget_id": "ai-02-02-trainmem",
+    "script": "t10_02_transformer_memory.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/02-transformer-mechanics-memory-and-attention/02-transformer-tensors-training-memory-and-checkpointing.md",
+    "section_heading": "4. Activation Memory and Gradient Checkpointing",
+    "widget_id": "ai-02-02-checkpoint",
+    "script": "t10_02_transformer_memory.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/02-transformer-mechanics-memory-and-attention/03-flashattention-and-kv-cache-internals.md",
+    "section_heading": "2. FlashAttention: IO-Aware Tiling and Online Softmax",
+    "widget_id": "ai-02-03-flash",
+    "script": "t10_02_transformer_memory.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/02-transformer-mechanics-memory-and-attention/03-flashattention-and-kv-cache-internals.md",
+    "section_heading": "Exact 70B sizing and GQA",
+    "widget_id": "ai-02-03-kvcache",
+    "script": "t10_02_transformer_memory.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/02-transformer-mechanics-memory-and-attention/03-flashattention-and-kv-cache-internals.md",
+    "section_heading": "4. PagedAttention (vLLM) and Copy-on-Write Prefixes",
+    "widget_id": "ai-02-03-paged",
+    "script": "t10_02_transformer_memory.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/03-distributed-parallelism-and-collectives/01-nccl-collectives-and-interconnect-topology.md",
+    "section_heading": "1. Starting From One Bottleneck: Averaging 14 GB Across 8 GPUs",
+    "widget_id": "ai-03-01-psring",
+    "script": "t10_03_parallelism.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/03-distributed-parallelism-and-collectives/01-nccl-collectives-and-interconnect-topology.md",
+    "section_heading": "3. Worked Trace: Ring AllReduce vs. Tree AllReduce",
+    "widget_id": "ai-03-01-ring",
+    "script": "t10_03_parallelism.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/03-distributed-parallelism-and-collectives/02-data-parallelism-ddp-zero-and-fsdp.md",
+    "section_heading": "3. ZeRO Stages 1, 2, and 3: Eliminating Redundant Copies",
+    "widget_id": "ai-03-02-zero",
+    "script": "t10_03_parallelism.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/03-distributed-parallelism-and-collectives/02-data-parallelism-ddp-zero-and-fsdp.md",
+    "section_heading": "4. PyTorch FSDP: Layer-by-Layer Execution and Prefetching",
+    "widget_id": "ai-03-02-fsdp",
+    "script": "t10_03_parallelism.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/03-distributed-parallelism-and-collectives/03-tensor-and-sequence-parallelism.md",
+    "section_heading": "1. The Intra-Layer Wall: Splitting One Matrix Multiply",
+    "widget_id": "ai-03-03-megatron",
+    "script": "t10_03_parallelism.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/03-distributed-parallelism-and-collectives/03-tensor-and-sequence-parallelism.md",
+    "section_heading": "The GQA ceiling (`TP <= H_kv`)",
+    "widget_id": "ai-03-03-gqa",
+    "script": "t10_03_parallelism.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/03-distributed-parallelism-and-collectives/03-tensor-and-sequence-parallelism.md",
+    "section_heading": "4. Sequence Parallelism: Sharding the Leftover Activations for Free",
+    "widget_id": "ai-03-03-tpcomm",
+    "script": "t10_03_parallelism.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/03-distributed-parallelism-and-collectives/04-pipeline-context-and-expert-parallelism.md",
+    "section_heading": "GPipe vs. 1F1B (One-Forward-One-Backward) Step-by-Step Trace",
+    "widget_id": "ai-03-04-pipeline",
+    "script": "t10_03_parallelism.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/03-distributed-parallelism-and-collectives/04-pipeline-context-and-expert-parallelism.md",
+    "section_heading": "2. Context Parallelism (CP / Ring Attention)",
+    "widget_id": "ai-03-04-cpzigzag",
+    "script": "t10_03_parallelism.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/03-distributed-parallelism-and-collectives/04-pipeline-context-and-expert-parallelism.md",
+    "section_heading": "Three operational pathologies of Expert Parallelism",
+    "widget_id": "ai-03-04-moe",
+    "script": "t10_03_parallelism.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/03-distributed-parallelism-and-collectives/05-gpu-cluster-ops-xids-and-nccl-debugging.md",
+    "section_heading": "Reading CUDA Xid errors in `dmesg`",
+    "widget_id": "ai-03-05-xid",
+    "script": "t10_03_parallelism.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/03-distributed-parallelism-and-collectives/05-gpu-cluster-ops-xids-and-nccl-debugging.md",
+    "section_heading": "3. Debugging NCCL Hangs and Slowdowns",
+    "widget_id": "ai-03-05-ncclhang",
+    "script": "t10_03_parallelism.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/04-llm-inference-serving-and-optimization/01-prefill-decode-roofline-and-continuous-batching.md",
+    "section_heading": "2. Prefill vs. Decode on the H100 Roofline",
+    "widget_id": "ai-04-01-roofline",
+    "script": "t10_04_serving.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/04-llm-inference-serving-and-optimization/01-prefill-decode-roofline-and-continuous-batching.md",
+    "section_heading": "3. Static Batching vs. Continuous (Iteration-Level) Batching",
+    "widget_id": "ai-04-01-kvsched",
+    "script": "t10_04_serving.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/04-llm-inference-serving-and-optimization/01-prefill-decode-roofline-and-continuous-batching.md",
+    "section_heading": "5. Chunked Prefill (Sarathi-Serve): Taming Interference on One Replica",
+    "widget_id": "ai-04-01-chunked",
+    "script": "t10_04_serving.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/04-llm-inference-serving-and-optimization/02-disaggregated-serving-and-goodput.md",
+    "section_heading": "Exact KV-transfer math and layer-wise pipelining",
+    "widget_id": "ai-04-02-kvpipe",
+    "script": "t10_04_serving.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/04-llm-inference-serving-and-optimization/02-disaggregated-serving-and-goodput.md",
+    "section_heading": "3. Worked Example: Sizing the `xP : yD` GPU Pool Ratio",
+    "widget_id": "ai-04-02-pdratio",
+    "script": "t10_04_serving.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/04-llm-inference-serving-and-optimization/03-quantization-speculative-decoding-and-lora.md",
+    "section_heading": "Worked numerical trace (asymmetric unsigned 4-bit, `q ∈ [0, 15]`)",
+    "widget_id": "ai-04-03-quant",
+    "script": "t10_04_serving.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/04-llm-inference-serving-and-optimization/03-quantization-speculative-decoding-and-lora.md",
+    "section_heading": "Worked numerical trace proving zero distribution drift",
+    "widget_id": "ai-04-03-reject",
+    "script": "t10_04_serving.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/04-llm-inference-serving-and-optimization/03-quantization-speculative-decoding-and-lora.md",
+    "section_heading": "Expected tokens per step and choosing $K$",
+    "widget_id": "ai-04-03-speck",
+    "script": "t10_04_serving.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/04-llm-inference-serving-and-optimization/04-distributed-serving-kv-routing-and-dynamo.md",
+    "section_heading": "Chained prefix-block hashing",
+    "widget_id": "ai-04-04-chainhash",
+    "script": "t10_04_serving.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/04-llm-inference-serving-and-optimization/04-distributed-serving-kv-routing-and-dynamo.md",
+    "section_heading": "Scoring overlap vs. load (avoiding the hot-spot pathology)",
+    "widget_id": "ai-04-04-router",
+    "script": "t10_04_serving.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/04-llm-inference-serving-and-optimization/04-distributed-serving-kv-routing-and-dynamo.md",
+    "section_heading": "The crossover math: When is offloading KV faster than recomputing prefill?",
+    "widget_id": "ai-04-04-offload",
+    "script": "t10_04_serving.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/04-llm-inference-serving-and-optimization/05-inference-engine-internals-and-structured-decoding.md",
+    "section_heading": "3. Asynchronous Scheduling: Hiding CPU Step Overhead",
+    "widget_id": "ai-04-05-async",
+    "script": "t10_04_serving.js"
+  },
+  {
+    "file": "courses/10-ai-systems-and-inference/04-llm-inference-serving-and-optimization/05-inference-engine-internals-and-structured-decoding.md",
+    "section_heading": "5. Structured / Constrained Decoding (JSON Schema & XGrammar)",
+    "widget_id": "ai-04-05-fsm",
+    "script": "t10_04_serving.js"
+  }
+]
