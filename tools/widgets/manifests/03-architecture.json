@@ -1,0 +1,134 @@
+[
+  {
+    "file": "courses/03-architecture-and-runtimes/01-data-representation-and-memory-layout/01-binary-hex-endianness-and-utf8.md",
+    "section_heading": "Worked conversions",
+    "widget_id": "arch-01-01-nibbles",
+    "script": "t03_01_data_representation.js"
+  },
+  {
+    "file": "courses/03-architecture-and-runtimes/01-data-representation-and-memory-layout/01-binary-hex-endianness-and-utf8.md",
+    "section_heading": "3. Endianness (Byte Order)",
+    "widget_id": "arch-01-01-endian",
+    "script": "t03_01_data_representation.js"
+  },
+  {
+    "file": "courses/03-architecture-and-runtimes/01-data-representation-and-memory-layout/01-binary-hex-endianness-and-utf8.md",
+    "section_heading": "4. Text Encoding: ASCII and UTF-8",
+    "widget_id": "arch-01-01-utf8",
+    "script": "t03_01_data_representation.js"
+  },
+  {
+    "file": "courses/03-architecture-and-runtimes/01-data-representation-and-memory-layout/02-twos-complement-and-ieee754.md",
+    "section_heading": "2. Two's Complement Integers",
+    "widget_id": "arch-01-02-twos",
+    "script": "t03_01_data_representation.js"
+  },
+  {
+    "file": "courses/03-architecture-and-runtimes/01-data-representation-and-memory-layout/02-twos-complement-and-ieee754.md",
+    "section_heading": "4. Special Floats: Zeros, Subnormals, Infinity, and NaN",
+    "widget_id": "arch-01-02-fp32",
+    "script": "t03_01_data_representation.js"
+  },
+  {
+    "file": "courses/03-architecture-and-runtimes/01-data-representation-and-memory-layout/02-twos-complement-and-ieee754.md",
+    "section_heading": "5. Small Float Formats for Machine Learning",
+    "widget_id": "arch-01-02-mlfloats",
+    "script": "t03_01_data_representation.js"
+  },
+  {
+    "file": "courses/03-architecture-and-runtimes/01-data-representation-and-memory-layout/03-alignment-and-struct-padding.md",
+    "section_heading": "3. Worked Byte-by-Byte Layout and Reordering",
+    "widget_id": "arch-01-03-padding",
+    "script": "t03_01_data_representation.js"
+  },
+  {
+    "file": "courses/03-architecture-and-runtimes/01-data-representation-and-memory-layout/03-alignment-and-struct-padding.md",
+    "section_heading": "4. `#pragma pack(1)` Dangers vs. `alignas(64)`",
+    "widget_id": "arch-01-03-packed",
+    "script": "t03_01_data_representation.js"
+  },
+  {
+    "file": "courses/03-architecture-and-runtimes/02-cpu-execution-caches-numa-and-gpu-memory/01-cpu-pipelines-branch-prediction-and-simd.md",
+    "section_heading": "4. Branch Prediction and Branchless Code",
+    "widget_id": "arch-02-01-branch",
+    "script": "t03_02_cpu_caches_gpu.js"
+  },
+  {
+    "file": "courses/03-architecture-and-runtimes/02-cpu-execution-caches-numa-and-gpu-memory/01-cpu-pipelines-branch-prediction-and-simd.md",
+    "section_heading": "5. SIMD (Single Instruction, Multiple Data)",
+    "widget_id": "arch-02-01-simd",
+    "script": "t03_02_cpu_caches_gpu.js"
+  },
+  {
+    "file": "courses/03-architecture-and-runtimes/02-cpu-execution-caches-numa-and-gpu-memory/02-caches-locality-false-sharing-and-numa.md",
+    "section_heading": "Set-associative caches and power-of-two conflict misses",
+    "widget_id": "arch-02-02-sets",
+    "script": "t03_02_cpu_caches_gpu.js"
+  },
+  {
+    "file": "courses/03-architecture-and-runtimes/02-cpu-execution-caches-numa-and-gpu-memory/02-caches-locality-false-sharing-and-numa.md",
+    "section_heading": "Worked trace: false sharing on packed counters",
+    "widget_id": "arch-02-02-falsesharing",
+    "script": "t03_02_cpu_caches_gpu.js"
+  },
+  {
+    "file": "courses/03-architecture-and-runtimes/02-cpu-execution-caches-numa-and-gpu-memory/03-gpu-memory-and-the-roofline-model.md",
+    "section_heading": "Worked H100 ridge point and three kernels",
+    "widget_id": "arch-02-03-roofline",
+    "script": "t03_02_cpu_caches_gpu.js"
+  },
+  {
+    "file": "courses/03-architecture-and-runtimes/02-cpu-execution-caches-numa-and-gpu-memory/03-gpu-memory-and-the-roofline-model.md",
+    "section_heading": "Why LLM prefill, decode, and batching sit on opposite sides of the ridge",
+    "widget_id": "arch-02-03-batching",
+    "script": "t03_02_cpu_caches_gpu.js"
+  },
+  {
+    "file": "courses/03-architecture-and-runtimes/03-allocators-and-memory-management/01-allocators-arenas-and-slabs.md",
+    "section_heading": "Placement, splitting, coalescing, and segregated lists",
+    "widget_id": "arch-03-01-freelist",
+    "script": "t03_03_allocators_gc.js"
+  },
+  {
+    "file": "courses/03-architecture-and-runtimes/03-allocators-and-memory-management/01-allocators-arenas-and-slabs.md",
+    "section_heading": "4. Arena (Bump) Allocators",
+    "widget_id": "arch-03-01-arena",
+    "script": "t03_03_allocators_gc.js"
+  },
+  {
+    "file": "courses/03-architecture-and-runtimes/03-allocators-and-memory-management/02-garbage-collection.md",
+    "section_heading": "2. Reachability, Reference Counting, and Tracing Algorithms",
+    "widget_id": "arch-03-02-refcycle",
+    "script": "t03_03_allocators_gc.js"
+  },
+  {
+    "file": "courses/03-architecture-and-runtimes/03-allocators-and-memory-management/02-garbage-collection.md",
+    "section_heading": "Why a write barrier is mandatory",
+    "widget_id": "arch-03-02-tricolor",
+    "script": "t03_03_allocators_gc.js"
+  },
+  {
+    "file": "courses/03-architecture-and-runtimes/04-latency-measurement-and-profiling/01-percentiles-coordinated-omission-and-benchmarking.md",
+    "section_heading": "1. Starting From a Deceptive Dashboard: 29.9 ms Mean, 2-Second User Stalls",
+    "widget_id": "arch-04-01-tail",
+    "script": "t03_04_latency_profiling.js"
+  },
+  {
+    "file": "courses/03-architecture-and-runtimes/04-latency-measurement-and-profiling/01-percentiles-coordinated-omission-and-benchmarking.md",
+    "section_heading": "3. Coordinated Omission",
+    "widget_id": "arch-04-01-coordomission",
+    "script": "t03_04_latency_profiling.js"
+  },
+  {
+    "file": "courses/03-architecture-and-runtimes/04-latency-measurement-and-profiling/02-profiling-and-the-use-method.md",
+    "section_heading": "3. Reading Flame Graphs (On-CPU and Off-CPU)",
+    "widget_id": "arch-04-02-flamegraph",
+    "script": "t03_04_latency_profiling.js"
+  },
+  {
+    "file": "courses/03-architecture-and-runtimes/04-latency-measurement-and-profiling/02-profiling-and-the-use-method.md",
+    "section_heading": "4. The USE Method (and RED)",
+    "widget_id": "arch-04-02-use",
+    "script": "t03_04_latency_profiling.js"
+  }
+]
